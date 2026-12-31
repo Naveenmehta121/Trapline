@@ -5,22 +5,25 @@ import { lineByKey, lineKey, type Course, type Line } from './content';
 const KEY = 'trapline.v1';
 export type LineRecord = { card: Card; clean: number; runs: number };
 export type Settings = {
-  theme: 'system' | 'light' | 'dark'; board: 'dusk' | 'birch' | 'moss' | 'slate'; sound: boolean; pace: 'calm' | 'normal' | 'quick';
+  theme: 'system' | 'light' | 'dark'; board: 'walnut' | 'ebony' | 'emerald' | 'ocean' | 'marble'; sound: boolean; pace: 'calm' | 'normal' | 'quick';
 };
 export type State = {
   lines: Record<string, LineRecord>;
-  puzzles: { solved: Record<string, 1 | 2>; streak: number; best: number };
+  puzzles: { solved: Record<string, 1 | 2>; by?: Record<string, number>; rating?: number; streak: number; best: number };
   sprintBest: number;
+  xp: number;
   days: Record<string, number>;
   settings: Settings;
 };
 const fresh = (): State => ({
-  lines: {}, puzzles: { solved: {}, streak: 0, best: 0 }, sprintBest: 0, days: {},
-  settings: { theme: 'system', board: 'dusk', sound: true, pace: 'normal' },
+  lines: {}, puzzles: { solved: {}, streak: 0, best: 0 }, sprintBest: 0, xp: 0, days: {},
+  settings: { theme: 'dark', board: 'walnut', sound: true, pace: 'normal' },
 });
 
+export const BOARDS = ['walnut', 'ebony', 'emerald', 'ocean', 'marble'] as const;
 function merge(data: Partial<State>): State {
   const f = fresh();
+  if (data.settings && !BOARDS.includes(data.settings.board)) data.settings.board = 'walnut';
   return { ...f, ...data, puzzles: { ...f.puzzles, ...data.puzzles }, settings: { ...f.settings, ...data.settings } };
 }
 function load(): State {
@@ -44,6 +47,18 @@ const tick = (n = 1) => ({ days: { ...state.days, [today()]: (state.days[today()
 
 const scheduler = fsrs({ request_retention: 0.9 });
 
+/** Levels get a little longer each time. The rank is the piece you have grown into. */
+export function levelOf(xp: number) {
+  let n = 1, need = 60, left = xp;
+  while (left >= need) { left -= need; n++; need = Math.round((60 + n * 25) / 5) * 5; }
+  const ranks = [['Pawn', 1], ['Knight', 4], ['Bishop', 8], ['Rook', 13], ['Queen', 20], ['King', 30]] as const;
+  const rank = ranks.filter(([, at]) => n >= at).at(-1)![0];
+  return { n, rank, left, need, part: left / need };
+}
+/** What the last exercise earned, so the result card can show it. */
+export let earned = 0;
+const gain = (n: number) => { earned = n; return { xp: state.xp + n }; };
+
 /** Record a run of a line. A guided first run only introduces it; a recall run is graded by mistakes. */
 export function recordRun(line: Line, mistakes: number, guided: boolean) {
   const k = lineKey(line);
@@ -55,6 +70,7 @@ export function recordRun(line: Line, mistakes: number, guided: boolean) {
   set({
     lines: { ...state.lines, [k]: { card: next, runs: (old?.runs ?? 0) + 1, clean: guided ? old?.clean ?? 0 : mistakes === 0 ? (old?.clean ?? 0) + 1 : 0 } },
     ...tick(),
+    ...gain(guided ? (old ? 4 : 15) : mistakes === 0 ? 25 : mistakes <= 2 ? 12 : 6),
   });
   return new Date(next.due);
 }
@@ -71,22 +87,33 @@ export const dueLines = (s: State, now = Date.now()) =>
     .map(([k]) => lineByKey.get(k)!);
 export const progressOf = (s: State, c: Course) => {
   const st = c.lines.map((l) => statusOf(s, l));
-  return { seen: st.filter((x) => x !== 'new').length, known: st.filter((x) => x === 'known').length, total: st.length };
+  return { seen: st.filter((x) => x !== 'new').length, known: st.filter((x) => x === 'known').length, total: st.length, score: st.reduce((a, x) => a + (x === 'known' ? 1 : x === 'learning' ? 0.4 : 0), 0) / st.length };
 };
+export const lineRuns = (s: State, l: Line) => s.lines[lineKey(l)]?.runs ?? 0;
+export const PUZZLES_EACH = 160;
+/** Puzzle ids carry no opening, so solved counts are kept per opening. */
+export const puzzleProgress = (s: State, slug: string) => ({ done: Math.min(PUZZLES_EACH, s.puzzles.by?.[slug] ?? 0), total: PUZZLES_EACH });
 
-export function recordPuzzle(id: string, clean: boolean) {
+export const puzzleRating = (s: State) => Math.round(s.puzzles.rating ?? 1000);
+export function recordPuzzle(id: string, clean: boolean, slug = '', level = 1000) {
+  const mine = state.puzzles.rating ?? 1000, tries = Object.keys(state.puzzles.solved).length;
+  const expected = 1 / (1 + 10 ** ((level - mine) / 400));
+  const fresh = !state.puzzles.solved[id];
   const streak = clean ? state.puzzles.streak + 1 : 0;
   set({
     puzzles: {
+      rating: fresh ? Math.max(400, mine + (tries < 20 ? 60 : 24) * (+clean - expected)) : mine,
+      by: slug && fresh ? { ...state.puzzles.by, [slug]: (state.puzzles.by?.[slug] ?? 0) + 1 } : state.puzzles.by,
       solved: { ...state.puzzles.solved, [id]: clean || state.puzzles.solved[id] === 2 ? 2 : 1 },
       streak, best: Math.max(streak, state.puzzles.best),
     },
     ...tick(),
+    ...gain(clean ? 10 : 3),
   });
 }
 export function recordSprint(score: number) {
   const isBest = score > state.sprintBest;
-  set({ sprintBest: Math.max(score, state.sprintBest), ...(score ? tick() : {}) });
+  set({ sprintBest: Math.max(score, state.sprintBest), ...(score ? { ...tick(), ...gain(score * 2) } : {}) });
   return isBest;
 }
 
@@ -102,8 +129,7 @@ export function dayStreak(s: State): number {
 export function saveSettings(p: Partial<Settings>) {
   set({ settings: { ...state.settings, ...p } });
   const t = state.settings.theme;
-  if (t === 'system') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;
 }
 export const exportData = () => JSON.stringify(state, null, 1);
 export function importData(text: string) {

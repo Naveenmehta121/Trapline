@@ -1,4 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { pieceUrl } from './pieces';
+import { earned, levelOf, useStore } from '../lib/store';
 import { animate, motion, useReducedMotion } from 'motion/react';
 
 const PATHS: Record<string, ReactNode> = {
@@ -16,19 +18,21 @@ const PATHS: Record<string, ReactNode> = {
   play: <path d="M8 5.500v13l10.500-6.500z" />,
   search: <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 4 4" />,
   clock: <path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-12v4l2.500 2M9.500 2.500h5" />,
+  flame: <path d="M12 3c.6 3.400 5.500 5.300 5.500 10.400A5.500 5.500 0 0 1 12 19a5.500 5.500 0 0 1-5.500-5.600c0-2.200 1.200-3.600 2.200-4.700.3 1.600 1 2.300 1.900 2.600C10.200 8.300 10.600 5.300 12 3z" />,
+  bolt: <path d="M13 3 5.500 13.500H12L11 21l7.500-10.500H12z" />,
+  star: <path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z" />,
+  heart: <path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 20 9.500C20 15 12 20 12 20z" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  gear: <><circle cx="12" cy="12" r="3" /><path d="M12 4v2.500m0 11V20m8-8h-2.500m-11 0H4m13.700-5.700-1.800 1.800m-7.800 7.800-1.800 1.800m11.400 0-1.800-1.800M8.100 8.100 6.300 6.300" /></>,
+  target: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.600" /></>,
+  cards: <path d="M7 8h11a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM8 5h9" />,
   swords: <path d="M5 4l10 10m-3 3 5-5m-1 3 4 4M19 4 9 14m3 3-5-5m1 3-4 4" />,
 };
 export const Icon = ({ n, size = 22 }: { n: keyof typeof PATHS | string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{PATHS[n]}</svg>
 );
 
-export const Logo = () => (
-  <svg className="logo" viewBox="0 0 44 32" aria-hidden>
-    <path d="M3 22c6 0 7-13 14-13" fill="none" stroke="currentColor" strokeWidth="3.400" strokeLinecap="round" strokeDasharray="0.1 6.300" />
-    <path d="M17 15a11 11 0 0 1 22 0M17 18a11 11 0 0 0 22 0" fill="none" stroke="var(--blaze)" strokeWidth="3.600" strokeLinecap="round" />
-    <path d="m20.500 14 2.500-4 2.500 4 2.500-4 2.500 4 2.500-4 2.500 4M20.500 19l2.500 4 2.500-4 2.500 4 2.500-4 2.500 4 2.500-4" fill="none" stroke="var(--blaze)" strokeWidth="2.200" strokeLinejoin="round" />
-  </svg>
-);
+export const Logo = () => <span className="face mark" aria-hidden><img src={pieceUrl.wN} alt="" /></span>;
 
 /** Counts up when the number changes. */
 export function Count({ to }: { to: number }) {
@@ -42,9 +46,9 @@ export function Count({ to }: { to: number }) {
   return <>{v}</>;
 }
 
-export const Meter = ({ value, label }: { value: number; label?: string }) => (
-  <span className="meter" role="img" aria-label={label ?? `${Math.round(value * 100)} percent`}>
-    <motion.i initial={{ scaleX: 0 }} animate={{ scaleX: value }} transition={{ type: 'spring', stiffness: 90, damping: 18, delay: 0.1 }} />
+export const Meter = ({ value, label, color }: { value: number; label?: string; color?: string }) => (
+  <span className="meter" style={color ? ({ '--c': color } as React.CSSProperties) : undefined} role="img" aria-label={label ?? `${Math.round(value * 100)} percent`}>
+    <motion.i initial={{ scaleX: 0 }} animate={{ scaleX: Math.min(1, value) }} transition={{ type: 'spring', stiffness: 90, damping: 18, delay: 0.1 }} />
   </span>
 );
 
@@ -70,4 +74,23 @@ export function Cheer() {
       })}
     </div>
   );
+}
+
+/** The coach: a knight that speaks. */
+export const Coach = ({ children }: { children: ReactNode }) => (
+  <>
+    <span className="face" aria-hidden><img src={pieceUrl.wN} alt="" /></span>
+    <div className="bubble">{children}</div>
+  </>
+);
+export const Stars = ({ n }: { n: number }) => (
+  <p className="stars" role="img" aria-label={`${n} of 3 stars`}>
+    {[1, 2, 3].map((i) => <motion.span key={i} className={i <= n ? 'full' : ''} initial={{ scale: 0, rotate: -50 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 420, damping: 15, delay: 0.12 + i * 0.13 }}><Icon n="star" size={38} /></motion.span>)}
+  </p>
+);
+/** Points earned by the exercise that just ended, and how far the next level is. */
+export function XpBar() {
+  const xp = useStore((s) => s.xp);
+  const l = levelOf(xp);
+  return <div className="xp"><b>+{earned} XP</b><Meter value={l.part} label={`Level ${l.n}, ${l.left} of ${l.need} points`} /><span>Level {l.n}</span></div>;
 }

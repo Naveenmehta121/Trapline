@@ -4,6 +4,7 @@ import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, use
 import type { Side } from '../lib/content';
 import { useStore } from '../lib/store';
 import { pieceUrl } from './pieces';
+import { Icon } from './ui';
 
 export type Move = { from: string; to: string; promotion?: string };
 export type Arrow = { from: string; to: string; tone?: 'guide' | 'hint' };
@@ -60,7 +61,7 @@ const PieceView = memo(function PieceView({ p, side, grab, toppled, intro, drag,
   const [x, y] = xy(p.sq, side);
   const ox = useMotionValue(0), oy = useMotionValue(0), lift = useMotionValue(0);
   const scale = useTransform(lift, [0, 1], [1, 1.17]);
-  const shadow = useTransform(lift, [0, 1], ['drop-shadow(0 1px 1px rgb(20 24 50 / .28))', 'drop-shadow(0 9px 7px rgb(20 24 50 / .34))']);
+  const shadow = useTransform(lift, [0, 1], ['drop-shadow(0 2px 1.5px rgb(20 10 0 / .4))', 'drop-shadow(0 13px 9px rgb(20 10 0 / .42))']);
   const tilt = useMotionValue(0);
   const [flying, setFlying] = useState(false);
   const last = useRef(p.sq), wasDragged = useRef(false), px = useRef(0);
@@ -334,6 +335,7 @@ export default function Board({ fen, side = 'white', movable = null, onMove, las
       {fx && !still && (fx.kind === 'good' || fx.kind === 'bad') && (
         <div key={fx.id} className="cell fx" style={{ left: `${xy(fx.sq, side)[0] * 12.5}%`, top: `${xy(fx.sq, side)[1] * 12.5}%` }}>
           <motion.b className={`ring ${fx.kind}`} initial={{ scale: 0.75, opacity: 0.9 }} animate={{ scale: 1.5, opacity: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }} />
+          <motion.b className={`stamp ${fx.kind}`} initial={{ scale: 0, rotate: -40, opacity: 1 }} animate={{ scale: [0, 1.15, 1, 1, 0.6], rotate: 0, opacity: [1, 1, 1, 1, 0] }} transition={{ duration: 1, times: [0, 0.16, 0.26, 0.8, 1] }}><Icon n={fx.kind === 'good' ? 'check' : 'close'} /></motion.b>
         </div>
       )}
       <AnimatePresence>

@@ -20,7 +20,7 @@ class Engine {
   }
   send(s) { this.p.stdin.write(s + '\n'); }
   /** Scores are centipawns from White's side; mate in n is +-(100000 - n). */
-  analyse(fen, { depth = 16, multipv = 1 } = {}) {
+  analyse(fen, { depth = 16, multipv = 1, nodes } = {}) {
     const sign = fen.split(' ')[1] === 'w' ? 1 : -1;
     return new Promise((res) => {
       const byDepth = {};
@@ -31,12 +31,12 @@ class Engine {
           const cp = m[3] === 'cp' ? v : v > 0 ? 100000 - v : -100000 - v;
           (byDepth[m[1]] ??= [])[(+m[2] || 1) - 1] = { cp: cp * sign, pv: m[5].split(' ') };
         } else if (l.startsWith('bestmove')) {
-          res({ byDepth, final: byDepth[Math.max(...Object.keys(byDepth).map(Number))] ?? [] });
+          res({ byDepth, final: (() => { const ds = Object.keys(byDepth).map(Number).sort((a, b) => b - a); return byDepth[ds.find((d) => byDepth[d].filter(Boolean).length >= Math.min(multipv, byDepth[ds.at(-1)].length)) ?? ds[0]] ?? []; })() });
         }
       };
       this.send(`setoption name MultiPV value ${multipv}`);
       this.send(`position fen ${fen}`);
-      this.send(`go depth ${depth}`);
+      this.send(nodes ? `go nodes ${nodes}` : `go depth ${depth}`);
     });
   }
   quit() { this.send('quit'); }

@@ -14,8 +14,8 @@ export default defineConfig({
         name: 'TrapLine: chess openings and traps',
         short_name: 'TrapLine',
         description: 'Learn chess openings and their traps by playing them on the board. Free.',
-        theme_color: '#20264a',
-        background_color: '#20264a',
+        theme_color: '#0b0b0e',
+        background_color: '#0b0b0e',
         display: 'standalone',
         start_url: './',
         icons: [
@@ -25,7 +25,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,json,wasm}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,json,wasm}'],
         maximumFileSizeToCacheInBytes: 4_000_000,
       },
     }),

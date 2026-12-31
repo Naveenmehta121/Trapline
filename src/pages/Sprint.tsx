@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import Board, { type Fx, type Move } from '../components/Board';
 import { Cheer, Count, Icon, Page, useTitle } from '../components/ui';
@@ -28,13 +28,16 @@ const accepted = (() => {
 })();
 
 export default function Sprint() {
-  useTitle('Sprint');
+  const [q] = useSearchParams();
+  const course = courseBySlug.get(q.get('course') ?? '');
+  useTitle(course ? `Sprint: ${course.title}` : 'Sprint');
   const best = useStore((s) => s.sprintBest);
   const pool = useMemo(() => {
+    if (course) return course.lines;
     const known = allLines.filter((l) => getState().lines[lineKey(l)]);
     return known.length >= 5 ? known : allLines.filter((l) => courseBySlug.get(l.course)!.level === 'Beginner');
-  }, []);
-  const own = pool.length < allLines.length && pool.every((l) => getState().lines[lineKey(l)]);
+  }, [course]);
+  const own = !course && pool.length < allLines.length && pool.every((l) => getState().lines[lineKey(l)]);
   const deal = (): Card => {
     const line = pool[Math.floor(Math.random() * pool.length)];
     const plies = line.sans.map((_, i) => i).filter((i) => isMine(line.side, i) && i >= 3);
@@ -87,7 +90,7 @@ export default function Sprint() {
           {phase === 'run' ? (
             <>
               <p className="big"><AnimatePresence mode="popLayout"><motion.b key={score} initial={{ y: 26, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -26, opacity: 0 }} transition={{ type: 'spring', stiffness: 480, damping: 28 }}>{score}</motion.b></AnimatePresence></p>
-              <p className="lives" aria-label={`${lives} chances left`}>{Array.from({ length: LIVES }, (_, i) => <i key={i} className={i < lives ? '' : 'gone'} />)}<span>{Math.ceil(left)} seconds</span></p>
+              <p className="lives" aria-label={`${lives} chances left`}>{Array.from({ length: LIVES }, (_, i) => <i key={i} className={i < lives ? '' : 'gone'}><Icon n="heart" /></i>)}<span>{Math.ceil(left)} seconds</span></p>
               <h1>{bad ? `It was ${m.san}` : `Find ${card.line.side === 'white' ? 'White' : 'Black'}’s move`}</h1>
               <p className="lead">{courseBySlug.get(card.line.course)!.title}</p>
             </>
@@ -102,10 +105,10 @@ export default function Sprint() {
             </div>
           ) : (
             <>
-              <h1>Sprint</h1>
-              <p className="lead">{TIME} seconds, three chances. Positions from {own ? 'the lines you have learned' : 'the beginner courses'} appear one after another. Play the book move.</p>
+              <h1>{course ? `${course.title} sprint` : 'Sprint'}</h1>
+              <p className="lead">{TIME} seconds, three chances. Positions from {course ? 'this opening' : own ? 'the lines you have learned' : 'the beginner courses'} appear one after another. Play the book move.</p>
               <p className="verdict">Your best: {best}</p>
-              <div className="row"><button className="btn go" onClick={start}><Icon n="clock" />Start</button></div>
+              <div className="row"><button className="btn go big-btn" onClick={start}><Icon n="bolt" />Start</button></div>
             </>
           )}
         </section>

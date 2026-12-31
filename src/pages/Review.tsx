@@ -49,7 +49,7 @@ export default function Review() {
     );
   }
   return (
-    <Page className="play">
+    <Page className="play focus">
       <LinePlayer key={i} line={line} mode="recall" onFinish={finish}
         head={
           <header className="lesson-head">

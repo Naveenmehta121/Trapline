@@ -2,12 +2,25 @@ import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { MiniBoard } from '../components/Board';
-import { Count, Meter, Page, useTitle } from '../components/ui';
-import { START, courses } from '../lib/content';
-import { dayStreak, exportData, importData, progressOf, resetData, saveSettings, today, useStore, type Settings } from '../lib/store';
+import { Count, Icon, Meter, Page, useTitle } from '../components/ui';
+import { pieceUrl } from '../components/pieces';
+import { START, courses, lineByKey } from '../lib/content';
+import { dayStreak, exportData, importData, levelOf, progressOf, puzzleRating, resetData, saveSettings, today, useStore, type Settings, type State } from '../lib/store';
 import { play } from '../lib/sound';
 
 const WEEKS = 16;
+const kinds = (s: State, k: string) => Object.keys(s.lines).filter((x) => lineByKey.get(x)?.kind === k).length;
+const BADGES: [string, string, string, (s: State) => boolean][] = [
+  ['wP', 'First steps', 'Learn one line', (s) => Object.keys(s.lines).length >= 1],
+  ['bP', 'Trapper', 'Learn 10 traps', (s) => kinds(s, 'trap') >= 10],
+  ['wB', 'Theorist', 'Learn 25 theory lines', (s) => kinds(s, 'theory') >= 25],
+  ['wN', 'One week', 'Practise 7 days in a row', (s) => dayStreak(s) >= 7],
+  ['bN', 'Sharp eyes', 'Solve 100 puzzles', (s) => Object.keys(s.puzzles.solved).length >= 100],
+  ['wR', 'By heart', 'Know 50 lines', (s) => Object.values(s.lines).filter((r) => r.clean >= 2).length >= 50],
+  ['bQ', 'Fast hands', 'Score 25 in a sprint', (s) => s.sprintBest >= 25],
+  ['wK', 'Full repertoire', 'Finish a whole opening', (s) => courses.some((c) => progressOf(s, c).seen === c.lines.length)],
+];
+const RANK: Record<string, string> = { Pawn: 'wP', Knight: 'wN', Bishop: 'wB', Rook: 'wR', Queen: 'wQ', King: 'wK' };
 export default function Progress() {
   useTitle('Progress');
   const s = useStore((x) => x);
@@ -15,6 +28,7 @@ export default function Progress() {
   const [sure, setSure] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const rows = courses.map((c) => ({ c, p: progressOf(s, c) })).filter((r) => r.p.seen).sort((a, b) => b.p.seen - a.p.seen);
+  const lvl = levelOf(s.xp);
   const known = rows.reduce((a, r) => a + r.p.known, 0);
   const cells = useMemo(() => {
     const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - (WEEKS - 1) * 7);
@@ -37,12 +51,21 @@ export default function Progress() {
   return (
     <Page>
       <h1>Progress</h1>
+      <section className="panel rank">
+        <img src={pieceUrl[RANK[lvl.rank]]} alt="" />
+        <h2>Level {lvl.n}, {lvl.rank}</h2>
+        <Meter value={lvl.part} label={`${lvl.left} of ${lvl.need} points`} />
+        <small>{lvl.need - lvl.left} XP to level {lvl.n + 1}</small>
+      </section>
       <section className="today">
-        <div className="tile"><b><Count to={dayStreak(s)} /></b><span>days in a row</span></div>
+        <div className="tile"><b><Count to={dayStreak(s)} /></b><span>{dayStreak(s) === 1 ? 'day in a row' : 'days in a row'}</span></div>
         <div className="tile"><b><Count to={Object.keys(s.lines).length} /></b><span>lines learned</span></div>
         <div className="tile"><b><Count to={known} /></b><span>lines known by heart</span></div>
         <div className="tile"><b><Count to={Object.keys(s.puzzles.solved).length} /></b><span>puzzles solved</span></div>
+        <div className="tile"><b><Count to={puzzleRating(s)} /></b><span>puzzle rating</span></div>
       </section>
+      <h2>Badges</h2>
+      <ul className="badges">{BADGES.map(([p, name, how, won]) => { const w = won(s); return <li key={name} className={`badge${w ? ' won' : ''}`}><img src={pieceUrl[p]} alt="" /><b>{name}{w && <span className="ok"><Icon n="check" size={16} /></span>}</b><small>{how}</small></li>; })}</ul>
       <h2>The last {WEEKS} weeks</h2>
       <div className="heat" role="img" aria-label={`Practised on ${cells.filter((c) => c.n).length} days in the last ${WEEKS} weeks`}>
         {cells.map((c, i) => <motion.i key={c.k} title={`${c.k}: ${c.n}`} className={c.future ? 'fut' : `h${c.n === 0 ? 0 : c.n < 4 ? 1 : c.n < 10 ? 2 : 3}`} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: Math.floor(i / 7) * 0.02, duration: 0.2 }} />)}
@@ -54,8 +77,8 @@ export default function Progress() {
       <h2>Settings</h2>
       <div className="settings">
         <div>
-          <Pick k="theme" label="Appearance" opts={[['system', 'Match device'], ['light', 'Light'], ['dark', 'Dark']]} />
-          <Pick k="board" label="Board" opts={[['dusk', 'Dusk'], ['birch', 'Birch'], ['moss', 'Moss'], ['slate', 'Slate']]} />
+          <Pick k="theme" label="Appearance" opts={[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match device']]} />
+          <Pick k="board" label="Board" opts={[['walnut', 'Walnut'], ['ebony', 'Ebony'], ['emerald', 'Emerald'], ['ocean', 'Ocean'], ['marble', 'Marble']]} />
           <Pick k="pace" label="Piece speed" opts={[['calm', 'Calm'], ['normal', 'Normal'], ['quick', 'Quick']]} />
           <Pick k="sound" label="Sound" opts={[[true, 'On'], [false, 'Off']]} />
         </div>
@@ -71,7 +94,7 @@ export default function Progress() {
           : <button className="btn" onClick={() => setSure(true)}>Erase progress</button>}
       </div>
       {msg && <p role="status" className="verdict">{msg}</p>}
-      <p className="faint">Openings and annotations by TrapLine, checked with Stockfish. Opening names from the Lichess project (CC0). Pieces by Colin M.L. Burnett.</p>
+      <p className="foot">Courses by TrapLine, checked with Stockfish. Opening names, game statistics and puzzles from the Lichess open database. Piece shapes by RhosGFX.</p>
     </Page>
   );
 }

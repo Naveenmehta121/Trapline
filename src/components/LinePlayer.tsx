@@ -3,7 +3,7 @@ import { Chess } from 'chess.js';
 import { AnimatePresence, motion } from 'motion/react';
 import Board, { type Arrow, type Fx, type Move } from './Board';
 import MoveList from './MoveList';
-import { Icon } from './ui';
+import { Coach, Icon } from './ui';
 import { START, courseBySlug, isMine, moveNo, type Line } from '../lib/content';
 import { usePace } from '../lib/store';
 import { moveSound, play } from '../lib/sound';
@@ -117,18 +117,18 @@ export default function LinePlayer({ line, mode, head, onFinish, finished }: Pro
   const sprung = lastTheirs && ply - 1 === line.mistake;
 
   return (
-    <div className="stage">
+    <div className={`stage${ply > 0 ? ' started' : ''}${done && view === null && !auto ? ' done' : ''}`}>
       <div className="stage-board">
         <Board fen={fen} side={boardSide} movable={mine && !ghost && view === null && !auto ? (side === 'white' ? 'w' : 'b') : null} onMove={tryMove}
           lastMove={lm} arrows={arrows} glow={mine && hint === 1 && view === null ? next.uci.slice(0, 2) : null} fx={fx} mated={mated} pace={pace} label={line.name} />
         <div className="track" aria-hidden>
           <motion.i animate={{ scaleX: ply / moves.length }} transition={{ type: 'spring', stiffness: 160, damping: 24 }} />
-          {line.mistake !== undefined && <b style={{ left: `${((line.mistake + 1) / moves.length) * 100}%` }} className={ply > line.mistake ? 'shut' : ''} />}
+          {line.mistake !== undefined && <b style={{ left: `${((line.mistake + 1) / moves.length) * 100}%` }} className={ply > line.mistake ? 'shut' : ''}><Icon n="trap" size={16} /></b>}
         </div>
       </div>
       <section className="coach">
         {head}
-        <div className="say" aria-live="polite">
+        <div className="say" aria-live="polite"><Coach>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={done ? 'done' : view !== null ? 'view' : mine ? `m${ply}` : 'wait'} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.17 }}>
               {done ? finished(mistakes, restart) : view !== null ? (
@@ -140,28 +140,29 @@ export default function LinePlayer({ line, mode, head, onFinish, finished }: Pro
               ) : mine || auto ? (
                 <>
                   {ply === 0 && <p className="goal">{line.goal}</p>}
-                  {lastMine?.note && <p className="why"><b>{lastMine.san}</b> {lastMine.note}</p>}
+                  {lastMine?.note && <p className="why mine"><b>{lastMine.san}</b> {lastMine.note}</p>}
                   {sprung && <p className="sprung"><Icon n="trap" size={20} /> {them} stepped into it</p>}
                   {lastTheirs && <p className="them"><b>{them} played {lastTheirs.san}.</b> {lastTheirs.note}</p>}
+                  {lastTheirs?.pct && lastTheirs.pct < 97 && <p className="pct" style={{ '--v': `${lastTheirs.pct}%` } as React.CSSProperties}><i />{lastTheirs.pct}% of players choose this</p>}
                   {auto ? <p className="ask">Watching the line</p> : guide ? (
-                    <><p className="ask">Play {next.san}</p>{next.note && <p>{next.note}</p>}</>
+                    <><p className="ask">Play <kbd>{next.san}</kbd></p>{next.note && <p>{next.note}</p>}</>
                   ) : <p className="ask">{sprung ? 'Now punish it' : 'Your move'}</p>}
                 </>
-              ) : <p className="ask dim">{ply === 0 ? line.goal : `${them} is thinking`}</p>}
+              ) : ply === 0 ? <p className="goal">{line.goal}</p> : <><p className="ask dim">{them} is thinking</p><p className="dots" aria-hidden><i /><i /><i /></p></>}
             </motion.div>
           </AnimatePresence>
           <AnimatePresence>
             {tip && !done && <motion.p className="tip" key={tip + missHere} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>{tip}</motion.p>}
           </AnimatePresence>
-        </div>
+        </Coach></div>
         <MoveList sans={line.sans} shown={ply} at={at} mistake={line.mistake} onPick={(p) => setView(p >= ply ? null : p)} />
-        <div className="tools">
+        {(!done || view !== null) && <div className="tools">
           {!guide && <button className="btn" onClick={askHint} disabled={!mine || hint >= 2}><Icon n="bulb" />Hint</button>}
           {guide && ply === 0 && !auto && <button className="btn" onClick={() => setAuto(true)}><Icon n="play" />Show me</button>}
           {auto && <button className="btn" onClick={restart}>Stop and play it myself</button>}
           <button className="btn" onClick={restart} disabled={ply === 0}><Icon n="repeat" />Restart</button>
-          <button className="btn" onClick={() => setFlip((f) => !f)} aria-label="Flip board"><Icon n="flip" /></button>
-        </div>
+          <button className="btn sq-btn" onClick={() => setFlip((f) => !f)} aria-label="Flip board"><Icon n="flip" /></button>
+        </div>}
       </section>
     </div>
   );

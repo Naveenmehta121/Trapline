@@ -2,10 +2,10 @@ import { Chess } from 'chess.js';
 import raw from '../data/courses.json';
 
 export type Side = 'white' | 'black';
-export type LineMove = { san: string; note?: string; uci: string; before: string; after: string };
+export type LineMove = { san: string; note?: string; pct?: number; uci: string; before: string; after: string };
 export type Line = {
   id: string; course: string; side: Side; kind: 'theory' | 'trap'; name: string; pattern: string | null;
-  goal: string; takeaway: string; eval: number | string; mistake?: number; sans: string[]; moves: LineMove[];
+  goal: string; takeaway: string; eval: number | string; mistake?: number; chapter: string; sans: string[]; moves: LineMove[];
 };
 export type Course = {
   slug: string; title: string; side: Side; eco: string; level: string; soundness: string; summary: string;
@@ -15,15 +15,15 @@ export type Course = {
 export const START = new Chess().fen();
 
 /** Plays out SAN moves once and caches positions on first use. */
-export function expand(sans: string[], notes: (string | undefined)[] = []): LineMove[] {
+export function expand(sans: string[], notes: (string | undefined)[] = [], pct: (number | undefined)[] = []): LineMove[] {
   const g = new Chess();
   return sans.map((s, i) => {
     const m = g.move(s);
-    return { san: m.san, note: notes[i], uci: m.lan, before: m.before, after: m.after };
+    return { san: m.san, note: notes[i] || undefined, pct: pct[i], uci: m.lan, before: m.before, after: m.after };
   });
 }
 
-type RawLine = Omit<Line, 'moves' | 'sans' | 'course' | 'side'> & { moves: [string, string?][] };
+type RawLine = Omit<Line, 'moves' | 'sans' | 'course' | 'side'> & { moves: [string, string?, number?][] };
 export const courses: Course[] = (raw as unknown as (Omit<Course, 'lines'> & { lines: RawLine[] })[]).map((c) => ({
   ...c,
   lines: c.lines.map((l) => {
@@ -31,7 +31,7 @@ export const courses: Course[] = (raw as unknown as (Omit<Course, 'lines'> & { l
     const sans = l.moves.map((m) => m[0]);
     return {
       ...l, course: c.slug, side: c.side, sans,
-      get moves() { return (cache ??= expand(sans, l.moves.map((m) => m[1]))); },
+      get moves() { return (cache ??= expand(sans, l.moves.map((m) => m[1]), l.moves.map((m) => m[2]))); },
     };
   }),
 }));
@@ -104,3 +104,12 @@ export function trail(course: Course): TrailRow[] {
   walk(course.lines, 0, -1, 0);
   return rows;
 }
+
+/** Lines grouped into named variations, in the order the opening branches. */
+export function chapters(course: Course): { name: string; lines: Line[] }[] {
+  const out = new Map<string, Line[]>();
+  for (const { line } of trail(course)) out.set(line.chapter, [...(out.get(line.chapter) ?? []), line]);
+  return [...out].map(([name, lines]) => ({ name, lines })).sort((a, b) => +(a.name === 'Sidelines') - +(b.name === 'Sidelines'));
+}
+export const ordered = (course: Course) => chapters(course).flatMap((c) => c.lines);
+export const count = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`;

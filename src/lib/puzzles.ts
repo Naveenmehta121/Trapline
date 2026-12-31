@@ -1,4 +1,4 @@
-export type Puzzle = { id: string; o: string; fen: string; m: string[]; lv: 1 | 2 | 3; mate: number; gain: number };
+export type Puzzle = { id: string; o: string; fen: string; m: string[]; r: number; mate: number; t: string };
 let cache: Promise<Puzzle[]> | undefined;
 export const loadPuzzles = () => (cache ??= getJson<Puzzle[]>('puzzles').catch((e) => { cache = undefined; throw e; }));
 let eco: Promise<[string, string, string][]> | undefined;

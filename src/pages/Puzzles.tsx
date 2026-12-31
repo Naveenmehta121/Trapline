@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import QuickPuzzle from '../components/QuickPuzzle';
-import { Count, Page, useTitle } from '../components/ui';
+import { Count, Page, XpBar, useTitle } from '../components/ui';
 import { courseBySlug, courses } from '../lib/content';
 import { loadPuzzles, type Puzzle } from '../lib/puzzles';
-import { getState, recordPuzzle, useStore } from '../lib/store';
+import { getState, puzzleRating, recordPuzzle, useStore } from '../lib/store';
 
-const LEVEL = { 1: 'Warm-up', 2: 'Tactician', 3: 'Deep trap' } as const;
-/** Unsolved first, then the ones that needed help, then everything again. */
-function pick(list: Puzzle[], not?: string): Puzzle | undefined {
-  const { solved } = getState().puzzles;
+const BANDS = { easy: ['Easy', 0, 1100], medium: ['Medium', 1100, 1600], hard: ['Hard', 1600, 9999] } as const;
+const THEME: Record<string, string> = { smotheredMate: 'Smothered mate', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', trappedPiece: 'Trapped piece', deflection: 'Deflection', attraction: 'Attraction', sacrifice: 'Sacrifice', hangingPiece: 'Loose piece', quietMove: 'Quiet move', exposedKing: 'Exposed king', attackingF2F7: 'Weak f-pawn' };
+/** Unsolved first, then the ones that needed help, then everything again. "For you" stays close to your own rating. */
+function pick(all: Puzzle[], near: boolean, not?: string): Puzzle | undefined {
+  const s = getState(), { solved } = s.puzzles, me = puzzleRating(s);
+  const list = near && all.length > 30 ? all.filter((p) => !solved[p.id]).sort((a, b) => Math.abs(a.r - me) - Math.abs(b.r - me)).slice(0, 24) : all;
   const pool = list.filter((p) => p.id !== not);
   for (const want of [undefined, 1, 2]) {
     const c = pool.filter((p) => solved[p.id] === want);
@@ -28,11 +30,12 @@ export default function Puzzles() {
   const [cur, setCur] = useState<Puzzle>();
   const [turn, setTurn] = useState(0);
   const stats = useStore((s) => s.puzzles);
+  const rating = useStore(puzzleRating);
   useEffect(() => { loadPuzzles().then(setAll, () => setErr(true)); }, []);
-  const list = useMemo(() => (all ?? []).filter((p) => (!opening || p.o === opening) && (!level || String(p.lv) === level)), [all, opening, level]);
-  useEffect(() => { setCur(pick(list)); setTurn((t) => t + 1); }, [list]);
-  const next = () => { setCur((c) => pick(list, c?.id)); setTurn((t) => t + 1); };
-  const solved = useCallback((clean: boolean) => { if (cur) recordPuzzle(cur.id, clean); }, [cur]);
+  const list = useMemo(() => (all ?? []).filter((p) => (!opening || p.o === opening) && (!(level in BANDS) || (p.r >= BANDS[level as 'easy'][1] && p.r < BANDS[level as 'easy'][2]))), [all, opening, level]);
+  useEffect(() => { setCur(pick(list, !level)); setTurn((t) => t + 1); }, [list]); // eslint-disable-line
+  const next = () => { scrollTo({ top: 0 }); setCur((c) => pick(list, !level, c?.id)); setTurn((t) => t + 1); };
+  const solved = useCallback((clean: boolean) => { if (cur) recordPuzzle(cur.id, clean, cur.o, cur.r); }, [cur]);
   const set = (k: string, v: string) => { const n = new URLSearchParams(q); if (v) n.set(k, v); else n.delete(k); setQ(n, { replace: true }); };
   const counts = useMemo(() => (all ?? []).reduce<Record<string, number>>((a, p) => ((a[p.o] = (a[p.o] ?? 0) + 1), a), {}), [all]);
 
@@ -46,11 +49,11 @@ export default function Puzzles() {
       </label>
       <label>Level
         <select id="pz-level" value={level} onChange={(e) => set('level', e.target.value)}>
-          <option value="">Mixed</option>
-          {([1, 2, 3] as const).map((l) => <option key={l} value={l}>{LEVEL[l]}</option>)}
+          <option value="">For you</option>
+          {Object.entries(BANDS).map(([k, [name]]) => <option key={k} value={k}>{name}</option>)}
         </select>
       </label>
-      <p className="scores"><span><b><Count to={stats.streak} /></b> in a row</span><span><b><Count to={stats.best} /></b> best</span><span><b><Count to={Object.keys(stats.solved).length} /></b> solved</span></p>
+      <p className="scores"><span><b className="t-gold"><Count to={rating} /></b>your rating</span><span><b><Count to={stats.streak} /></b>in a row</span><span><b><Count to={Object.keys(stats.solved).length} /></b>solved</span></p>
     </div>
   );
   if (err) return <Page><h1>Puzzles didn’t load</h1><p>Check your connection and try again.</p><button className="btn go" onClick={() => { setErr(false); loadPuzzles().then(setAll, () => setErr(true)); }}>Try again</button></Page>;
@@ -63,9 +66,10 @@ export default function Puzzles() {
       <QuickPuzzle key={cur.id + turn} fen={cur.fen} moves={cur.m} side={c.side} onSolved={solved}
         intro={(ok) => (
           <>
-            <p className="crumb">{LEVEL[cur.lv]} from the {c.title}</p>
+            <p className="chips"><span className="chip risk">Rated {cur.r}</span><span className="chip">{c.title}</span>{ok && THEME[cur.t] && <span className="chip trap">{THEME[cur.t]}</span>}</p>
             <h1>{ok ? 'Solved' : cur.mate ? `Mate in ${cur.mate}` : `Punish ${them}’s mistake`}</h1>
-            <p className="lead">{ok ? (cur.mate ? 'Checkmate.' : 'That leaves you with a decisive advantage.') : `You play ${c.side === 'white' ? 'White' : 'Black'}. Only one move works.`}</p>
+            <p className="lead">{ok ? (cur.mate ? 'Checkmate.' : 'Well found.') : `You play ${c.side === 'white' ? 'White' : 'Black'}. Find the best move.`}</p>
+            {ok && <><XpBar /><p className="faint"><a href={`https://lichess.org/training/${cur.id}`} target="_blank" rel="noreferrer">See this puzzle on Lichess</a></p></>}
           </>
         )}
         after={<button className="btn go" autoFocus onClick={next}>Next puzzle</button>} extra={filters} />

@@ -2,10 +2,10 @@ import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/figtree/wght.css';
 import './styles.css';
 import { Icon, Logo, Page } from './components/ui';
-import { dueLines, useStore } from './lib/store';
+import { dayStreak, dueLines, levelOf, useStore } from './lib/store';
 import Home from './pages/Home';
 import Openings, { Opening } from './pages/Openings';
 import Learn, { FreeLine } from './pages/Learn';
@@ -21,10 +21,12 @@ const NAV = [
   ['/', 'home', 'Home'], ['/openings', 'book', 'Openings'], ['/traps', 'trap', 'Traps'], ['/puzzles', 'puzzle', 'Puzzles'], ['/progress', 'chart', 'Progress'],
 ] as const;
 const MORE = [['/review', 'Review'], ['/sprint', 'Sprint'], ['/arena', 'Play'], ['/library', 'Library']] as const;
+const Ring = ({ v }: { v: number }) => <svg viewBox="0 0 26 26" fill="none" strokeWidth="2.6" aria-hidden><circle cx="13" cy="13" r="11.300" stroke="var(--rule-2)" /><motion.circle cx="13" cy="13" r="11.300" stroke="var(--gold)" strokeLinecap="round" initial={false} animate={{ pathLength: Math.max(0.02, v) }} transition={{ type: 'spring', stiffness: 80, damping: 18 }} /></svg>;
 
 function Shell() {
   const loc = useLocation();
   const due = useStore((s) => dueLines(s).length);
+  const streak = useStore(dayStreak), xp = useStore((s) => s.xp), lvl = levelOf(xp);
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
   return (
     <>
@@ -38,8 +40,12 @@ function Shell() {
           ))}
         </nav>
         <nav className="more" aria-label="Practice">
-          {MORE.map(([to, label]) => <NavLink key={to} to={to}>{label}{to === '/review' && due > 0 && <em>{due}</em>}</NavLink>)}
+          {MORE.map(([to, label]) => <NavLink key={to} to={to} className={to === '/library' ? 'wide' : ''}>{label}{to === '/review' && due > 0 && <em>{due}</em>}</NavLink>)}
         </nav>
+        <div className="stats">
+          <Link to="/progress" className={`flame${streak ? ' lit' : ''}`} aria-label={`${streak} days in a row`}><Icon n="flame" />{streak}</Link>
+          <Link to="/progress" aria-label={`Level ${lvl.n}, ${lvl.rank}`}><span className="lvl"><Ring v={lvl.part} />{lvl.n}</span>{xp} XP</Link>
+        </div>
       </header>
       <AnimatePresence mode="wait" initial={false}>
         <Routes location={loc} key={loc.pathname}>

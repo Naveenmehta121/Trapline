@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import LinePlayer, { type Mode } from '../components/LinePlayer';
-import { Cheer, Icon, Page, useTitle } from '../components/ui';
-import { courseBySlug, evalText, expand, isMine, trail, type Line, type Side } from '../lib/content';
+import { Cheer, Icon, Page, Stars, XpBar, useTitle } from '../components/ui';
+import { PATTERNS, courseBySlug, evalText, expand, isMine, ordered, type Line, type Side } from '../lib/content';
 import { recordRun } from '../lib/store';
 
 export function whenText(d: Date) {
@@ -19,10 +19,12 @@ export function Result({ line, mode, mistakes, due, children }: { line: Line; mo
   return (
     <div className="result">
       {(clean || mode === 'learn') && <Cheer />}
+      <Stars n={mode === 'learn' ? 1 : clean ? 3 : mistakes <= 2 ? 2 : 1} />
       <h2>{mode === 'learn' ? 'Line learned' : clean ? 'Perfect recall' : mistakes === 1 ? 'One slip' : `${mistakes} slips`}</h2>
       {line.takeaway && <p className="take">{line.takeaway}</p>}
       {line.goal && <p className="verdict">{evalText(line)}</p>}
       {due && mode === 'recall' && <p className="verdict"><Icon n="clock" size={17} /> You will see this line again {whenText(due)}</p>}
+      {due && <XpBar />}
       <div className="row">{children}</div>
     </div>
   );
@@ -41,7 +43,7 @@ export default function Learn() {
   useTitle(line?.name ?? '');
   const next = useMemo(() => {
     if (!course || !line) return undefined;
-    const rows = trail(course).map((r) => r.line);
+    const rows = ordered(course);
     return rows[rows.indexOf(line) + 1];
   }, [course, line]);
   const finish = useCallback((m: number) => { if (line) setDue(recordRun(line, m, mode === 'learn')); }, [line, mode]);
@@ -49,15 +51,16 @@ export default function Learn() {
   const mate = line.sans.at(-1)!.includes('#');
 
   return (
-    <Page className="play">
+    <Page className="play focus">
       <LinePlayer key={line.id + mode + round} line={line} mode={mode} onFinish={finish}
         head={
           <header className="lesson-head">
             <Link to={`/opening/${course.slug}`} className="crumb"><Icon n="back" size={18} />{course.title}</Link>
             <h1>{line.name}</h1>
+            <div className="chips"><span className={`chip ${line.kind}`}>{line.kind === 'trap' ? PATTERNS[line.pattern!]?.name : 'Theory'}</span><span className="chip">{line.chapter}</span></div>
             <div className="seg" role="group" aria-label="Mode">
               <button aria-pressed={mode === 'learn'} onClick={() => setQ({}, { replace: true })}>Guided</button>
-              <button aria-pressed={mode === 'recall'} onClick={() => setQ({ mode: 'recall' }, { replace: true })}>From memory</button>
+              <button aria-pressed={mode === 'recall'} onClick={() => setQ({ mode: 'recall' }, { replace: true })}><span className="wide-only">From memory</span><span className="phone-only">Memory</span></button>
             </div>
           </header>
         }
@@ -67,6 +70,7 @@ export default function Learn() {
               : m > 0 ? <button className="btn go" onClick={() => { restart(); setRound((r) => r + 1); }}>Try again</button>
               : next ? <button className="btn go" onClick={() => nav(`/learn/${course.slug}/${next.id}`)}>Next: {next.name}</button>
               : <Link className="btn go" to={`/opening/${course.slug}`}>Back to the course</Link>}
+            <button className="btn" onClick={restart}><Icon n="repeat" />Again</button>
             {!mate && <Link className="btn" to={playOnUrl(line)}><Icon n="swords" />Play on</Link>}
           </Result>
         )} />
@@ -87,14 +91,14 @@ export function FreeLine() {
     try {
       const moves = expand(text.split('_').filter(Boolean));
       if (!moves.some((_, i) => isMine(side, i))) return null;
-      return { id: 'free', course: '', side, kind: 'theory', name, pattern: null, goal: '', takeaway: '', eval: 0, sans: moves.map((m) => m.san), moves };
+      return { id: 'free', course: '', side, kind: 'theory', name, pattern: null, goal: '', takeaway: '', eval: 0, chapter: '', sans: moves.map((m) => m.san), moves };
     } catch { return null; }
   }, [text, side, name]);
   const noop = useCallback(() => {}, []);
   const go = (p: Record<string, string>) => setQ({ ...Object.fromEntries(q), ...p }, { replace: true });
   if (!line) return <Page><h1>That line can’t be played</h1><p>The moves are missing or not legal from the starting position.</p><Link className="btn go" to="/library">Open the library</Link></Page>;
   return (
-    <Page className="play">
+    <Page className="play focus">
       <LinePlayer key={text + side + mode + round} line={line} mode={mode} onFinish={noop}
         head={
           <header className="lesson-head">
@@ -102,7 +106,7 @@ export function FreeLine() {
             <h1>{name}</h1>
             <div className="seg" role="group" aria-label="Mode">
               <button aria-pressed={mode === 'learn'} onClick={() => go({ mode: 'learn' })}>Guided</button>
-              <button aria-pressed={mode === 'recall'} onClick={() => go({ mode: 'recall' })}>From memory</button>
+              <button aria-pressed={mode === 'recall'} onClick={() => go({ mode: 'recall' })}><span className="wide-only">From memory</span><span className="phone-only">Memory</span></button>
             </div>
           </header>
         }
