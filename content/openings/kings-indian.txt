@@ -32,3 +32,119 @@ takeaway: In the Exchange, ...Nxe4 is the answer to Nxe5.
 goal: Break the giant centre with one queen move.
 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 {The Four Pawns Attack.} c5 {Strike at once.} 6. dxc5 {He takes.} Qa5 {Pin the knight and threaten e4.} 7. cxd6 {Greedy.} Nxe4 {The centre explodes.} 8. dxe7 Bxc3+ {Take with check.} 9. bxc3 Qxc3+ {King and rook are forked.} 10. Ke2 Nc6 {Develop. The white king has no shelter.}
 takeaway: ...c5 and ...Qa5 is the cure for a big centre.
+# grown
+
+== trap: The bishop has nowhere to stand #pawn-kick
+goal: Kick the g5 bishop and take it.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 {The King's Indian bishop.} 4. Bf4 d6 {Solid.} 5. e3 O-O {King safe.} 6. Nf3 Nh5 {Chase the bishop. It is White's best minor piece here.} 7. Bg5 h6 {Ask again.} 8. Bd3 {White looks at g6 and leaves the bishop on g5.} hxg5 {Take it.} 9. Nxg5 e5 {Open the centre and the c8 bishop.} 10. h4 exd4 {Trade before White builds an attack.} 11. exd4 Nc6 {Develop with pressure on d4. You are a piece up for a pawn.}
+takeaway: When your h-pawn hits a piece, the opponent has no time for a developing move.
+
+== theory: The Bf4 system
+goal: Chase the bishop, then strike with ...c5 and ...f5.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Bf4 d6 5. e3 O-O 6. Nf3 Nh5 7. Bg5 h6 8. Bh4 c5 {Hit d4.} 9. d5 f5 {Take space on the king side.} 10. Nd2 Qe8 {Protect the h5 knight.} 11. Be2 Bxc3 {Give White doubled pawns.} 12. bxc3 Ng7 {Step back in time.} 13. f4 e5 {Close the centre. Your structure is the healthier one.}
+takeaway: Against Bf4, the knight jump to h5 gains time or the bishop.
+
+== trap: The knight on h3 #loose-piece
+goal: Take on d4, then on e4 and h3.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Bg5 h6 {Ask the bishop at once.} 5. Bd2 d6 {Prepare the break.} 6. e4 c5 {Hit d4.} 7. Nh3 {White avoids the block on f3, but the c8 bishop sees h3.} cxd4 {Take and attack the c3 knight.} 8. Nd5 Nxe4 {Take the second pawn.} 9. Bd3 Nxd2 {Remove a bishop.} 10. Qxd2 Bxh3 {Trade and break the king side.} 11. gxh3 e6 {Hit the last active knight. You are two pawns up.}
+takeaway: A knight on h3 is a target as soon as your d-pawn has moved.
+
+== theory: The early Bg5
+goal: Gain a tempo and play like in the Benko Gambit.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Bg5 h6 5. Bd2 d6 6. e4 c5 7. d5 O-O {King safe.} 8. Qc1 Kh7 {Protect h6.} 9. Nge2 b5 {The break. White is not ready for it.} 10. cxb5 Nbd7 {Develop and leave the pawn for later.} 11. Qc2 e6 {Open the centre too.} 12. dxe6 fxe6 {Take back. The f-file opens.} 13. Nf4 Ne5 {A perfect square. You have full play for the pawn.}
+takeaway: A pawn for open files on the queen side is a good deal when White is behind in development.
+
+== theory: Knight f3: switch to ...d5
+goal: Pressure the centre with ...c5 and ...Bg4.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d5 {A surprise for players who prepared only the King's Indian.} 5. Bf4 O-O {King safe first.} 6. e3 c5 {Hit the centre.} 7. Rc1 cxd4 {Trade and give White an isolated pawn.} 8. exd4 Bg4 {Pin the defender of d4.} 9. Be2 dxc4 {Make the bishop move twice.} 10. Bxc4 Nc6 {Attack d4.} 11. d5 Bxf3 {Remove the defender.} 12. Qxf3 Nd4 {A fine square for the knight.} 13. Qd3 Nd7 {The second knight goes to e5 or b6. The game is level.}
+takeaway: Against 4.Nf3 you may also play in Grünfeld style: let White have a centre and attack it.
+
+== trap: White opens the centre too soon #pawn-kick
+goal: Take twice and roll the pawns forward.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d5 5. Bf4 O-O 6. e3 c5 7. e4 {It looks strong, but every line leads to White's king.} dxe4 {Take.} 8. Nd2 cxd4 {Take again.} 9. Ncxe4 Nxe4 {Trade.} 10. Nxe4 e5 {Kick the bishop.} 11. Bg5 f6 {Kick it again.} 12. Bd2 f5 {Now the knight.} 13. Ng5 h6 {And once more. It has no way back.} 14. c5 hxg5 {You are a piece and more ahead.}
+takeaway: Pushing pawns with your king still on e1 usually helps the side that has castled.
+
+== trap: The knight takes on d5 #fork
+goal: Win the bishop, then hit two knights with ...e6.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d5 5. Bg5 Ne4 {Attack the bishop and c3.} 6. Nxd5 {White takes a pawn and attacks e7.} Nxg5 {Take the bishop.} 7. Nxg5 e6 {One pawn, two knights: d5 is hit by the pawn, g5 by the queen.} 8. Nxc7+ Qxc7 {Take.} 9. Qd2 O-O {King safe.} 10. e3 Qe7 {Attack the g5 knight.} 11. Ne4 b6 {Prepare the long diagonal.} 12. h4 Bb7 {Hit the knight.} 13. f3 Bxe4 {Take it. You have a piece for two pawns.}
+takeaway: When two enemy knights hang, one pawn move can be enough.
+
+== theory: Knight f3 and Bg5
+goal: Win the bishop pair and attack f2.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d5 5. Bg5 Ne4 6. h4 Nxg5 {Take the bishop.} 7. hxg5 dxc4 {Take the pawn while White has to spend time.} 8. Qa4+ c6 {Block.} 9. Qxc4 Qb6 {Look at b2 and f2.} 10. O-O-O O-O {King safe.} 11. e4 e5 {Hit the centre before White attacks on the h-file.} 12. d5 Qxf2 {Take the pawn.} 13. Kb1 Bg4 {Develop. The position is sharp and White's king side is thin.}
+takeaway: Two bishops and quick development balance White's centre.
+
+== theory: The Grünfeld centre
+goal: Trade on d4 and queens, then press the queen side.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d5 5. cxd5 Nxd5 {Take back.} 6. e4 Nxc3 {Trade and give White the big centre.} 7. bxc3 c5 {Attack it at once.} 8. Be3 Qa5 {Pin c3.} 9. Qd2 Nc6 {More pressure on d4.} 10. Rb1 a6 {Stop Rb5.} 11. Rc1 cxd4 {Open the c-file.} 12. cxd4 O-O {King safe.} 13. d5 Qxd2+ {Trade queens.} 14. Nxd2 Nb4 {The knight attacks a2 and d5. Your position is easier to play.}
+takeaway: A big centre is a target. Trade pieces and it gets weaker.
+
+== trap: White takes on c5 #fork
+goal: Take on c3 with check and win the rook.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d5 5. cxd5 Nxd5 6. e4 Nxc3 7. bxc3 c5 8. Be3 Qa5 9. dxc5 {White wins a pawn and opens the diagonal.} Qxc3+ {Take with check.} 10. Bd2 Qxa1 {Take the rook. The queen is lost, but so is White's.} 11. Qxa1 Bxa1 {Take back. You are a rook up.}
+takeaway: In the Grünfeld the diagonal g7 to a1 is loaded. If d4 leaves, everything behind it falls.
+
+== trap: The bishop steps onto a hit square #pawn-kick
+goal: Trade knights and win the bishop.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 {The King's Indian proper.} 5. Bd3 Nc6 {Hit d4. The bishop on d3 blocks its protection.} 6. d5 Nd4 {Jump in. The g7 bishop supports the knight.} 7. Nge2 e5 {Hold d4.} 8. Bf4 {White attacks e5, but the e5 pawn attacks the bishop.} Nxe2 {Take first. The bishop on f4 is now hit twice.} 9. Bxe5 dxe5 {Take back.} 10. Bxe2 Qe7 {Protect e5. You are a piece up for a pawn.}
+takeaway: Before you put a bishop on f4, look at the e5 pawn.
+
+== theory: White develops the bishop to d3
+goal: Use the d4 square, then play against c4.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Bd3 Nc6 6. d5 Nd4 7. Nge2 e5 8. dxe6 Nxe6 {Take back with the knight.} 9. h3 b6 {Prepare ...Bb7 or ...Ba6.} 10. Be3 O-O {King safe.} 11. O-O Re8 {Look at e4.} 12. f3 Ba6 {Hit c4.} 13. b3 c6 {Keep the knight out of d5. You are at least equal.}
+takeaway: A bishop on d3 blocks the queen from d4. Attack that square.
+
+== theory: Classical with the bishop on d3
+goal: Stop b4, trade on d5 and attack on the queen side.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O {King safe.} 6. Bd3 e5 {Hit the centre.} 7. d5 a5 {Secure c5 for a knight.} 8. Bc2 c6 {Attack d5.} 9. O-O Na6 {Develop towards c5.} 10. h3 Bd7 {Develop and support ...b5.} 11. Be3 cxd5 {Trade.} 12. cxd5 b5 {Gain space.} 13. a4 b4 {Push on. The knight on c3 has to leave.}
+takeaway: When White wastes a move with the bishop, you may play on the queen side too.
+
+== trap: The knight on h4 #loose-piece
+goal: Take on d4 and win e4 with a hit on h4.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 {The classical break.} 7. Nh4 {White heads for f5 too soon.} exd4 {Take and hit the c3 knight.} 8. Na4 Nxe4 {Take the pawn. The queen on d8 now sees h4.} 9. g3 Bd7 {Attack the knight on a4. You are two pawns up.}
+takeaway: A knight on h4 is always in line with your queen on d8.
+
+== trap: The exchange: a careless retreat #discovered-attack
+goal: Take on e4 and c3 with the bishop's help.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. dxe5 dxe5 {Take back.} 8. Qxd8 Rxd8 {Take back with the rook.} 9. Nxe5 Nxe4 {Take the e4 pawn. The bishop looks at e5.} 10. Nf3 {White saves one knight.} Nxc3 {Take the other. If White takes back, the bishop takes on c3 with check and wins the rook.} 11. Be3 Nc6 {Develop.} 12. Bd1 Nxd1 {Take the bishop.} 13. Rxd1 Rxd1+ {Trade.} 14. Kxd1 Bxb2 {And one more pawn. You are a piece and a pawn up.}
+takeaway: In the Exchange Variation, taking on e5 opens the diagonal of your g7 bishop.
+
+== trap: Sämisch: the pawn moves twice #pawn-kick
+goal: Jump to g4 and open the centre.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O {King safe.} 6. Be3 c5 {Offer a pawn for the dark squares.} 7. f4 {White changes the plan and gives up g4.} Ng4 {Hit the e3 bishop.} 8. Bd2 cxd4 {Take.} 9. Nd5 e6 {Kick the knight.} 10. Nc7 Qxc7 {Take it.} 11. Qxg4 f5 {Hit the queen.} 12. exf5 e5 {Uncover the bishop on c8. The queen has to move again.} 13. Qe2 gxf5 {Take back. Look at that centre.} 14. c5 e4 {Push on. You are a pawn up and White's king is stuck.}
+takeaway: A pawn that goes from f3 to f4 has lost a move and the g4 square.
+
+== theory: White plays an early h3
+goal: Bring the knight to c5 and prepare ...f5.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. h3 O-O 6. Nf3 e5 {Hit the centre.} 7. d5 Nbd7 {Develop.} 8. Be3 Nc5 {The best square while a pawn cannot chase you.} 9. Nd2 Ne8 {Prepare ...f5.} 10. h4 h5 {Stop h5.} 11. b4 Nd7 {Step back.} 12. Nb3 f5 {The King's Indian break.} 13. exf5 gxf5 {Take back with the pawn. Your centre can roll.}
+takeaway: The plan is always the same: close the centre, move the knight and push the f-pawn.
+
+== theory: The Fianchetto
+goal: Play ...c6 and ...d5 for a solid position.
+1. d4 Nf6 2. c4 g6 3. Nf3 Bg7 {Same set-up.} 4. g3 O-O {King safe.} 5. Bg2 c6 {Prepare ...d5.} 6. Nc3 d5 {Now strike.} 7. cxd5 cxd5 {A symmetrical centre.} 8. O-O Nc6 {Develop.} 9. Ne5 Bf5 {Develop outside the pawn chain.} 10. Nxc6 bxc6 {Strengthen the centre.} 11. Bf4 Nh5 {Chase the bishop.} 12. Be3 Nf6 {And return.} 13. Na4 Re8 {Support ...e5. The game is level.}
+takeaway: Against g3 there is no king to attack quickly. Equalise in the centre.
+
+== trap: Fianchetto: d4 is forgotten #loose-piece
+goal: Take on d4 and visit c2.
+1. d4 Nf6 2. c4 g6 3. Nf3 Bg7 4. g3 O-O 5. Bg2 c6 6. Nc3 d5 7. cxd5 cxd5 8. O-O Nc6 9. Ne5 Bf5 10. Qe1 {White leaves the d-file.} Nxd4 {Take the pawn.} 11. Qd1 Nc2 {Hit the rook on a1.} 12. Rb1 Nb4 {Come back safely.} 13. Nd3 Nxd3 {Trade.} 14. exd3 d4 {Gain space.} 15. Ne4 Nxe4 {Trade again.} 16. dxe4 Be6 {Keep the bishop pair.} 17. Qa4 Bd7 {You are a clean pawn up.}
+takeaway: The queen on d1 has one job in this line: to protect d4.
+
+== theory: The quiet e3
+goal: Strike with ...d5 and ...c5.
+1. d4 Nf6 2. c4 g6 3. e3 Bg7 4. Nc3 d5 {No e4, so ...d5 is easy to play.} 5. Nf3 O-O {King safe.} 6. cxd5 Nxd5 {Take back.} 7. Qb3 Nxc3 {Trade before the queen wins time.} 8. bxc3 c5 {Hit d4.} 9. Be2 Nc6 {Develop.} 10. O-O Na5 {Hit the queen.} 11. Qa4 Qc7 {Protect c5.} 12. Ba3 b6 {Hold c5.} 13. dxc5 bxc5 {Take back. You have an active and equal game.}
+takeaway: If White plays without e4, you can take the centre yourself.
+
+== trap: The quiet e3: a late e4 #pin-break
+goal: Take on d4 and gain time on the queen.
+1. d4 Nf6 2. c4 g6 3. e3 Bg7 4. Nc3 d5 5. Nf3 O-O 6. cxd5 Nxd5 7. Qb3 Nxc3 8. bxc3 c5 9. Be2 Nc6 10. e4 {White wants the full centre.} cxd4 {Take. If the pawn takes back, the knight takes on d4 too.} 11. Bd2 Be6 {Hit the queen.} 12. Qb2 Qb6 {Offer a trade.} 13. Qc1 Rfc8 {Rooks to the open files. You are a pawn up with better pieces.}
+takeaway: When the c-pawn is pinned to nothing but trouble, White cannot take back on d4.
+
+== trap: The quiet e3: the same diagonal #discovered-attack
+goal: Use the diagonal to win a piece on c3.
+1. d4 Nf6 2. c4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 {Solid.} 6. Nc3 e5 {Hit the centre.} 7. dxe5 dxe5 {Take back.} 8. Qxd8 Rxd8 {Take back.} 9. Nxe5 Ne4 {Uncover the bishop and hit c3.} 10. Nf3 {The knight saves itself.} Nxc3 {Take the other one. The bishop supports c3.} 11. h4 Nxe2 {Take the bishop too.} 12. Kxe2 h5 {Stop White's play. You are a piece up for a pawn.}
+takeaway: Know one trick well and you will find it in five openings.
+
+== theory: The quiet e3 without queens
+goal: Win the pawn back with activity.
+1. d4 Nf6 2. c4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. Nc3 e5 7. dxe5 dxe5 8. Qxd8 Rxd8 9. Nxe5 Ne4 10. Nxe4 Bxe5 {Take back.} 11. Nc3 Na6 {Head for b4.} 12. Bd2 Nb4 {Hit a2 and look at d3.} 13. O-O-O Bxc3 {Take the knight that protects a2.} 14. Bxc3 Nxa2+ {Fork with check. You get the pawn back and more.}
+takeaway: A pawn on e5 for the long diagonal is a fair trade.

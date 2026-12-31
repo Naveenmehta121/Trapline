@@ -57,3 +57,99 @@ takeaway: Queen on d5 plus bishop on c4 is a standard battery against f7.
 goal: Do not bite on e5. Take the knight, then win the loose bishop.
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 {A bluff. Black hopes for 4.Nxe5 Qg5, which is awful for you.} 4. Nxd4 {Simple and strong.} exd4 5. O-O {Black has moved one piece twice and has nothing developed.} Bc5 {It protects d4 but stands loose.} 6. Bxf7+ {Pull the king out.} Kxf7 7. Qh5+ {Fork the king and the bishop on c5.} g6 8. Qxc5 {You win a pawn and the black king cannot castle.} d6 9. Qxd4 {And another pawn, hitting the rook on h8.}
 takeaway: When a move looks like a gift, look for the simple capture. Then hunt loose pieces.
+# grown
+
+== trap: The d4 pawn is not free #discovered-attack
+goal: Win a piece when Black takes on d4 during the trade.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Bd2 Nxd4 {Black sees a free pawn. But the bishop on b4 has lost its protector.} 8. Bxb4 {Take the bishop.} Nxf3+ 9. Qxf3 {Take back. You are a piece up for a pawn.} d6 10. O-O {King safe.}
+takeaway: When two bishops face each other, a pawn grab in between can lose a piece.
+
+== theory: Black shuts the bishop in with ...d6
+goal: Take the whole centre, then the bishop pair.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 d6 5. d4 {Black did not attack e4, so take the centre.} exd4 6. cxd4 {The ideal centre.} Bb4+ 7. Nc3 {Block and develop.} Bg4 8. O-O {King safe. The bishop can take on c3, but that costs Black time.} Bxc3 9. bxc3 {Take back. Your centre is even stronger.} Nf6 10. Bd3 {Protect e4.} O-O 11. h3 {Ask the bishop.} Bh5 12. Rb1 {Hit b7.} Rb8 13. g4 {Gain space. Your king is safe behind this centre.}
+takeaway: If Black lets you have pawns on d4 and e4, keep them.
+
+== theory: The Hungarian Defence
+goal: Open the centre and grab the d5 pawn.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 {Modest. Black avoids everything sharp.} 4. d4 {Take the centre at once.} exd4 5. Nxd4 {Take back.} Nxd4 6. Qxd4 {A strong queen in the centre. No black piece can chase her.} Nf6 7. e5 {Push with tempo.} d5 8. Bb3 {Step back.} Nd7 9. Qxd5 {Take the pawn.} O-O 10. Nc3 {Develop.} c6 11. Qe4 {Step back and guard e5.} Nc5 12. Qf4 {Stay close to the king side.} Nxb3 13. axb3 {The a-file is open and you are a pawn up.}
+takeaway: Against passive bishops, open the game at once.
+
+== trap: The g7 pawn has no guard #loose-piece
+goal: Take on g7 and win the rook.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 4. d4 exd4 5. Nxd4 Nxd4 6. Qxd4 d6 {Black opens the bishop and forgets g7. More than one in five players do.} 7. Qxg7 {Take. The rook is next.} Be6 8. Bxe6 {Remove the defender of g8.} fxe6 9. Qxh8 {Take the rook.}
+takeaway: A queen on d4 looks at g7 as long as nothing stands on f6.
+
+== trap: Blackburne's trap goes wrong #pawn-kick
+goal: Take the knight and chase the queen.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxd4 {Simply trade. Black's trick needs you to take on e5.} Qg5 {Black hopes for g2 and d4 at the same time.} 5. Nf3 {Step back and hit the queen.} Qh5 6. d4 {Open the centre and the c1 bishop.} d5 7. Bxd5 {Take.} exd4 8. Qxd4 {Take back in the middle. You are a piece and a pawn up.}
+takeaway: A trap that you take apart calmly becomes a gift.
+
+== theory: Two Knights with ...d5
+goal: Pressure e5 and trade on f3.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 {Quiet and good: protect e4 and keep everything flexible.} d5 5. exd5 {Take. Now e5 has to be defended by pieces.} Nxd5 6. O-O {Castle. The rook is coming.} Bg4 7. h3 {Ask the bishop.} Bh5 8. Re1 {Hit e5.} Qd6 9. Bb5 {Pin the defender.} Bxf3 10. Qxf3 {Take back with the queen and look at d5 and b7.} f6 11. Nd2 {Develop.} O-O-O 12. c3 {Keep black pieces out of d4.} Kb8 13. a4 {Start the attack on the king.}
+takeaway: When Black opens the centre early, the e5 pawn becomes your target.
+
+== theory: Two Knights with a waiting move
+goal: Take space on the queen side and trade bishops.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 h6 5. c3 {Prepare b4 and d4.} Bc5 6. b4 {Gain space with tempo.} Bb6 7. a4 {Threaten a5.} a6 8. O-O {King safe.} O-O 9. Nbd2 {Develop.} d6 10. h3 {Keep the knight out of g4.} Be6 11. Bxe6 {Give Black doubled pawns.} fxe6 12. Nc4 {Look at a5 and e5.} Ba7 13. Be3 {Trade the good bishop.} Bxe3 14. fxe3 {Take back. The f-file opens for you too.}
+takeaway: Every slow move by Black gives you a free one. Use it for space.
+
+== trap: The pin that leaves b7 #fork
+goal: Hit f7 and b7 with the queen.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 d6 4. c3 {Prepare d4 and open d1 to b3 for the queen.} Bg4 5. h3 {Ask first.} Bh5 6. Qb3 {Two targets: f7 and b7.} Qe7 {Black covers one of them.} 7. Qxb7 {Take the other.} Rb8 8. Qxc6+ {Take the knight with check.} Kd8 9. d3 {Calm down and develop.} Bxf3 10. gxf3 {You are a piece and a pawn up.}
+takeaway: When the light-squared bishop leaves c8, b7 is unprotected.
+
+== theory: The early pin with ...Bg4
+goal: Use the queen on b3 and trade into a good endgame.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 d6 4. c3 Bg4 5. h3 Bh5 6. Qb3 Rb8 7. d4 {Take the centre.} Nf6 8. Nbd2 {Develop and protect e4.} exd4 9. Nxd4 {Take back.} Nxd4 10. cxd4 {Take again. The bishop on h5 is out of play.} d5 11. exd5 {Take.} Bd6 12. Qe3+ {Trade queens with check.} Qe7 13. Qxe7+ {Black's king has to come out.} Kxe7 14. O-O {You are a pawn up in a calm position.}
+takeaway: You do not need to win at once. A better pawn structure wins too.
+
+== trap: The Rousseau Gambit goes wrong #king-hunt
+goal: Check on h5 and win the rook.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 f5 {It copies the King's Gambit, but with the bishop on c4 it is risky.} 4. d4 {Hit the centre first.} fxe4 5. Nxe5 {Take. Qh5+ is in the air.} Bd6 {Natural, but it does not stop the check.} 6. Qh5+ {Check.} g6 7. Nxg6 {Take. The h-pawn is pinned to the rook.} Qf6 8. Nxh8+ {Take the rook and give check.}
+takeaway: After ...f5 the e8-h5 diagonal is always open.
+
+== theory: The Rousseau with ...d5
+goal: Pin the knight and win a pawn.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 f5 4. d4 fxe4 5. Nxe5 d5 6. Bb5 {Pin the knight and keep the attack on c6.} Qd6 7. c4 {Undermine d5.} a6 8. Bxc6+ {Trade and damage the pawns.} bxc6 9. O-O {King safe.} Nf6 10. Nc3 {Develop and hit d5.} Be7 11. Bf4 {Protect the knight and look at c7.} Qe6 12. Qa4 {Attack c6 and a6.} Bd7 13. Nxd7 {Take the bishop.} Qxd7 14. cxd5 {Take.} cxd5 15. Bxc7 {And a clean extra pawn.}
+takeaway: Meet a wild opening with simple strong moves.
+
+== trap: The knight attacks the bishop #fork
+goal: Sacrifice on f7 and fork from g6.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 4. d4 {Punish the slow move by opening the centre.} Na5 {Black attacks the bishop and forgets the king.} 5. Bxf7+ {Give the bishop.} Kxf7 6. Nxe5+ {Check.} Ke7 7. Ng6+ {Check again, with an attack on h8.} Ke8 8. Nxh8 {Take the rook. You have won a rook and two pawns for a bishop.}
+takeaway: The move ...h6 makes a hole on g6. Knights love it.
+
+== theory: The slow ...h6
+goal: Gambit a pawn and win it back with checks.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 4. d4 exd4 5. O-O {King safe first. The pawn can wait.} Bc5 6. c3 {Offer another pawn for open lines.} dxc3 7. Bxf7+ {The trick: give the bishop and win the other one back.} Kxf7 8. Qd5+ {Check and attack c5.} Ke8 9. Qh5+ {Check once more to improve.} Kf8 10. Qxc5+ {Take the bishop with check.} d6 11. Qxc3 {Take the pawn as well.} Qf6 12. Qc2 {Keep the queen safe.} Qf7 13. Be3 {Black cannot castle. You have an easy attack.}
+takeaway: After ...h6 the g6 square is weak, so queen checks on h5 become strong.
+
+== trap: The bishop comes to g5 #f7-strike
+goal: Hit g5 and f7 together.
+1. e4 e5 2. Nf3 d6 3. Bc4 Be7 4. d4 exd4 5. Nxd4 Bg5 {Black wants to swap bishops.} 6. Qh5 {Two targets again: g5 and f7.} d5 7. Bxd5 {Take.} Qxd5 8. exd5 {Take the queen while your own can wait.} Bxc1 9. Qe2+ {Check first. The bishop on c1 can be taken back next.}
+takeaway: An offer to trade can lose to a double attack.
+
+== theory: Philidor with ...Be7
+goal: Take space and squeeze.
+1. e4 e5 2. Nf3 d6 3. Bc4 Be7 4. d4 exd4 5. Nxd4 {Take back in the centre.} Nf6 6. Nc3 {Protect e4.} O-O 7. O-O {King safe.} a6 8. Re1 {Support e4.} Nc6 9. a4 {Stop ...b5.} Re8 10. a5 {Fix the queen side.} Bf8 11. Bf4 {Develop.} Nxd4 12. Qxd4 {Take back.} Be6 13. Bd3 {Support e4 and look at h7.}
+takeaway: In the Philidor, do not hurry. More space is the advantage.
+
+== trap: The king that takes everything #king-hunt
+goal: Finish the king hunt with a quiet start and four checks.
+1. e4 e5 2. Nf3 d6 3. Bc4 h6 {A wasted move. It allows a real gambit.} 4. d4 {Open the centre.} exd4 5. c3 {Offer a pawn.} dxc3 6. Bxf7+ {Drag the king out.} Kxf7 7. Ne5+ {Check. This is wild, and Black must find only moves.} Kf6 8. Qf3+ {Check.} Kxe5 9. Qf7 {A quiet move. Knight, bishop and queen close the net. Black's only good move is ...Nf6.} Kxe4 {One pawn too many.} 10. Nxc3+ {Check.} Ke5 11. Bf4+ {Check.} Kd4 12. Qd5# {Mate in the middle of the board.}
+takeaway: Once the king is on e5, look for the check that covers the most squares.
+
+== trap: Damiano: Black does not take #king-hunt
+goal: Check on h5 and win the rook.
+1. e4 e5 2. Nf3 f6 3. Nxe5 Bd6 {Black hopes to chase the knight.} 4. Qh5+ {Check.} g6 5. Nxg6 {Take. The h-pawn is pinned.} hxg6 6. Qxh8 {Take the rook.}
+takeaway: The pawn on f6 weakens the diagonal whether Black takes the knight or not.
+
+== trap: Damiano: the king on g6 #mating-net
+goal: Use the h-pawn to give mate.
+1. e4 e5 2. Nf3 f6 3. Nxe5 fxe5 4. Qh5+ Ke7 5. Qxe5+ Kf7 6. Bc4+ d5 7. Bxd5+ Kg6 8. h4 {A quiet pawn move with a big threat: h5+.} Nc6 {Black develops one move too late.} 9. h5+ {Check.} Kh6 10. d3+ {Discovered check from the bishop on c1.} g5 11. hxg6+ {Take on the way past. It is check again.} Kxg6 12. Qh5+ {Check.} Kg7 13. Qf7# {Mate.}
+takeaway: Against a king on g6, the h-pawn is an attacking piece.
+
+== theory: Damiano: the block with ...g6
+goal: Take the rook and bring your queen home safely.
+1. e4 e5 2. Nf3 f6 3. Nxe5 fxe5 4. Qh5+ {Check.} g6 5. Qxe5+ {Check, and the rook on h8 is lined up.} Qe7 6. Qxh8 {Take it.} Nf6 7. Nc3 {Develop.} d5 8. d4 {Hit back in the centre.} Bf5 9. Bg5 {Pin the knight that locks your queen in.} Nbd7 10. Bb5 {Develop with another pin.} c6 11. e5 {Attack the pinned knight.} O-O-O 12. Bxf6 {Take.} Nxf6 13. Qxf6 {Trade queens on f6. You already took a rook.} Qxf6 14. exf6 {Take back.} cxb5 15. Nxb5 {Take. You are far ahead.} Re8+ 16. Kd1 {Step aside. Two pieces and pawns decide.}
+takeaway: When your queen has taken a rook in the corner, give something back to get her out.
