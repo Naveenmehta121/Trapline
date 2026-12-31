@@ -2,6 +2,8 @@
 
 `python3 art/flat.py` draws the flat pieces used on the board as SVG files.
 
+`python art/logo.py art/logo/trapline.png out` cuts the logo out of its white background and turns the word into shapes (`pip install numpy scipy pillow potracer`).
+
 The brass rank pieces and the hero picture are modelled in code and rendered with Blender (`pip install bpy==5.2.6 numpy scipy scikit-image pillow`). Nothing here comes from another set.
 
 ```

@@ -1,4 +1,4 @@
-"""TrapLine piece set, modelled from scratch. Units: one square = 1.0"""
+"""Trapline piece set, modelled from scratch. Units: one square = 1.0"""
 import bpy, math, numpy as np
 from scipy import ndimage as ndi
 from skimage import measure, draw
