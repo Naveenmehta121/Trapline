@@ -40,7 +40,7 @@ takeaway: King on d8 means Ng5 and Nxf7+.
 
 == theory: The e5 push, best defence
 goal: Keep the pressure without queens.
-1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 Nf6 7. e5 dxe5 8. Qxd8+ Nxd8 {Best.} 9. Nb5 {Threat on c7.} Rb8 10. Nxe5 {Threatens Nc7 mate.} e6 11. O-O {Your pieces are out, his are not.} Bc5 12. b4 {Gain more time.} Be7 13. Nxa7 {The pawn is back.}
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 Nf6 7. e5 dxe5 8. Qxd8+ Nxd8 {Best.} 9. Nb5 {Threat on c7.} Rb8 10. Nxe5 {Threatens Nc7 mate.} e6 11. O-O {Your pieces are out, theirs are not.} Bc5 12. b4 {Gain more time.} Be7 13. Nxa7 {The pawn is back.}
 takeaway: No queens, still an attack.
 
 == theory: Dodging the Siberian Trap

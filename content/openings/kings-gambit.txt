@@ -49,7 +49,7 @@ takeaway: Any time the f-pawn moves to f6, look at Qh5+.
 
 == trap: Propping up g5 with ...h6 #pin-break
 goal: Win a rook because the h-pawn is pinned.
-1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 h6 {A very common reply.} 5. hxg5 {Open the h-file.} hxg5 {It takes back and forgets the rook.} 6. Rxh8 {A whole rook.} Nh6 7. Nc3 {Develop. You are winning.} Qf6 8. Rxf8+ {Trade it for the bishop and remove his attackers.} Kxf8 9. d4 {Take the centre.}
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 h6 {A very common reply.} 5. hxg5 {Open the h-file.} hxg5 {It takes back and forgets the rook.} 6. Rxh8 {A whole rook.} Nh6 7. Nc3 {Develop. You are winning.} Qf6 8. Rxf8+ {Trade it for the bishop and remove their attackers.} Kxf8 9. d4 {Take the centre.}
 takeaway: Rooks facing each other on the h-file: the h-pawn is pinned.
 # grown
 

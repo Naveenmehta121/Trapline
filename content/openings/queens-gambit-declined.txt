@@ -14,7 +14,7 @@ chapter: Quiet lines with Nf3 and e3 | d4 d5 c4 e6
 
 == trap: The Elephant Trap #pin-break
 goal: Win a piece from the oldest pin in the book.
-1. d4 d5 2. c4 e6 {Support d5.} 3. Nc3 Nf6 4. Bg5 Nbd7 {Looks like it loses a pawn. It does not.} 5. cxd5 exd5 6. Nxd5 {He believes the f6 knight is pinned.} Nxd5 {It is not.} 7. Bxd8 Bb4+ {The point. White must give the queen back.} 8. Qd2 Bxd2+ 9. Kxd2 Kxd8 {Count: you are a piece up.}
+1. d4 d5 2. c4 e6 {Support d5.} 3. Nc3 Nf6 4. Bg5 Nbd7 {Looks like it loses a pawn. It does not.} 5. cxd5 exd5 6. Nxd5 {White believes the f6 knight is pinned.} Nxd5 {It is not.} 7. Bxd8 Bb4+ {The point. White must give the queen back.} 8. Qd2 Bxd2+ 9. Kxd2 Kxd8 {Count: you are a piece up.}
 takeaway: ...Nbd7 sets the trap. ...Bb4+ springs it.
 
 == trap: Cambridge Springs fork #fork
@@ -34,7 +34,7 @@ takeaway: ...Re8, ...Nf8, ...a5. Then use e4.
 
 == theory: Against the Catalan
 goal: Take on c4 and develop the queenside.
-1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 Be7 5. Bg2 O-O 6. O-O dxc4 {Take when he has castled.} 7. Qc2 a6 {Prepare ...b5.} 8. Qxc4 b5 {Gain time.} 9. Qc2 Bb7 {Oppose the big bishop.} 10. Bd2 Be4 {Hit the queen.} 11. Qc1 Bb7 {Ready to repeat, or to play ...Nbd7 and ...c5.}
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 Be7 5. Bg2 O-O 6. O-O dxc4 {Take when White has castled.} 7. Qc2 a6 {Prepare ...b5.} 8. Qxc4 b5 {Gain time.} 9. Qc2 Bb7 {Oppose the big bishop.} 10. Bd2 Be4 {Hit the queen.} 11. Qc1 Bb7 {Ready to repeat, or to play ...Nbd7 and ...c5.}
 takeaway: ...dxc4, ...a6, ...b5, ...Bb7, ...c5.
 # grown
 

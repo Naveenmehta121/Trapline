@@ -40,7 +40,7 @@ takeaway: A rook in the corner is worth less than three attacking pieces.
 
 == trap: The pawn steamroller #piece-trap
 goal: Punish the timid bishop retreat by pushing everyone out of the way.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb6 {Natural, but it gives you a free hand. Black needed the check on b4.} 7. d5 {Kick the first knight.} Ne7 8. e5 {Kick the second one.} Ng4 9. d6 {Kick the first one again, and rip open the king.} cxd6 10. exd6 Nc6 11. Qe2+ {Check first. Black can no longer castle.} Kf8 12. O-O {Your king is safe, his is stuck, and the pawn on d6 chokes everything.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb6 {Natural, but it gives you a free hand. Black needed the check on b4.} 7. d5 {Kick the first knight.} Ne7 8. e5 {Kick the second one.} Ng4 9. d6 {Kick the first one again, and rip open the king.} cxd6 10. exd6 Nc6 11. Qe2+ {Check first. Black can no longer castle.} Kf8 12. O-O {Your king is safe, the other one is stuck, and the pawn on d6 chokes everything.}
 takeaway: When your centre pawns can move with tempo, keep pushing.
 
 == trap: Damiano's disaster #king-hunt

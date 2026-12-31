@@ -18,7 +18,7 @@ takeaway: Same idea as Legal's Mate, with colours reversed.
 
 == trap: Pushing e5 loses the queen #discovered-attack
 goal: Punish the natural pawn push.
-1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6 5. e5 {It chases the knight, but to a great square.} Ne4 {Sit here and dare him.} 6. d3 {He attacks the knight.} Bc5 {Ignore it. f2 is the target.} 7. dxe4 Bxf2+ {Pull the king off the queen.} 8. Ke2 Bg4+ {Check, and the queen behind falls.} 9. Kxf2 Qxd1 {Queen for two pieces.}
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6 5. e5 {It chases the knight, but to a great square.} Ne4 {Sit here and dare White.} 6. d3 {White attacks the knight.} Bc5 {Ignore it. f2 is the target.} 7. dxe4 Bxf2+ {Pull the king off the queen.} 8. Ke2 Bg4+ {Check, and the queen behind falls.} 9. Kxf2 Qxd1 {Queen for two pieces.}
 takeaway: Open d-file plus ...Bxf2+ wins the queen.
 
 == trap: Knight, queen and bishop on f2 #king-hunt
@@ -38,5 +38,5 @@ takeaway: ...h5 before ...Ng4, so that taking the knight opens the file.
 
 == theory: When White knows the refutation
 goal: Stay practical when the traps fail.
-1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6 5. d3 Bc5 6. Be2 h5 {Keep the option of ...Ng4.} 7. c3 {The best plan: d4 shuts out the bishop.} Bb6 {Step back early.} 8. d4 {He plays it at once, and the e4 pawn hangs.} Nxe4 {Pawn back.} 9. O-O Be6 {Develop and castle long. White is only slightly better.}
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6 5. d3 Bc5 6. Be2 h5 {Keep the option of ...Ng4.} 7. c3 {The best plan: d4 shuts out the bishop.} Bb6 {Step back early.} 8. d4 {White plays it at once, and the e4 pawn hangs.} Nxe4 {Pawn back.} 9. O-O Be6 {Develop and castle long. White is only slightly better.}
 takeaway: White is better with precise play. Take on e4 the moment d3 becomes d4.

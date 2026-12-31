@@ -40,7 +40,7 @@ takeaway: Bishop on e7 and no knight on f6: look for Qd5.
 
 == trap: Steinitz pawn grab #king-hunt
 goal: Give the e4 pawn and win the corner.
-1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 {Black goes after e4 with the queen.} 5. Nc3 {Develop and let him have it.} Bb4 6. Be2 {Prepare to castle.} Qxe4 {Taken. Now the queen is far from home.} 7. Nb5 {Attack c7.} Ba5 {It guards c7 only once.} 8. Nxc7+ {Take anyway.} Kd8 {If 8...Bxc7 then 9.Nxe4 wins the queen.} 9. Nxa8 {The rook is yours.} Qxg2 10. Bf3 {Protect and attack.} Qh3 11. Be3 {You are ahead and Black's king is in the centre.}
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 {Black goes after e4 with the queen.} 5. Nc3 {Develop and let Black have it.} Bb4 6. Be2 {Prepare to castle.} Qxe4 {Taken. Now the queen is far from home.} 7. Nb5 {Attack c7.} Ba5 {It guards c7 only once.} 8. Nxc7+ {Take anyway.} Kd8 {If 8...Bxc7 then 9.Nxe4 wins the queen.} 9. Nxa8 {The rook is yours.} Qxg2 10. Bf3 {Protect and attack.} Qh3 11. Be3 {You are ahead and Black's king is in the centre.}
 takeaway: The queen on e4 is guarded by nothing. That is why Nxc7+ works.
 
 == trap: Chasing the h4 queen #queen-trap

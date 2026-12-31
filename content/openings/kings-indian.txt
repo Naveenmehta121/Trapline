@@ -30,7 +30,7 @@ takeaway: In the Exchange, ...Nxe4 is the answer to Nxe5.
 
 == trap: Four Pawns overreach #long-diagonal
 goal: Break the giant centre with one queen move.
-1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 {The Four Pawns Attack.} c5 {Strike at once.} 6. dxc5 {He takes.} Qa5 {Pin the knight and threaten e4.} 7. cxd6 {Greedy.} Nxe4 {The centre explodes.} 8. dxe7 Bxc3+ {Take with check.} 9. bxc3 Qxc3+ {King and rook are forked.} 10. Ke2 Nc6 {Develop. The white king has no shelter.}
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 {The Four Pawns Attack.} c5 {Strike at once.} 6. dxc5 {White takes.} Qa5 {Pin the knight and threaten e4.} 7. cxd6 {Greedy.} Nxe4 {The centre explodes.} 8. dxe7 Bxc3+ {Take with check.} 9. bxc3 Qxc3+ {King and rook are forked.} 10. Ke2 Nc6 {Develop. The white king has no shelter.}
 takeaway: ...c5 and ...Qa5 is the cure for a big centre.
 # grown
 

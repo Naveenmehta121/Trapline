@@ -14,12 +14,12 @@ chapter: Traxler and other tries | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5
 
 == trap: The Fried Liver Attack #king-hunt
 goal: Sacrifice a knight and drag the king into the middle of the board.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 {The Two Knights Defence.} 4. Ng5 {Two attackers on f7. Black cannot simply defend it.} d5 {The only good move: block the bishop.} 5. exd5 Nxd5 {The natural recapture is the mistake.} 6. Nxf7 {Fried Liver! The king must come out.} Kxf7 7. Qf3+ {Check, and the knight on d5 is attacked twice.} Ke6 {Forced if Black wants to keep the knight.} 8. Nc3 {A third attacker on the pinned knight.} Nb4 {Guards d5 and eyes c2.} 9. O-O {Castle. Let him take c2, because it removes a defender of d5.} Nxc2 {Greedy, and very common.} 10. Bxd5+ {The knight falls with check.} Kd6 11. Bb3 {Step back with a deadly discovered idea on the d-file.} Nd4 12. Qd5+ {Drive the king again.} Ke7 13. Qxe5+ Ne6 14. Nd5+ {Every move is a check.} Ke8 15. Re1 {The e-file is loaded. Black collapses.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 {The Two Knights Defence.} 4. Ng5 {Two attackers on f7. Black cannot simply defend it.} d5 {The only good move: block the bishop.} 5. exd5 Nxd5 {The natural recapture is the mistake.} 6. Nxf7 {Fried Liver! The king must come out.} Kxf7 7. Qf3+ {Check, and the knight on d5 is attacked twice.} Ke6 {Forced if Black wants to keep the knight.} 8. Nc3 {A third attacker on the pinned knight.} Nb4 {Guards d5 and eyes c2.} 9. O-O {Castle. Let Black take c2, because it removes a defender of d5.} Nxc2 {Greedy, and very common.} 10. Bxd5+ {The knight falls with check.} Kd6 11. Bb3 {Step back with a deadly discovered idea on the d-file.} Nd4 12. Qd5+ {Drive the king again.} Ke7 13. Qxe5+ Ne6 14. Nd5+ {Every move is a check.} Ke8 15. Re1 {The e-file is loaded. Black collapses.}
 takeaway: The pinned knight on d5 is the whole story. Pile up on it and keep checking.
 
 == trap: The king runs back #mating-net
 goal: Refuse to let the king go home.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7 Kxf7 7. Qf3+ Kg8 {Black panics and drops the knight.} 8. Bxd5+ {Take with check.} Qxd5 9. Qxd5+ {The queen is gone too.} Be6 10. Qxe6# {Boxed in by his own pieces.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7 Kxf7 7. Qf3+ Kg8 {Black panics and drops the knight.} 8. Bxd5+ {Take with check.} Qxd5 9. Qxd5+ {The queen is gone too.} Be6 10. Qxe6# {Boxed in by their own pieces.}
 takeaway: If the king steps back to g8, the diagonal from d5 to g8 is mate.
 
 == theory: Fried Liver, best defence with ...c6
@@ -29,7 +29,7 @@ takeaway: 0-0, d4, a3. Three calm moves while the black king is stuck.
 
 == trap: Fried Liver, wrong knight to e7 #king-hunt
 goal: Break through when Black guards d5 with the other knight.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7 Kxf7 7. Qf3+ Ke6 8. Nc3 Nce7 {Black guards d5 a second time, but blocks his own pieces.} 9. d4 {Open the centre at once.} c6 10. dxe5 {The d-file opens and the king has fewer squares.} Kd7 {Running.} 11. Bg5 {Pin the knight on e7.} Kc7 12. Bxd5 {Trade the key defender.} cxd5 13. Nb5+ {The king cannot rest.} Kb8 14. e6 {Clear the diagonal to b8. Qg3+ and Bf4+ are coming.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7 Kxf7 7. Qf3+ Ke6 8. Nc3 Nce7 {Black guards d5 a second time, but blocks its own pieces.} 9. d4 {Open the centre at once.} c6 10. dxe5 {The d-file opens and the king has fewer squares.} Kd7 {Running.} 11. Bg5 {Pin the knight on e7.} Kc7 12. Bxd5 {Trade the key defender.} cxd5 13. Nb5+ {The king cannot rest.} Kb8 14. e6 {Clear the diagonal to b8. Qg3+ and Bf4+ are coming.}
 takeaway: Down a knight, open lines first. d4 and dxe5 do the work.
 
 == trap: The Lolli Attack #king-hunt
@@ -44,7 +44,7 @@ takeaway: A pawn up, your job is to develop calmly and trade a few pieces.
 
 == trap: Greedy knight on e4 #f7-strike
 goal: Punish 4...Nxe4 with a check that costs Black the right to castle.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 Nxe4 {Black ignores f7 and hopes for a brawl.} 5. Bxf7+ {Better than taking with the knight.} Ke7 6. d3 {Kick the knight and open your bishop.} Nf6 7. Bb3 {Safe, and still on the good diagonal.} d5 8. O-O {Your king is safe. His is not.} h6 9. Nf3 {Go back and hit e5.} Bg4 10. Nbd2 {Support f3. Next comes Re1 against the king on e7.} Kd7 11. h3 {Ask the bishop.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 Nxe4 {Black ignores f7 and hopes for a brawl.} 5. Bxf7+ {Better than taking with the knight.} Ke7 6. d3 {Kick the knight and open your bishop.} Nf6 7. Bb3 {Safe, and still on the good diagonal.} d5 8. O-O {Your king is safe. Theirs is not.} h6 9. Nf3 {Go back and hit e5.} Bg4 10. Nbd2 {Support f3. Next comes Re1 against the king on e7.} Kd7 11. h3 {Ask the bishop.}
 takeaway: When the king loses castling, castle yourself and open the e-file.
 
 == theory: Calming down the Traxler

@@ -35,12 +35,12 @@ takeaway: In the Two Knights, there is no pawn on d4 but the knight gets to e5.
 
 == trap: Réti's double check #king-hunt
 goal: Sacrifice the queen and mate with two pieces.
-1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Qd3 {Offer a pawn for time.} e5 {Black opens the centre with his king in it.} 6. dxe5 Qa5+ 7. Bd2 {Block with tempo.} Qxe5 8. O-O-O {Castle and leave the knight.} Nxe4 {He takes. It is over.} 9. Qd8+ {The queen sacrifice.} Kxd8 10. Bg5+ {Double check. Only the king can move.} Kc7 11. Bd8# {Réti against Tartakower, Vienna 1910.}
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Qd3 {Offer a pawn for time.} e5 {Black opens the centre with their king in it.} 6. dxe5 Qa5+ 7. Bd2 {Block with tempo.} Qxe5 8. O-O-O {Castle and leave the knight.} Nxe4 {Black takes. It is over.} 9. Qd8+ {The queen sacrifice.} Kxd8 10. Bg5+ {Double check. Only the king can move.} Kc7 11. Bd8# {Réti against Tartakower, Vienna 1910.}
 takeaway: A double check cannot be blocked or captured. The king must run.
 
 == trap: The Fantasy king hunt #king-hunt
 goal: Give the centre and a rook, take the king.
-1. e4 c6 2. d4 d5 3. f3 {The Fantasy Variation. Keep the big centre.} dxe4 4. fxe4 e5 {The main reply.} 5. Nf3 {Do not take on e5. Develop.} exd4 {Loses time.} 6. Bc4 {Aim at f7 and castle soon.} Bb4+ 7. c3 {Offer more.} dxc3 8. Bxf7+ {The d-file is open again.} Kxf7 9. Qxd8 {Queen won. Black hopes for the pawn on b2.} cxb2+ 10. Ke2 bxa1=Q 11. Ng5+ {Two queens will not help.} Kg6 12. Qe8+ {Drive him to the edge.} Kh6 13. Ne6+ {Discovered check from the bishop.} g5 14. Bxg5#
+1. e4 c6 2. d4 d5 3. f3 {The Fantasy Variation. Keep the big centre.} dxe4 4. fxe4 e5 {The main reply.} 5. Nf3 {Do not take on e5. Develop.} exd4 {Loses time.} 6. Bc4 {Aim at f7 and castle soon.} Bb4+ 7. c3 {Offer more.} dxc3 8. Bxf7+ {The d-file is open again.} Kxf7 9. Qxd8 {Queen won. Black hopes for the pawn on b2.} cxb2+ 10. Ke2 bxa1=Q 11. Ng5+ {Two queens will not help.} Kg6 12. Qe8+ {Drive the king to the edge.} Kh6 13. Ne6+ {Discovered check from the bishop.} g5 14. Bxg5#
 takeaway: In the Fantasy, never take on e5. Nf3 and Bc4 come first.
 
 == trap: Hunt the f5 bishop #piece-trap

@@ -19,17 +19,17 @@ takeaway: Pawns on a6, b5, c4: the ark is closed.
 
 == trap: The Fishing Pole #mating-net
 goal: Offer a knight on g4 and open the h-file.
-1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Ng4 {The Fishing Pole. The bait is out.} 5. h3 h5 {Leave it there.} 6. hxg4 {He bites.} hxg4 {The h-file is open.} 7. Ne1 Qh4 {Mate is threatened.} 8. f3 g3 {Take away the escape.} 9. Nd3 Qh1# {Mate.}
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Ng4 {The Fishing Pole. The bait is out.} 5. h3 h5 {Leave it there.} 6. hxg4 {White bites.} hxg4 {The h-file is open.} 7. Ne1 Qh4 {Mate is threatened.} 8. f3 g3 {Take away the escape.} 9. Nd3 Qh1# {Mate.}
 takeaway: Queen on h4, pawn on g3, rook on h8. No defence.
 
 == trap: Mortimer Trap #fork
 goal: Set a trap in the quiet Berlin.
-1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d3 Ne7 {A strange retreat that offers e5.} 5. Nxe5 {He takes.} c6 {The bishop is hit, and if it moves the knight is lost.} 6. Bc4 {The natural retreat.} Qa5+ {Fork.} 7. Nc3 Qxe5 {A piece for a pawn.} 
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d3 Ne7 {A strange retreat that offers e5.} 5. Nxe5 {White takes.} c6 {The bishop is hit, and if it moves the knight is lost.} 6. Bc4 {The natural retreat.} Qa5+ {Fork.} 7. Nc3 Qxe5 {A piece for a pawn.} 
 takeaway: ...c6 then ...Qa5+. The same fork as in the Sicilian.
 
 == trap: Exchange Spanish h-file #mating-net
 goal: The fishing pole idea against the Exchange Variation.
-1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 {Take with the d-pawn.} 5. O-O Bg4 {Pin.} 6. h3 h5 {Do not move the bishop.} 7. hxg4 {He takes.} hxg4 {The knight must move and the file is open.} 8. Nxe5 Qh4 {Mate on h1 is threatened.} 9. f4 g3 {Close the door.} 10. Nf3 Qh1#
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 {Take with the d-pawn.} 5. O-O Bg4 {Pin.} 6. h3 h5 {Do not move the bishop.} 7. hxg4 {White takes.} hxg4 {The knight must move and the file is open.} 8. Nxe5 Qh4 {Mate on h1 is threatened.} 9. f4 g3 {Close the door.} 10. Nf3 Qh1#
 takeaway: ...h5 is the answer to h3 when your rook is still on h8.
 
 == theory: Berlin Defence

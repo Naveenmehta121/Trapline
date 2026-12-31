@@ -29,17 +29,17 @@ takeaway: a4 and Nd5 punish the retreat.
 
 == theory: The compromised defence
 goal: Three pawns down and Black cannot breathe.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O {Castle and let him eat.} dxc3 {A third pawn. Greedy.} 8. Qb3 {Hit f7.} Qf6 9. e5 {Push the queen around.} Qg6 10. Nxc3 {All your pieces are out.} Nge7 11. Ba3 {Pin down the dark squares.} O-O {Black gets castled, but stays tied up.} 12. Rad1 {Every piece is active. Nd5 and Bd3 come next.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O {Castle and let Black eat.} dxc3 {A third pawn. Greedy.} 8. Qb3 {Hit f7.} Qf6 9. e5 {Push the queen around.} Qg6 10. Nxc3 {All your pieces are out.} Nge7 11. Ba3 {Pin down the dark squares.} O-O {Black gets castled, but stays tied up.} 12. Rad1 {Every piece is active. Nd5 and Bd3 come next.}
 takeaway: Bishop on a3 and rook on d1. Black has pawns but no moves.
 
 == trap: Bishop on c5 falls #f7-strike
 goal: The d5 fork again, in Evans clothes.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 {The bishop goes back to a loose square.} 6. d4 exd4 7. O-O {Tempt him.} dxc3 {He takes it.} 8. Bxf7+ {Pull out the king.} Kxf7 9. Qd5+ {Fork king and bishop.} Kf8 10. Qxc5+ {The king cannot castle and your attack rolls on.} d6 11. Qxc3 {You take the pawn back as well.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 {The bishop goes back to a loose square.} 6. d4 exd4 7. O-O {Tempt Black.} dxc3 {Black takes it.} 8. Bxf7+ {Pull out the king.} Kxf7 9. Qd5+ {Fork king and bishop.} Kf8 10. Qxc5+ {The king cannot castle and your attack rolls on.} d6 11. Qxc3 {You take the pawn back as well.}
 takeaway: Loose bishop on c5, open d5: Bxf7+ and Qd5+.
 
 == trap: Natural knight, lost king #f7-strike
 goal: Exploit 7...Nf6 with the bishop on a3.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O Nf6 {Developing, but the king is stuck now.} 8. Ba3 {No castling.} d6 9. e5 {Tear open the e-file.} dxe5 {He should have moved the knight.} 10. Qb3 {f7 is hit and cannot be held by castling.} Qd7 11. Re1 {Aim at the king.} e4 12. Ng5 {More on f7 and e4.} Ne5 13. Nxe4 {The centre is gone and the king is still on e8.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O Nf6 {Developing, but the king is stuck now.} 8. Ba3 {No castling.} d6 9. e5 {Tear open the e-file.} dxe5 {Black should have moved the knight.} 10. Qb3 {f7 is hit and cannot be held by castling.} Qd7 11. Re1 {Aim at the king.} e4 12. Ng5 {More on f7 and e4.} Ne5 13. Nxe4 {The centre is gone and the king is still on e8.}
 takeaway: When Black cannot castle, open the e-file with e5.
 # grown
 

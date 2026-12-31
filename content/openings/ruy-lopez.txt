@@ -39,5 +39,121 @@ takeaway: Queen on d7 behind a pawn on d5: that pawn is pinned.
 
 == trap: Tarrasch's long trap in the Steinitz #pin-break
 goal: A 17-move trap that Tarrasch caught a master with in 1892.
-1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 {The old Steinitz Defence. Solid but passive.} 4. d4 {Open the game.} Bd7 5. Nc3 Nf6 6. O-O Be7 7. Re1 {This hints at winning e5. Black must take on d4 now.} O-O {Castling is the mistake.} 8. Bxc6 Bxc6 9. dxe5 dxe5 10. Qxd8 {Trade queens. The rook's recapture matters.} Raxd8 11. Nxe5 {A pawn.} Bxe4 {He wins it back, or so it seems.} 12. Nxe4 Nxe4 13. Nd3 {Not 13.Rxe4 because of mate on d1. Now the knight on e4 is pinned.} f5 14. f3 {Attack the pinned knight.} Bc5+ 15. Nxc5 Nxc5 16. Bg5 {Hit the rook.} Rd5 17. Be7 {Hit the other rook.} Re8 18. c4 {Rook and bishop are overloaded. You win the exchange.}
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 {The old Steinitz Defence. Solid but passive.} 4. d4 {Open the game.} Bd7 5. Nc3 Nf6 6. O-O Be7 7. Re1 {This hints at winning e5. Black must take on d4 now.} O-O {Castling is the mistake.} 8. Bxc6 Bxc6 9. dxe5 dxe5 10. Qxd8 {Trade queens. The rook's recapture matters.} Raxd8 11. Nxe5 {A pawn.} Bxe4 {Black wins it back, or so it seems.} 12. Nxe4 Nxe4 13. Nd3 {Not 13.Rxe4 because of mate on d1. Now the knight on e4 is pinned.} f5 14. f3 {Attack the pinned knight.} Bc5+ 15. Nxc5 Nxc5 16. Bg5 {Hit the rook.} Rd5 17. Be7 {Hit the other rook.} Re8 18. c4 {Rook and bishop are overloaded. You win the exchange.}
 takeaway: In the Steinitz, Black has to give up the centre with ...exd4 in time.
+# grown
+
+== trap: Classical: the knight on a5 #pawn-kick
+goal: Fork the pieces with b4.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 {The Ruy Lopez.} Bc5 4. c3 {Prepare d4.} Na5 {The knight attacks nothing and b4 is open.} 5. b4 {Fork.} c6 6. Be2 {Step back. One of the two still falls.} d5 7. d4 {Hold the centre and hit the bishop.} dxe4 8. Nxe5 {Take.} Bd6 9. bxa5 {Now take the knight.} Bxe5 10. dxe5 {Trade.} Qxa5 11. Nd2 {Protect c3 and hit e4. You are a piece up.}
+takeaway: A bishop on c5 and a knight on a5 are one pawn push away from disaster.
+
+== trap: Classical: the bishop steps back #pin
+goal: Push d5 against the pinned knight.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. c3 d6 5. d4 {Hit the bishop and e5.} Bb6 {Natural, but the c6 knight is pinned.} 6. d5 {Attack it.} Ne7 7. O-O {King safe. The knight is not going anywhere.} f5 8. exf5 {Take.} O-O 9. dxc6 {Take the knight.} bxc6 10. Bd3 {Keep the f5 pawn or trade.} Bxf5 11. Bxf5 {Trade.} Nxf5 12. Nbd2 {Develop. You are a piece up for a pawn.}
+takeaway: A knight on c6 pinned by the bishop on b5 cannot run from a pawn.
+
+== theory: Classical: the check on b4
+goal: Step aside with the king and win a piece.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. c3 d6 5. d4 exd4 6. cxd4 {The full centre.} Bb4+ 7. Kf1 {The best reply. Now d5 and Qa4 are both threats.} f5 8. exf5 {Take.} Bd7 9. Qa4 {Hit the bishop on b4 and the knight on c6.} Nge7 10. Bg5 {Pin and develop.} O-O 11. Bxc6 {Trade.} Bxc6 12. Qxb4 {Take the bishop.} Nd5 13. Qe1 {Step back. You are a piece and a pawn up.}
+takeaway: Kf1 looks odd, but it leaves the bishop on b4 without a way home.
+
+== trap: Bird: the queen on the e-file #discovered-attack
+goal: Pin and win the queen with Re1.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nd4 {The Bird Defence.} 4. Nxd4 {Trade.} exd4 5. O-O {King safe, with a rook next to e1.} c6 6. Bc4 {Step back.} d5 7. exd5 {Take.} Qe7 {Black wants to stop Re1, but it comes anyway.} 8. Re1 {Pin the queen.} cxd5 9. Rxe7+ {Take her.} Nxe7 10. Bb5+ {Save the bishop with check. You are far ahead.}
+takeaway: After castling, the e-file is yours. Black's queen has no business there.
+
+== theory: Bird: the main line
+goal: Give check twice and hit f7.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nd4 4. Nxd4 exd4 5. O-O c6 6. Bc4 d5 7. exd5 cxd5 8. Bb5+ {Check.} Bd7 9. Re1+ {Check on the open file.} Ne7 10. a4 {Protect the bishop.} Qc7 11. d3 {Stop ...d3 and open the c1 bishop.} O-O-O 12. Qf3 {Hit f7 and d5.} Ng6 13. Qxf7 {Take the pawn.}
+takeaway: A pawn on d4 looks good but the squares around it are weak.
+
+== theory: Berlin: the classical bishop
+goal: Win the bishop pair with a small fork trick.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O {King safe.} Bc5 5. Nxe5 {Take the pawn.} Nxe5 6. d4 {The fork.} a6 7. Be2 {Step back. Black has to give the piece back.} Nxe4 8. dxc5 {Take.} Nc6 9. Qd5 {Hit the knight and f7.} Qe7 10. Bf4 {Develop.} d6 11. cxd6 {Trade.} Nxd6 12. Nc3 {Develop.} Nf5 13. Qd2 {Step back. Two bishops in an open position: you are better.}
+takeaway: The fork trick works for White too: give a knight, get a bishop back.
+
+== trap: Berlin: the slow ...d6 #discovered-attack
+goal: Take on c6 three times and win a rook.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Bc5 5. Nxe5 d6 {Black wants the knight to go back.} 6. Nxc6 {Take instead.} bxc6 7. Bxc6+ {Check and fork.} Bd7 8. Bxa8 {Take the rook.} Qxa8 9. d4 {Take the centre. You are a rook and two pawns up.}
+takeaway: The diagonal from b5 runs over c6 to a8. Every capture there wins more.
+
+== trap: Berlin: holding e4 with ...d5 #pin
+goal: Attack the pinned knight with d3.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 {The main Berlin move.} 5. Re1 {Hit the knight.} d5 {It protects the knight but not the king.} 6. d3 {Attack it with a pawn.} Nxf2 {A desperate capture.} 7. Bxc6+ {Check first.} bxc6 8. Rxe5+ {Check again.} Be7 9. Kxf2 {Take the knight. You are a piece up for a pawn.}
+takeaway: In open positions with your rook on e1, a knight on e4 is pinned to the king.
+
+== theory: Berlin: the solid ...d6
+goal: Take the centre and enjoy more space.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O d6 5. d4 {Take the centre.} exd4 6. Nxd4 {Take back.} Bd7 7. Nc3 {Protect e4.} Be7 8. Nxc6 {Trade when Black has to take with the bishop.} Bxc6 9. Qe2 {Protect e4 again.} Bd7 10. a4 {Hold the b5 bishop.} O-O 11. h3 {Keep pieces out of g4.} a6 12. Bc4 {Keep the bishop.} Bc6 13. Rd1 {Centralise. You have a small and safe edge.}
+takeaway: With more space, avoid quick trades and keep Black cramped.
+
+== trap: Berlin: Black takes e4 too late #pin-break
+goal: Take on c6 with check and win the knight.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O d6 5. d4 exd4 6. Nxd4 Nxe4 {Black sees a free pawn.} 7. Nxc6 {Trade first.} bxc6 8. Bxc6+ {Check.} Bd7 9. Bxe4 {Take the knight that has nothing to protect it. You are a piece up.}
+takeaway: When the e-file is open and c6 is weak, e4 is not free.
+
+== theory: Cozio: the knight on g6
+goal: Gain space everywhere with d5 and h4.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nge7 {Solid, but slow.} 4. O-O {King safe.} a6 5. Bc4 {Look at f7.} Ng6 6. d4 {Take the centre.} Be7 7. d5 {Gain space.} Na5 8. Bd3 {Keep the bishop.} b6 9. g3 {Keep the g6 knight out of f4 and h4.} Nb7 10. h4 {Chase it.} d6 11. b4 {Keep the knights out of c5 and a5.} O-O 12. Nh2 {Head for g4 or f3 again.} a5 13. c3 {Hold b4. Black has no space at all.}
+takeaway: Knights without good squares are the reward for more space.
+
+== trap: Cozio: forgetting f7 #f7-strike
+goal: Jump to g5.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nge7 4. O-O a6 5. Bc4 Ng6 6. d4 d6 {Black protects e5, but the queen no longer guards g5 with a bishop on f8.} 7. Ng5 {Hit f7.} Nxd4 8. Bxf7+ {Take with check.} Kd7 9. Bc4 {Step back.} b5 10. Nf7 {Fork queen and rook.} Qe8 11. Bd5 {Hit the rook on a8 as well.} c6 12. Nxh8 {Take the first rook.} cxd5 13. c3 {Kick the knight. You are winning.}
+takeaway: When a black knight leaves f6 alone, Ng5 hits f7 for real.
+
+== trap: Open Ruy Lopez: d5 loses a guard #loose-piece
+goal: Take on d5 and pick up the knight.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 {Keep the pin.} Nf6 5. O-O {King safe.} Nxe4 {The Open Ruy Lopez.} 6. d4 {Open the centre.} b5 7. Bb3 {Step back.} d5 8. dxe5 {Take back the pawn.} Be6 9. c3 {Give the bishop a home on c2.} Be7 10. Re1 {Hit the knight.} Qc8 {The queen leaves the defence of d5.} 11. Bxd5 {Take.} Bxd5 12. Qxd5 {Take with a double attack.} Qe6 13. Qxe4 {Take the knight. You are a piece and a pawn up.}
+takeaway: In the Open Ruy, count d5 at every move. It holds the knight on e4.
+
+== trap: Closed: taking on e4 too early #f7-strike
+goal: Hit f7 and e4 with the queen on d5.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 {Look at f7.} Be7 7. d4 {Open the centre before Black castles.} d6 8. dxe5 {Take.} Nxe4 {Black should take back on e5.} 9. Qd5 {Two threats: mate on f7 and the knight.} Qd7 10. Qxf7+ {Take with check.} Kd8 11. Qxg7 {Take again. The rook on h8 is next.}
+takeaway: A queen on d5 with a bishop on b3 is a mate threat. Remember it in every opening.
+
+== theory: Closed: an early queen trade
+goal: Play the endgame with pressure on the a-file.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 Be7 7. d4 d6 8. dxe5 {Trade.} dxe5 9. Qxd8+ {Trade queens. Black's king loses the right to castle.} Bxd8 10. a4 {Hit b5.} Rb8 11. Nc3 {More pressure.} O-O 12. axb5 {Open the file.} axb5 13. Be3 {Develop. e5 and b5 are weak.}
+takeaway: You do not need queens to be better. An open file and a target are enough.
+
+== trap: The early ...b5: taking on e4 #f7-strike
+goal: Take on f7 and win the knight.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 b5 {Black chases the bishop at once.} 5. Bb3 {Step back. It now looks at f7.} Nf6 6. d4 {Open the centre.} d6 7. Ng5 {Attack f7.} Nxe4 {It attacks g5, but you go first.} 8. Bxf7+ {Check.} Kd7 9. Nxe4 {Take the knight with your attacked piece.} Nxd4 10. O-O {King safe. You are a piece up, and Black's king is in the middle.}
+takeaway: With Ng5 and Bb3 both on f7, Black has no time for pawns.
+
+== theory: The early ...b5: Black defends f7
+goal: Take on d5 and trade into a better endgame.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 b5 5. Bb3 Nf6 6. d4 d6 7. Ng5 d5 8. dxe5 {Take.} Nxe5 9. Nc3 {Hit d5.} h6 10. Bxd5 {Take.} Nxd5 11. Qxd5 {Take back.} Qxd5 12. Nxd5 {Take back. c7 is attacked.} Bd6 13. Nf3 {Step back. You are a pawn up.}
+takeaway: A clean extra pawn without risk is worth more than an unclear attack.
+
+== trap: Exchange: the bishop on d6 blocks the queen #pin-break
+goal: Take on e5 and win the knight on the e-file.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 {Trade and leave Black with doubled pawns.} dxc6 5. O-O {King safe.} Bd6 {It protects e5, but blocks the d-file.} 6. d4 {Hit e5.} Nf6 {Black counterattacks e4. It does not work.} 7. dxe5 {Fork.} Nxe4 8. Re1 {Pin the knight.} Be7 9. Qxd8+ {Trade the queens.} Bxd8 10. Rxe4 {Take the knight. You are a piece up.}
+takeaway: After ...dxc6 a queen trade on d8 is always possible. Look at what it removes.
+
+== theory: Exchange: the main plan
+goal: Trade on d4 and use the healthy pawn majority.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. O-O Bd6 6. d4 exd4 7. Qxd4 {Take back.} f6 8. Nc3 {Develop.} Ne7 9. Re1 {Support e5.} Be6 10. e5 {Break.} fxe5 11. Nxe5 {Centralise.} O-O 12. Qe4 {Look at h7.} Bd5 13. Qg4 {Keep the queen near the king. You have active pieces and better pawns.}
+takeaway: Four pawns against three on the king side: each trade brings you closer to a win.
+
+== trap: Steinitz: a bad moment to take d4 #discovered-attack
+goal: Take on d7 and keep the piece.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 {The Steinitz Defence.} 4. d4 {Take the centre.} Bd7 5. Nc3 {Protect e4.} Nf6 6. O-O {King safe.} Be7 7. Re1 {Protect e4 for good. A famous trap starts here.} O-O 8. Bxc6 {Trade.} exd4 {Black counterattacks c3 instead of taking back.} 9. Bxd7 {Take the bishop.} dxc3 10. Bb5 {Step back with the bishop. The c3 pawn will fall.} d5 11. exd5 {Take.} Nxd5 12. Bc4 {Hold the knight on d5 in danger. You are a piece ahead for two pawns.}
+takeaway: When both sides capture, count what is left at the end, not what is taken first.
+
+== theory: Steinitz: doubled c-pawns
+goal: Hit c6 and develop towards c4.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4 a6 {Ask the bishop.} 5. Bxc6+ {Take with check.} bxc6 6. dxe5 {Open the centre.} Bg4 7. O-O {King safe.} Bxf3 8. Qxf3 {Take back.} dxe5 9. Qc3 {Attack c6 and e5.} Qd6 10. Na3 {The knight heads for c4.} Nf6 11. Re1 {Protect e4.} Nd7 12. Be3 {Develop.} Be7 13. Nc4 {Hit the queen and e5. You have a clear plan, Black does not.}
+takeaway: Black's pawns on a6, c6 and c7 are weak for the whole game.
+
+== trap: Steinitz: the queen leaves c6 #fork
+goal: Take c6 with check and win the rook.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4 a6 5. Bxc6+ bxc6 6. dxe5 Bg4 7. O-O Bxf3 8. Qxf3 dxe5 9. Qc3 Qd6 10. Na3 Nf6 11. Re1 Qd4 {Black wants to trade queens.} 12. Qxc6+ {Take with check. The rook on a8 is next.} Qd7 13. Qxa8+ {Take it with check.} Qd8 14. Qc6+ {Come back with one more check. You are a rook up.}
+takeaway: A queen that protects something is not free to move.
+
+== theory: Steinitz: Black takes on d4
+goal: Centralise and castle long.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4 exd4 5. Nxd4 {Take back.} Bd7 6. Nc3 {Develop.} Nxd4 7. Bxd7+ {Trade.} Qxd7 8. Qxd4 {Take back. Your queen stands well.} Ne7 9. Bd2 {Develop.} Nc6 10. Qc4 {Step aside.} O-O-O 11. O-O-O {Castle long.} Kb8 12. Nd5 {The outpost.} Ne5 13. Qd4 {Centralise again. You have more space and no weaknesses.}
+takeaway: A strong queen on d4 with no black knight on c6 is a big plus.

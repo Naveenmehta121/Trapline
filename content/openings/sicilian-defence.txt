@@ -53,3 +53,99 @@ takeaway: With bishop on e3 and knight on d4 on one diagonal, ...Qb6 and ...Nxe4
 goal: Meet the counterattack on your queen's line by taking on b2.
 1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Nc3 Bg7 6. Be3 Nf6 7. Bc4 O-O 8. f3 Qb6 9. Nf5 {A discovered attack on your queen.} Qxb2 {Take the pawn and hit c3.} 10. Bd2 gxf5 {And the knight too.} 11. Bb3 Qa3 {Walk out safely, a piece up.}
 takeaway: When your queen is hit, look for a square where it attacks something.
+# grown
+
+== trap: The Bowdler: the knight on a4 #pawn-kick
+goal: Fork the pieces with ...b5.
+1. e4 c5 2. Bc4 e6 {Make the bishop's diagonal shorter. White's most common sideline is already harmless.} 3. Nc3 a6 {Threaten ...b5.} 4. Na4 {White wants to stop ...b5, but it comes anyway.} b5 {Fork.} 5. Bb3 bxa4 {Take the knight.} 6. Bxa4 Bb7 {Develop on the long diagonal. You are a piece up for a pawn.}
+takeaway: A bishop on c4 and a knight on a4 both sit under the b-pawn.
+
+== theory: The Bowdler: White keeps the bishop
+goal: Gain space with ...b5 and break with ...d5.
+1. e4 c5 2. Bc4 e6 3. Nc3 a6 4. a3 b5 {Gain space on the queen side.} 5. Ba2 Bb7 {The best diagonal.} 6. d3 Nf6 {Hit e4.} 7. Nh3 Nc6 {Develop.} 8. O-O Be7 {Develop.} 9. f4 O-O {King safe.} 10. e5 Ne8 {Step back for a moment.} 11. Ne4 d5 {Hit the knight.} 12. Nef2 a5 {Go on with the queen side.} 13. c3 Qb6 {Everything points at White's centre and queen side. You have an easy game.}
+takeaway: A bishop on a2 behind a pawn on e6 is out of the game.
+
+== trap: The Bowdler: the bishop has no retreat #piece-trap
+goal: Chase the bishop with ...b5 and ...c4.
+1. e4 c5 2. Bc4 e6 3. Nf3 a6 4. Qe2 {A natural move that takes away the bishop's last square.} b5 {Now Bb3 loses to ...c4.} 5. d4 {White looks for complications.} bxc4 {Take the bishop.} 6. d5 d6 {Stay solid. You are a piece up for a pawn.}
+takeaway: With your pawn on c5, a bishop pushed back to b3 is trapped by ...c4.
+
+== theory: The Bowdler: White stops ...b5
+goal: Take the centre with ...d5.
+1. e4 c5 2. Bc4 e6 3. Nf3 a6 4. a4 d5 {Gain a tempo.} 5. exd5 exd5 {Take back.} 6. Be2 Nf6 {Develop.} 7. d4 h6 {Keep pieces out of g5.} 8. O-O Nc6 {Develop.} 9. c4 Be7 {Develop.} 10. cxd5 Nxd5 {Take back.} 11. Nc3 O-O {King safe.} 12. Nxd5 Qxd5 {Centralise.} 13. dxc5 Qxc5 {Take back. All your pieces are free.}
+takeaway: If ...b5 is not possible, ...d5 is. The bishop on c4 loses time either way.
+
+== theory: Closed play with Nc3 and Bc4
+goal: Lock the centre and use the king side.
+1. e4 c5 2. Nc3 Nc6 {Flexible.} 3. Nf3 e5 {Fix the centre: d4 is yours.} 4. Bc4 Be7 {Develop.} 5. d3 d6 {Solid.} 6. Nd2 Nf6 {Develop.} 7. Nf1 Bg4 {Stop the knight from reaching e3 in comfort.} 8. f3 Be6 {Step back to the best diagonal.} 9. Ne3 Nh5 {Head for f4.} 10. g3 O-O {King safe.} 11. O-O Bg5 {Trade the bad bishop or keep it active.} 12. f4 exf4 {Take.} 13. Ned5 g6 {Cover the h5 knight.} 14. gxf4 Bh6 {Hold f4 under pressure. You have the easier play.}
+takeaway: If White locks the centre, you may attack first.
+
+== theory: Rossolimo: the sharpest line
+goal: Give pawns for the light squares and the g-file.
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 {Prepare ...Bg7.} 4. Bxc6 dxc6 {Open the lines for your bishop.} 5. d3 f6 {Prepare ...e5 and keep the knight out of e5.} 6. e5 c4 {Break the centre apart.} 7. O-O cxd3 {Take.} 8. Re1 fxe5 {Take again.} 9. Nxe5 dxc2 {And again. You are ahead in pawns.} 10. Qxc2 Nf6 {Develop.} 11. Nxg6 Rg8 {The rook gets an open file.} 12. Nxf8 Bh3 {The point: mate threats on g2.} 13. Nxh7 Rxg2+ {Crash in. White's king has no defender. You are better, even with less material.}
+takeaway: Without the light-squared bishop, White's king side has holes on every light square.
+
+== theory: The Bowdler with knights out
+goal: Play ...d5 and accept hanging pawns.
+1. e4 c5 2. Nf3 Nc6 3. Bc4 e6 {Blunt the bishop.} 4. O-O d5 {Gain time.} 5. exd5 exd5 {Take back.} 6. Bb5 Nf6 {Develop.} 7. Re1+ Be7 {Block.} 8. Bxc6+ bxc6 {Take back. The centre is yours.} 9. Qe2 Be6 {Break the pin.} 10. d3 a5 {Gain space.} 11. Bf4 Nd7 {Protect c5.} 12. c4 Nb6 {Attack c4.} 13. h4 O-O {King safe. A full game with two bishops for you.}
+takeaway: Two bishops and a strong centre are worth a small weakness on c5.
+
+== trap: Alapin: the bishop leaves e3 #discovered-attack
+goal: Trade on f3 and take the loose bishop.
+1. e4 c5 2. Nf3 Nc6 3. c3 d5 {Hit the centre before d4 comes.} 4. exd5 Qxd5 {Take back. White's own pawn on c3 keeps the knight from hitting you.} 5. d4 Nf6 {Develop.} 6. Be3 Bg4 {Pin.} 7. Bg5 {White wants to trade on f6, but g5 is not protected after ...Bxf3.} Bxf3 {Remove the defender of g5.} 8. Qxf3 Qxg5 {Take the bishop.} 9. Na3 a6 {Stop Nb5.} 10. dxc5 e6 {Hold everything. You are a piece up.}
+takeaway: A queen on d5 sees along the whole fifth rank. Check it every time a white piece lands on g5.
+
+== theory: Alapin: White wins a pawn
+goal: Trade queens and hunt the pieces on the d-file.
+1. e4 c5 2. Nf3 Nc6 3. c3 d5 4. exd5 Qxd5 5. d4 Nf6 6. Be3 Bg4 7. dxc5 Qxd1+ {Trade. White cannot castle.} 8. Kxd1 Nd5 {Hit e3.} 9. Be2 e5 {Take the centre.} 10. b4 Be7 {Develop.} 11. Nfd2 Be6 {Protect d5.} 12. Nc4 a5 {Break the pawn chain.} 13. b5 Nb8 {Step back and defend.} 14. Nxe5 Nd7 {Trade the strong knight.} 15. Nxd7 Nxe3+ {Take the bishop first.} 16. fxe3 Bxd7 {Take back. Two strong bishops and weak white pawns: you are fine.}
+takeaway: White's extra pawns fall behind. Activity comes first.
+
+== trap: Accelerated Dragon: the queen on e2 #discovered-attack
+goal: Win the knight on d4.
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 {Straight to the long diagonal.} 5. Nc3 Bg7 {Aim at d4.} 6. Be3 Nf6 {Hit e4.} 7. Bc4 O-O {King safe.} 8. f3 Qb6 {The sting: d4 and b2 are attacked.} 9. Qe2 {White protects the bishop on e3, but not the knight.} Nxd4 {Take.} 10. Bxd4 Qxd4 {Take again. You are a piece up.} 11. g4 d5 {Break in the centre.} 12. exd5 Bd7 {Develop. The queen on d4 dominates.}
+takeaway: In the Accelerated Dragon, count the attackers on d4 when your queen lands on b6.
+
+== theory: Accelerated Dragon: White trades on c6
+goal: Build a pawn centre with ...d5.
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Nxc6 bxc6 {Take towards the centre.} 6. Nc3 Bg7 {Develop.} 7. Bd2 Nf6 {Develop.} 8. Bd3 O-O {King safe.} 9. Rb1 a5 {Gain space and stop b4.} 10. O-O d5 {The break.} 11. Re1 a4 {Go on.} 12. b3 axb3 {Open the a-file.} 13. axb3 Re8 {Support ...e5. The game is balanced.}
+takeaway: After ...bxc6 the b-file and the centre are yours.
+
+== theory: A quiet white set-up
+goal: Gain the bishop pair with pawn pushes.
+1. e4 c5 2. Nf3 d6 3. Bc4 Nf6 {Hit e4.} 4. d3 e6 {Blunt the bishop.} 5. O-O Be7 {Develop.} 6. Bg5 Nc6 {Develop.} 7. Nbd2 h6 {Ask the bishop.} 8. Bh4 g5 {Chase it.} 9. Bg3 g4 {Chase the knight too.} 10. Ne1 h5 {Go on. Your king can stay in the middle.} 11. Bh4 Bd7 {Develop.} 12. c3 Ng8 {Offer the bishops.} 13. Bxe7 Ngxe7 {Take back. You have space on the king side.}
+takeaway: If White plays slowly, use your king-side pawns to win space.
+
+== trap: Najdorf: the bishop on f4 #pawn-kick
+goal: Hit it with ...e5 and take on d4.
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 {The Najdorf.} 6. Bf4 {It stops ...e5, so White thinks.} e5 {It does not. The pawn hits both pieces.} 7. Bg5 {A pin, but the knight on d4 falls.} exd4 {Take the knight.} 8. Bxf6 gxf6 {Take back.} 9. Qxd4 Bg7 {Develop with tempo. You have a bishop for a pawn, and the pair of them.}
+takeaway: In the Najdorf, the push ...e5 is always coming. Do not stand in its way.
+
+== trap: Dragon: the queen steps to d3 #fork
+goal: Jump to e5 and fork.
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 {The Dragon.} 6. Be3 Bg7 {The dragon bishop.} 7. f3 O-O {King safe.} 8. Qd2 Nc6 {Develop.} 9. Bc4 Bd7 {Develop and look at c8.} 10. O-O-O Rc8 {The open file.} 11. Qd3 {White moves the queen onto a fork square.} Ne5 {Queen and bishop are attacked.} 12. Bxf7+ {White saves what can be saved.} Rxf7 {Take.} 13. Qe2 Nc4 {And now the knight stands on c4 for good. You are clearly winning.}
+takeaway: In the Dragon, e5 and c4 are the dream squares of the c6 knight.
+
+== trap: Alapin: the bishop on c4 #loose-piece
+goal: Take the bishop.
+1. e4 c5 2. c3 Nf6 {Hit e4 at once.} 3. e5 Nd5 {The best square.} 4. d4 cxd4 {Take.} 5. Nf3 Nc6 {Develop.} 6. cxd4 d6 {Attack the front pawn.} 7. Bc4 Nb6 {Attack the bishop.} 8. Qd2 {White plans an attack on the king side one move too early.} Nxc4 {Take the bishop.} 9. Qe2 d5 {Protect the knight with a pawn.} 10. b3 Nb6 {Step back. You are a piece up.}
+takeaway: In the main line of the Alapin, ...Nb6 hits c4. White has to move the bishop to b3 or b5.
+
+== theory: The queen comes out to d4
+goal: Chase the queen and castle quickly.
+1. e4 c5 2. d4 cxd4 {Take.} 3. Qxd4 Nc6 {Gain time.} 4. Qd1 Nf6 {Develop.} 5. Nc3 e5 {Take the centre.} 6. Bc4 Bb4 {Pin.} 7. Bd2 Bc5 {Step to the better diagonal.} 8. Nf3 O-O {King safe.} 9. Qe2 Nd4 {Jump in.} 10. Nxd4 exd4 {Take back and hit the c3 knight.} 11. Nd5 Nxe4 {Take the pawn.} 12. O-O Nxd2 {Trade.} 13. Qxd2 a5 {Stop b4. You have an extra pawn and a safe king.}
+takeaway: An early queen trip gives you free moves. Use them for the centre.
+
+== trap: Morra: the bishop to b5 #fork
+goal: Jump to d4 and win the queen.
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 {Accept the pawn.} 4. Nxc3 Nc6 {Develop.} 5. Nf3 e6 {Make the bishop's diagonal shorter before it arrives.} 6. Bc4 Qc7 {Look at h2.} 7. O-O Nf6 {Develop.} 8. Qe2 Ng4 {Threaten ...Nd4 with mate on h2.} 9. Bb5 {White attacks the knight, but it was leaving anyway.} Nd4 {Queen, f3 knight and h2: everything is hit.} 10. g3 {Stopping mate costs the queen.} Nxe2+ {Take her.} 11. Bxe2 Bc5 {Develop. You are a queen up for a knight.}
+takeaway: The Siberian set-up works against many moves. The queen on e2 is always the target.
+
+== trap: Grand Prix: the b2 pawn falls #promotion
+goal: Take on b2 and promote on a1.
+1. e4 c5 2. f4 Nc6 {Develop.} 3. Nf3 e6 {Prepare ...d5.} 4. c3 d5 {Hit e4.} 5. e5 Nge7 {Develop towards f5.} 6. d4 cxd4 {Take.} 7. Bd3 dxc3 {Take again.} 8. Be3 {White must take on c3 here and does not.} cxb2 {Take and attack the rook.} 9. Nc3 bxa1=Q {Promote.} 10. Qxa1 d4 {Hit the bishop and the knight. You are a rook and more ahead.}
+takeaway: A pawn on c3 is two captures away from a new queen.
+
+== theory: Grand Prix with c3
+goal: Win a pawn and break with ...f6.
+1. e4 c5 2. f4 Nc6 3. Nf3 e6 4. c3 d5 5. e5 Nge7 6. d4 cxd4 7. Bd3 dxc3 8. Nxc3 g6 {Prepare ...Bg7.} 9. Be3 Bg7 {Look at e5.} 10. Qd2 O-O {King safe.} 11. Bf2 f6 {The break.} 12. exf6 Bxf6 {Take back.} 13. O-O Bd7 {Develop. White has some play for the pawn, but no more than that.}
+takeaway: In French-like structures, the break ...f6 frees your whole position.

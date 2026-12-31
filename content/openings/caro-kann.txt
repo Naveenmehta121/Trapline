@@ -51,7 +51,7 @@ takeaway: Against f3 and g4, aim for g3 with the queen.
 
 == trap: Unguarded d4 #piece-trap
 goal: Collect a pawn when the bishop blocks the queen.
-1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Bd3 {It protects the knight and forgets the pawn.} Qxd4 {Take it.} 6. Nf3 Qd8 {Go home safely.} 7. Qe2 Bxe4 {Trade a piece to slow him down.} 8. Bxe4 Nf6 {Hit the bishop and develop.} 9. Bg5 Nbd7 {Solid. White has some activity, you have a pawn.}
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Bd3 {It protects the knight and forgets the pawn.} Qxd4 {Take it.} 6. Nf3 Qd8 {Go home safely.} 7. Qe2 Bxe4 {Trade a piece to slow White down.} 8. Bxe4 Nf6 {Hit the bishop and develop.} 9. Bg5 Nbd7 {Solid. White has some activity, you have a pawn.}
 takeaway: A bishop on d3 cuts the queen off from d4.
 # grown
 

@@ -25,7 +25,7 @@ goal: Meet 3...exf4 by gaining time and taking the whole centre.
 takeaway: After ...exf4, always e5. The knight has nowhere to go.
 
 == trap: Holding f4 with ...g5 #piece-trap
-goal: Overrun Black when he spends more time on the pawn.
+goal: Overrun Black when Black spends more time on the pawn.
 1. e4 e5 2. Nc3 Nf6 3. f4 exf4 4. e5 Ng8 5. Nf3 g5 {King's Gambit habits. Here Black is far behind.} 6. d4 {Take the centre first.} d5 7. h4 {Now hit the chain.} g4 8. Ng1 {A funny retreat. The knight comes back to f4.} Bh6 9. Nge2 {Attack f4.} f3 10. Nf4 {A dream square. d5 and h5 are both weak.}
 takeaway: Centre first, then h4, then the knight lands on f4.
 
@@ -41,7 +41,7 @@ takeaway: Two pawns abreast that hit two knights are worth a lot.
 
 == trap: The d4 push #piece-trap
 goal: Leave the knight hanging and come out a pawn up.
-1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 d4 {Tricky. Black attacks your knight instead of saving his.} 5. exf6 {Take his first.} dxc3 6. bxc3 {Be calm. 6.fxg7 runs into the nasty check on h4.} Qxf6 7. Nf3 {Develop and stop ...Qh4+.} Bg4 8. Bc4 {Eye f7.} Nd7 9. d4 {An extra pawn and a huge centre.}
+1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 d4 {Tricky. Black attacks your knight instead of saving theirs.} 5. exf6 {Take their first.} dxc3 6. bxc3 {Be calm. 6.fxg7 runs into the nasty check on h4.} Qxf6 7. Nf3 {Develop and stop ...Qh4+.} Bg4 8. Bc4 {Eye f7.} Nd7 9. d4 {An extra pawn and a huge centre.}
 takeaway: In a mutual capture race, do not get greedy. Watch the h4 check.
 
 == trap: Hidden mate on f7 #f7-strike
@@ -51,7 +51,7 @@ takeaway: Do not take back on e4 at once. Qh5 is stronger.
 
 == trap: Queen to g4 surprise #king-hunt
 goal: Attack g7 early and punish the queen's counterattack on f2.
-1. e4 e5 2. Nc3 Nc6 3. Bc4 Bc5 4. Qg4 {Out early on purpose: g7 is unprotected.} Qf6 {Defends g7 and attacks f2. It loses.} 5. Nd5 {Hit the queen and c7. Let him take on f2.} Qxf2+ 6. Kd1 {The king is quite safe here. Count Black's hanging pieces.} Kf8 7. Nh3 {The queen is being hunted.} Qd4 8. d3 {Open the bishop and guard e4. c7, g7 and the queen are all in trouble.} d6 9. Qf3 {Mate threats on f7 with the queen out of play.}
+1. e4 e5 2. Nc3 Nc6 3. Bc4 Bc5 4. Qg4 {Out early on purpose: g7 is unprotected.} Qf6 {Defends g7 and attacks f2. It loses.} 5. Nd5 {Hit the queen and c7. Let Black take on f2.} Qxf2+ 6. Kd1 {The king is quite safe here. Count Black's hanging pieces.} Kf8 7. Nh3 {The queen is being hunted.} Qd4 8. d3 {Open the bishop and guard e4. c7, g7 and the queen are all in trouble.} d6 9. Qf3 {Mate threats on f7 with the queen out of play.}
 takeaway: Queen to g4 is safe when Black has no knight on f6 to hit it.
 
 == theory: Frankenstein-Dracula

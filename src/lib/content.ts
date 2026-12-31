@@ -71,7 +71,7 @@ export const PATTERNS: Record<string, { name: string; look: string }> = {
   'pin-break': { name: 'False pins', look: 'A pinned piece moves anyway, or a pawn turns out to be pinned.' },
   'queen-trap': { name: 'Queen trap', look: 'The queen went shopping. Take away her way home, one tempo at a time.' },
   'discovered-attack': { name: 'Discovered attack', look: 'One piece moves with a threat and uncovers another behind it.' },
-  'smothered-mate': { name: 'Smothered mate', look: 'A knight gives mate because the king is boxed in by his own army.' },
+  'smothered-mate': { name: 'Smothered mate', look: 'A knight gives mate because the king is boxed in by its own army.' },
   'long-diagonal': { name: 'Long diagonal', look: 'A bishop or queen wakes up on an open diagonal and hits the corner.' },
   'legal-mate': { name: 'Legal’s mate', look: 'You ignore the pin on your queen, because three minor pieces give mate.' },
   promotion: { name: 'Early promotion', look: 'A pawn runs through on f2 and becomes a new piece before move ten.' },
@@ -79,7 +79,7 @@ export const PATTERNS: Record<string, { name: string; look: string }> = {
   'poisoned-pawn': { name: 'Poisoned pawn', look: 'A free pawn costs time or opens a line. The bill arrives a move later.' },
   'loose-piece': { name: 'Loose piece', look: 'An unprotected piece is a target. A check or a threat wins it.' },
   'pawn-kick': { name: 'Pawn kick', look: 'Pawns push the pieces back with tempo until one has nowhere to go.' },
-  deflection: { name: 'Deflection', look: 'Give something to pull the king away from the piece he protects.' },
+  deflection: { name: 'Deflection', look: 'Give something to pull the king away from the piece it protects.' },
 };
 
 /** Lines sorted so that shared openings sit next to each other, plus how each one branches off. */

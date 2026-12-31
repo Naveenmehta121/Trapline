@@ -16,7 +16,7 @@ chapter: White supports with 3.e3 or f4 | d4 Nf6 c4 e5
 
 == trap: The Kieninger Trap #smothered-mate
 goal: Leave a bishop hanging and mate with a knight.
-1. d4 Nf6 2. c4 e5 {The Budapest.} 3. dxe5 Ng4 {Go after the pawn.} 4. Bf4 {Protect it.} Nc6 {Attack it again.} 5. Nf3 Bb4+ {Force a block.} 6. Nbd2 Qe7 {Third attacker, and the e-file is loaded.} 7. a3 {He asks the bishop. You do not answer.} Ngxe5 {Leave it hanging!} 8. axb4 Nd3# {The e-pawn is pinned. The king is smothered.}
+1. d4 Nf6 2. c4 e5 {The Budapest.} 3. dxe5 Ng4 {Go after the pawn.} 4. Bf4 {Protect it.} Nc6 {Attack it again.} 5. Nf3 Bb4+ {Force a block.} 6. Nbd2 Qe7 {Third attacker, and the e-file is loaded.} 7. a3 {White asks the bishop. You do not answer.} Ngxe5 {Leave it hanging!} 8. axb4 Nd3# {The e-pawn is pinned. The king is smothered.}
 takeaway: Queen on e7 and knight on e5 mean ...Nd3 is a mate threat.
 
 == theory: Bishop f4 main line
@@ -31,7 +31,7 @@ takeaway: ...a5 and ...Ra6-h6 is a complete attacking plan.
 
 == trap: The h3 slip #king-hunt
 goal: Punish the natural kick.
-1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 5. h3 {He asks the knight.} Bxf2+ {Answer with a sacrifice.} 6. Kd2 {The only move.} Ne3 {Attack the queen. The king blocks his own pieces.} 7. Qb3 d6 {Open the bishop.} 8. Kc3 {The king goes for a walk.} Bf5 {Every piece joins the hunt.}
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 5. h3 {White asks the knight.} Bxf2+ {Answer with a sacrifice.} 6. Kd2 {The only move.} Ne3 {Attack the queen. The king blocks its own pieces.} 7. Qb3 d6 {Open the bishop.} 8. Kc3 {The king goes for a walk.} Bf5 {Every piece joins the hunt.}
 takeaway: Bishop on c5 and knight on g4 means f2 is hot.
 
 == trap: The queen takes g7 #queen-trap
