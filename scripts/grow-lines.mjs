@@ -17,12 +17,17 @@ const ROOTS = {
   'budapest-gambit': [R('d4 Nf6 c4 e5')], 'caro-kann': [R('e4 c6')], 'danish-gambit': [R('e4 e5 d4')], 'englund-gambit': [R('d4 e5')],
   'evans-gambit': [R(IT + ' Bc5 b4')], 'french-defence': [R('e4 e6')], 'fried-liver': [R(IT + ' Nf6 Ng5')], 'italian-black': [R(IT)],
   'italian-game': [R(IT), R('e4 e5 Nf3 d6 Bc4', 0.3), R('e4 e5 Nf3 f6', 0.05)], 'kings-gambit': [R('e4 e5 f4')], 'kings-indian': [R('d4 Nf6 c4 g6')],
+  'jobava-london': [R('d4 d5 Nc3 Nf6 Bf4'), R('d4 d5 Nc3 e6 Bf4', 0.2), R('d4 d5 Nc3 c5', 0.12), R('d4 d5 Nc3 Nc6 Bf4', 0.1), R('d4 d5 Nc3 c6 Bf4', 0.08), R('d4 d5 Nc3 Bf5 Bf4', 0.1)],
   'london-system': [R('d4 d5 Bf4', 0.6), R('d4 Nf6 Bf4', 0.5)], 'queens-gambit-declined': [R('d4 d5 c4 e6')], 'queens-gambit': [R('d4 d5 c4')],
   'ruy-lopez-black': [R('e4 e5 Nf3 Nc6 Bb5')], 'ruy-lopez': [R('e4 e5 Nf3 Nc6 Bb5')], scandinavian: [R('e4 d5')], 'scotch-game': [R('e4 e5 Nf3 Nc6 d4')],
   'sicilian-defence': [R('e4 c5')], 'smith-morra': [R('e4 c5 d4 cxd4 c3')], 'stafford-gambit': [R('e4 e5 Nf3 Nf6')],
   'survival-kit': [R('e4 e5 Bc4', 0.4), R('e4 e5 Qh5', 0.3), R('e4 e5 Qf3', 0.12), R('e4 e5 d4', 0.25), R('e4 e5 Nc3', 0.25), R('e4 e5 f4', 0.25)], 'vienna-gambit': [R('e4 e5 Nc3')],
 };
-const FORCE = { 'italian-game': [['e4 e5 Nf3 Nc6 Bc4 Nf6', 'd3']] };
+const JB = 'd4 d5 Nc3 Nf6 Bf4 ';
+const FORCE = {
+  'jobava-london': [['e6', 'e3'], ['Bf5', 'f3'], ['a6', 'e3'], ['Nc6', 'e3'], ['c6', 'e3'], ['c5', 'e3'], ['g6', 'Qd2']].map(([a, b]) => [JB + a, b]),
+  'italian-game': [['e4 e5 Nf3 Nc6 Bc4 Nf6', 'd3']],
+};
 
 const key = (fen) => fen.split(' ').slice(0, 4).join(' ');
 const book = new Map();

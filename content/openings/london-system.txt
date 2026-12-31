@@ -35,10 +35,6 @@ goal: Leave b2 hanging and win the queen.
 1. d4 d5 2. Bf4 c5 3. e3 Qb6 {Hits b2 early.} 4. Nc3 {Ignore it.} Qxb2 {Poison.} 5. Nxd5 {Threat on c7 with check and rook.} Kd8 {The only way to cover c7.} 6. Rb1 {Hit the queen.} Qxa2 7. dxc5 {Threatens Nb4+ with a discovered attack.} Qa5+ 8. c3 {Calm.} Nd7 9. Bc7+ {King and queen on one diagonal.} Qxc7 10. Nxc7 {Queen won.}
 takeaway: If Black's queen goes to b2, c7 has lost its guard. Jump at it.
 
-== trap: Jobava jump to b5 #fork
-goal: Fork king and rook from c7.
-1. d4 d5 2. Nc3 {The Jobava London. The knight eyes b5.} Nf6 3. Bf4 Nbd7 {Looks solid. It takes away the king's and queen's squares.} 4. Nb5 {Straight at c7.} Nb6 {Too slow. Black had to try 4...e5.} 5. Nxc7+ {The bishop protects the knight. King and rook are forked.} Kd7 6. Nxa8 {Take the rook.} Nxa8 7. e3 {The exchange and a pawn up, and the black king is stuck on d7.}
-takeaway: Bishop on f4 and knight on c3 mean one thing: Nb5.
 # grown
 
 == theory: Benoni style: 2...c5

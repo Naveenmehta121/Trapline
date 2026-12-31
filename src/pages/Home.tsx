@@ -62,7 +62,7 @@ export default function Home() {
 
       <div className="wrap">
         <ul className="facts">
-          <li><b>{courses.length}</b>openings</li><li><b>{allLines.length}</b>playable lines</li><li><b>{traps.length}</b>traps</li><li><b>4,320</b>puzzles</li>
+          <li><b>{courses.length}</b>openings</li><li><b>{allLines.length}</b>playable lines</li><li><b>{traps.length}</b>traps</li><li><b>4,480</b>puzzles</li>
         </ul>
 
         <section className="daily">

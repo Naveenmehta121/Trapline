@@ -11,7 +11,7 @@ const PER = 160;
 const TAGS = {
   'fried-liver': /Italian_Game_Two_Knights|Italian_Game_Knight_Attack|Fried_Liver|Italian_Game_Anti-Fried/, 'evans-gambit': /Evans_Gambit/,
   'scotch-game': /^Scotch_Game|Italian_Game_Scotch_Gambit/, 'italian-game': /^Italian_Game|^Philidor|^Hungarian_Opening/, 'danish-gambit': /Danish|Center_Game/,
-  'smith-morra': /Smith-Morra/, 'kings-gambit': /^Kings_Gambit/, 'vienna-gambit': /^Vienna|^Bishops_Opening_Vienna/, 'london-system': /London_System|Rapport-Jobava/,
+  'smith-morra': /Smith-Morra/, 'kings-gambit': /^Kings_Gambit/, 'vienna-gambit': /^Vienna|^Bishops_Opening_Vienna/, 'jobava-london': /Rapport-Jobava/, 'london-system': /London_System/,
   'queens-gambit': /^Queens_Gambit|^Slav|^Semi-Slav/, 'ruy-lopez': /^Ruy_Lopez/, 'beat-the-caro-kann': /^Caro-Kann/, 'beat-the-french': /^French/, 'beat-the-dutch': /^Dutch/,
   'stafford-gambit': /Stafford/, 'englund-gambit': /^Englund/, 'budapest-gambit': /Budapest/, 'albin-countergambit': /Albin/, 'kings-indian': /^Kings_Indian_Defense/,
   'italian-black': /^Italian_Game/, 'queens-gambit-declined': /^Queens_Gambit_Declined/, 'caro-kann': /^Caro-Kann/, 'french-defence': /^French/, 'sicilian-defence': /^Sicilian/,

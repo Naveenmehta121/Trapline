@@ -36,7 +36,7 @@ export const courses: Course[] = (raw as unknown as (Omit<Course, 'lines'> & { l
   }),
 }));
 
-const ORDER = ['italian-game', 'fried-liver', 'vienna-gambit', 'london-system', 'queens-gambit', 'scotch-game', 'smith-morra', 'danish-gambit', 'kings-gambit', 'evans-gambit', 'ruy-lopez', 'beat-the-caro-kann', 'beat-the-french', 'beat-the-dutch', 'survival-kit', 'caro-kann', 'italian-black', 'scandinavian', 'queens-gambit-declined', 'stafford-gambit', 'englund-gambit', 'budapest-gambit', 'albin-countergambit', 'sicilian-defence', 'french-defence', 'kings-indian', 'ruy-lopez-black'];
+const ORDER = ['italian-game', 'fried-liver', 'vienna-gambit', 'london-system', 'jobava-london', 'queens-gambit', 'scotch-game', 'smith-morra', 'danish-gambit', 'kings-gambit', 'evans-gambit', 'ruy-lopez', 'beat-the-caro-kann', 'beat-the-french', 'beat-the-dutch', 'survival-kit', 'caro-kann', 'italian-black', 'scandinavian', 'queens-gambit-declined', 'stafford-gambit', 'englund-gambit', 'budapest-gambit', 'albin-countergambit', 'sicilian-defence', 'french-defence', 'kings-indian', 'ruy-lopez-black'];
 courses.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
 export const courseBySlug = new Map(courses.map((c) => [c.slug, c]));

@@ -1,6 +1,6 @@
 # TrapLine
 
-A free chess opening and trap trainer. You learn every line by playing it on the board: 27 courses, 733 lines, 392 traps, plus 4320 puzzles, spaced review, a sprint and a computer opponent.
+A free chess opening and trap trainer. You learn every line by playing it on the board: 28 courses, 765 lines, 405 traps, plus 4480 puzzles, spaced review, a sprint and a computer opponent.
 
 ## Run it
 
