@@ -5,7 +5,7 @@ export type Side = 'white' | 'black';
 export type LineMove = { san: string; note?: string; pct?: number; uci: string; before: string; after: string };
 export type Line = {
   id: string; course: string; side: Side; kind: 'theory' | 'trap'; name: string; pattern: string | null;
-  goal: string; takeaway: string; eval: number | string; mistake?: number; chapter: string; sans: string[]; moves: LineMove[];
+  goal: string; takeaway: string; eval: number | string; mistake?: number; chapter: string; adv: number[]; sans: string[]; moves: LineMove[];
 };
 export type Course = {
   slug: string; title: string; side: Side; eco: string; level: string; soundness: string; summary: string;

@@ -46,6 +46,8 @@ for (const c of courses) {
       if (gain > best && best < 120) { best = gain; mistake = i; }
     });
     if (l.kind === 'trap' && best >= 40) l.mistake = mistake;
+    // The advantage after every move, in tenths of a pawn from White's side. 999 means mate.
+    l.adv = cps.slice(1).map((v) => (Math.abs(v) > 90000 ? Math.sign(v) * 999 : Math.max(-150, Math.min(150, Math.round(v / 10)))));
     const end = cps.at(-1);
     l.eval = Math.abs(end) > 90000 ? (end > 0 ? '#' : '-#') : +(end / 100).toFixed(1);
   }

@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import LinePlayer, { type Mode } from '../components/LinePlayer';
+import Lesson from '../components/Lesson';
 import { Cheer, Icon, Page, Stars, XpBar, useTitle } from '../components/ui';
-import { PATTERNS, courseBySlug, evalText, expand, isMine, ordered, type Line, type Side } from '../lib/content';
+import { courseBySlug, evalText, expand, isMine, ordered, type Line, type Side } from '../lib/content';
 import { recordRun } from '../lib/store';
 
 export function whenText(d: Date) {
@@ -48,32 +49,11 @@ export default function Learn() {
   }, [course, line]);
   const finish = useCallback((m: number) => { if (line) setDue(recordRun(line, m, mode === 'learn')); }, [line, mode]);
   if (!course || !line) return <Navigate to="/openings" replace />;
-  const mate = line.sans.at(-1)!.includes('#');
-
   return (
-    <Page className="play focus">
-      <LinePlayer key={line.id + mode + round} line={line} mode={mode} onFinish={finish}
-        head={
-          <header className="lesson-head">
-            <Link to={`/opening/${course.slug}`} className="crumb"><Icon n="back" size={18} />{course.title}</Link>
-            <h1>{line.name}</h1>
-            <div className="chips"><span className={`chip ${line.kind}`}>{line.kind === 'trap' ? PATTERNS[line.pattern!]?.name : 'Theory'}</span><span className="chip">{line.chapter}</span></div>
-            <div className="seg" role="group" aria-label="Mode">
-              <button aria-pressed={mode === 'learn'} onClick={() => setQ({}, { replace: true })}>Guided</button>
-              <button aria-pressed={mode === 'recall'} onClick={() => setQ({ mode: 'recall' }, { replace: true })}><span className="wide-only">From memory</span><span className="phone-only">Memory</span></button>
-            </div>
-          </header>
-        }
-        finished={(m, restart) => (
-          <Result line={line} mode={mode} mistakes={m} due={due}>
-            {mode === 'learn' ? <button className="btn go" onClick={() => setQ({ mode: 'recall' }, { replace: true })}>Now from memory</button>
-              : m > 0 ? <button className="btn go" onClick={() => { restart(); setRound((r) => r + 1); }}>Try again</button>
-              : next ? <button className="btn go" onClick={() => nav(`/learn/${course.slug}/${next.id}`)}>Next: {next.name}</button>
-              : <Link className="btn go" to={`/opening/${course.slug}`}>Back to the course</Link>}
-            <button className="btn" onClick={restart}><Icon n="repeat" />Again</button>
-            {!mate && <Link className="btn" to={playOnUrl(line)}><Icon n="swords" />Play on</Link>}
-          </Result>
-        )} />
+    <Page className="v2 lesson-page focus">
+      <Lesson key={line.id + mode + round} course={course} line={line} mode={mode} onFinish={finish} due={due} next={next}
+        onMode={(m) => setQ(m === 'recall' ? { mode: 'recall' } : {}, { replace: true })}
+        onAgain={() => setRound((r) => r + 1)} onNext={() => next && nav(`/learn/${course.slug}/${next.id}`)} />
     </Page>
   );
 }
@@ -91,7 +71,7 @@ export function FreeLine() {
     try {
       const moves = expand(text.split('_').filter(Boolean));
       if (!moves.some((_, i) => isMine(side, i))) return null;
-      return { id: 'free', course: '', side, kind: 'theory', name, pattern: null, goal: '', takeaway: '', eval: 0, chapter: '', sans: moves.map((m) => m.san), moves };
+      return { id: 'free', course: '', side, kind: 'theory', name, pattern: null, goal: '', takeaway: '', eval: 0, chapter: '', adv: [], sans: moves.map((m) => m.san), moves };
     } catch { return null; }
   }, [text, side, name]);
   const noop = useCallback(() => {}, []);

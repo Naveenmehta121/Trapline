@@ -3,7 +3,7 @@ side: white
 eco: C50-C54
 level: Beginner
 soundness: Sound
-summary: The best first opening to learn. Your bishop stares at f7, you castle fast, and half of all beginner mistakes lose on the spot.
+summary: The best first opening to learn. Your bishop stares at f7, you castle fast, and many natural beginner moves lose on the spot.
 idea: The f7 pawn is guarded only by the king. Every trap here is a different way of hitting it.
 idea: Play c3 and d4 to build a pawn centre with gain of time on the bishop on c5.
 idea: If nothing tactical is there, castle and play the slow d3 plan. You are never worse.

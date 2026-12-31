@@ -1,9 +1,10 @@
-import { memo, useEffect, useMemo, useRef, useState, type PointerEvent as RPE } from 'react';
+import { memo, useContext, useEffect, useMemo, useRef, useState, type PointerEvent as RPE } from 'react';
 import { Chess, type Square } from 'chess.js';
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
 import type { Side } from '../lib/content';
 import { useStore } from '../lib/store';
-import { pieceUrl } from './pieces';
+import { Look } from '../lib/look';
+import { pieceUrl, setUrl } from './pieces';
 import { Icon } from './ui';
 
 export type Move = { from: string; to: string; promotion?: string };
@@ -58,6 +59,7 @@ type PieceProps = {
 };
 const PieceView = memo(function PieceView({ p, side, grab, toppled, intro, drag, pace }: PieceProps) {
   const still = useReducedMotion();
+  const art = useContext(Look) ? setUrl : pieceUrl;
   const [x, y] = xy(p.sq, side);
   const ox = useMotionValue(0), oy = useMotionValue(0), lift = useMotionValue(0);
   const scale = useTransform(lift, [0, 1], [1, 1.17]);
@@ -106,7 +108,7 @@ const PieceView = memo(function PieceView({ p, side, grab, toppled, intro, drag,
     >
       <motion.div className="pc-in" style={{ x: ox, y: oy, scale, rotate: tilt, filter: shadow }}>
         <motion.img
-          src={pieceUrl[p.type]} alt="" draggable={false}
+          src={art[p.type]} alt="" draggable={false}
           animate={toppled ? { rotate: 88, x: '14%', y: '16%' } : { rotate: 0, x: '0%', y: '0%' }}
           transition={toppled && !still ? { type: 'spring', stiffness: 110, damping: 9, delay: 0.32 } : { duration: 0.2 }}
         />
@@ -197,7 +199,8 @@ type Props = {
   arrows?: Arrow[]; glow?: string | null; fx?: Fx | null; mated?: string | null; label?: string; pace?: number;
 };
 export default function Board({ fen, side = 'white', movable = null, onMove, lastMove, arrows = [], glow, fx, mated, label = 'Chess board', pace = 1 }: Props) {
-  const theme = useStore((s) => s.settings.board);
+  const look = useContext(Look), chosen = useStore((s) => s.settings.board);
+  const theme = look ? 'stone' : chosen, art = look ? setUrl : pieceUrl;
   const still = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   const [known, setKnown] = useState(fen);
@@ -344,7 +347,7 @@ export default function Board({ fen, side = 'white', movable = null, onMove, las
             <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 24 }}>
               {['q', 'n', 'r', 'b'].map((k) => (
                 <button key={k} aria-label={`Promote to ${names[k.toUpperCase()]}`} onClick={() => { const m = promo; setPromo(null); onMove?.({ ...m, promotion: k }); }}>
-                  <img src={pieceUrl[movable + k.toUpperCase()]} alt="" />
+                  <img src={art[movable + k.toUpperCase()]} alt="" />
                 </button>
               ))}
             </motion.div>
@@ -358,13 +361,14 @@ export default function Board({ fen, side = 'white', movable = null, onMove, las
 
 /** Light static board for lists. */
 export const MiniBoard = memo(function MiniBoard({ fen, side, mark }: { fen: string; side: Side; mark?: string }) {
-  const theme = useStore((s) => s.settings.board);
+  const look = useContext(Look), chosen = useStore((s) => s.settings.board);
+  const theme = look ? 'stone' : chosen, art = look ? setUrl : pieceUrl;
   return (
     <div className={`mini ${theme}`} aria-hidden>
       {mark && <i className="mark" style={{ left: `${xy(mark, side)[0] * 12.5}%`, top: `${xy(mark, side)[1] * 12.5}%` }} />}
       {[...parseFen(fen)].map(([sq, t]) => {
         const [x, y] = xy(sq as Square, side);
-        return <img key={sq} src={pieceUrl[t]} alt="" loading="lazy" style={{ left: `${x * 12.5}%`, top: `${y * 12.5}%` }} />;
+        return <img key={sq} src={art[t]} alt="" loading="lazy" style={{ left: `${x * 12.5}%`, top: `${y * 12.5}%` }} />;
       })}
     </div>
   );

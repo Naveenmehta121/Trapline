@@ -1,9 +1,13 @@
-import { StrictMode, useEffect } from 'react';
+import { StrictMode, useEffect, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import '@fontsource-variable/figtree/wght.css';
+import '@fontsource-variable/onest/wght.css';
 import './styles.css';
+import './look.css';
+import { Look } from './lib/look';
+import TopBar from './components/TopBar';
 import { Icon, Logo, Page } from './components/ui';
 import { dayStreak, dueLines, levelOf, useStore } from './lib/store';
 import Home from './pages/Home';
@@ -28,9 +32,11 @@ function Shell() {
   const due = useStore((s) => dueLines(s).length);
   const streak = useStore(dayStreak), xp = useStore((s) => s.xp), lvl = levelOf(xp);
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  const look = loc.pathname === '/' || loc.pathname.startsWith('/learn/');
+  useLayoutEffect(() => { document.documentElement.toggleAttribute('data-look', look); }, [look]);
   return (
-    <>
-      <header className="top">
+    <Look.Provider value={look}>
+      {look ? <TopBar /> : <header className="top">
         <Link to="/" className="brand"><Logo />TrapLine</Link>
         <nav className="main" aria-label="Main">
           {NAV.map(([to, icon, label]) => (
@@ -46,7 +52,7 @@ function Shell() {
           <Link to="/progress" className={`flame${streak ? ' lit' : ''}`} aria-label={`${streak} days in a row`}><Icon n="flame" />{streak}</Link>
           <Link to="/progress" aria-label={`Level ${lvl.n}, ${lvl.rank}`}><span className="lvl"><Ring v={lvl.part} />{lvl.n}</span>{xp} XP</Link>
         </div>
-      </header>
+      </header>}
       <AnimatePresence mode="wait" initial={false}>
         <Routes location={loc} key={loc.pathname}>
           <Route path="/" element={<Home />} />
@@ -64,7 +70,7 @@ function Shell() {
           <Route path="*" element={<Page className="center"><h1>This page does not exist</h1><Link className="btn go" to="/">Go home</Link></Page>} />
         </Routes>
       </AnimatePresence>
-    </>
+    </Look.Provider>
   );
 }
 createRoot(document.getElementById('root')!).render(

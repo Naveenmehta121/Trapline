@@ -47,12 +47,12 @@ const tick = (n = 1) => ({ days: { ...state.days, [today()]: (state.days[today()
 
 const scheduler = fsrs({ request_retention: 0.9 });
 
+export const RANKS = [['Pawn', 1], ['Knight', 4], ['Bishop', 8], ['Rook', 13], ['Queen', 20], ['King', 30]] as const;
 /** Levels get a little longer each time. The rank is the piece you have grown into. */
 export function levelOf(xp: number) {
   let n = 1, need = 60, left = xp;
   while (left >= need) { left -= need; n++; need = Math.round((60 + n * 25) / 5) * 5; }
-  const ranks = [['Pawn', 1], ['Knight', 4], ['Bishop', 8], ['Rook', 13], ['Queen', 20], ['King', 30]] as const;
-  const rank = ranks.filter(([, at]) => n >= at).at(-1)![0];
+  const rank = RANKS.filter(([, at]) => n >= at).at(-1)![0];
   return { n, rank, left, need, part: left / need };
 }
 /** What the last exercise earned, so the result card can show it. */
