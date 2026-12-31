@@ -1,18 +1,17 @@
 import { memo, useEffect, useMemo, useRef, useState, type PointerEvent as RPE } from 'react';
 import { Chess, type Square } from 'chess.js';
-import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Side } from '../lib/content';
 import { useStore } from '../lib/store';
 import { pieceUrl } from './pieces';
 import { Icon } from './ui';
 
 export type Move = { from: string; to: string; promotion?: string };
-export type Arrow = { from: string; to: string; tone?: 'guide' | 'hint' };
+export type Arrow = { from: string; to: string; tone?: 'guide' | 'hint' | 'bad' | 'threat'; /** Shown on the arrow, to give the order of moves. */ n?: number };
 /** One-shot effects. Change `id` to play the effect again. */
-export type Fx = { kind: 'good' | 'bad' | 'trap' | 'mate'; sq: string; id: number };
+export type Fx = { kind: 'good' | 'bad'; sq: string; id: number };
 
 const FILES = 'abcdefgh';
-const SETTLE = { type: 'spring', stiffness: 430, damping: 36, mass: 0.9 } as const;
 const xy = (sq: string, o: Side): [number, number] => {
   const f = FILES.indexOf(sq[0]), r = +sq[1] - 1;
   return o === 'white' ? [f, 7 - r] : [7 - f, r];
@@ -53,124 +52,34 @@ export function reconcile(prev: P[], fen: string): P[] {
   return out.sort((a, b) => a.id - b.id);
 }
 
-type PieceProps = {
-  p: P; side: Side; grab: boolean; toppled: boolean; intro: boolean; drag: { dx: number; dy: number } | null; pace: number;
-};
-const PieceView = memo(function PieceView({ p, side, grab, toppled, intro, drag, pace }: PieceProps) {
+type PieceProps = { p: P; side: Side; grab: boolean; toppled: boolean; drag: { dx: number; dy: number } | null; pace: number };
+const GLIDE = [0.25, 0.1, 0.25, 1] as const;
+/** Plain, quick movement: a piece slides to its square, and a captured piece is gone when the other one lands. */
+const PieceView = memo(function PieceView({ p, side, grab, toppled, drag, pace }: PieceProps) {
   const still = useReducedMotion();
   const [x, y] = xy(p.sq, side);
-  const ox = useMotionValue(0), oy = useMotionValue(0), lift = useMotionValue(0);
-  const scale = useTransform(lift, [0, 1], [1, 1.17]);
-  const shadow = useTransform(lift, [0, 1], ['drop-shadow(0 2px 1.5px rgb(20 10 0 / .4))', 'drop-shadow(0 13px 9px rgb(20 10 0 / .42))']);
-  const tilt = useMotionValue(0);
+  const last = useRef(p.sq), held = useRef(false);
+  const moved = last.current !== p.sq, dropped = held.current && !drag;
+  useEffect(() => { last.current = p.sq; held.current = !!drag; });
   const [flying, setFlying] = useState(false);
-  const last = useRef(p.sq), wasDragged = useRef(false), px = useRef(0);
-
   useEffect(() => {
-    if (drag) {
-      ox.set(drag.dx); oy.set(drag.dy);
-      if (!wasDragged.current) animate(lift, 1, { type: 'spring', stiffness: 500, damping: 24 });
-      // Lean into the direction of travel, then settle.
-      const v = Math.max(-11, Math.min(11, (drag.dx - px.current) * 0.9));
-      if (!still) { tilt.set(tilt.get() * 0.7 + v * 0.3); animate(tilt, 0, { duration: 0.35 }); }
-      px.current = drag.dx;
-      wasDragged.current = true;
-    } else if (wasDragged.current) {
-      wasDragged.current = false; px.current = 0;
-      animate(ox, 0, SETTLE); animate(oy, 0, SETTLE);
-      animate(lift, 0, { type: 'spring', stiffness: 380, damping: 26 });
-      last.current = p.sq;
-    }
-  }, [drag, p.sq, ox, oy, lift, tilt, still]);
-
-  useEffect(() => {
-    if (last.current === p.sq) return;
-    last.current = p.sq;
-    if (still) return;
+    if (!moved) return;
     setFlying(true);
-    const hop = p.type[1] === 'N' ? 1 : 0.45;
-    const a = animate(lift, [0, hop, 0], { duration: 0.36 * pace, ease: ['easeOut', 'easeIn'] });
-    const t = setTimeout(() => setFlying(false), 420 * pace);
-    return () => { a.stop(); lift.set(0); clearTimeout(t); setFlying(false); };
-  }, [p.sq, p.type, lift, still, pace]);
-
-  const spring = still ? { duration: 0 } : { type: 'spring' as const, stiffness: 300 / pace ** 2, damping: 29 / pace, mass: 0.85 };
+    const t = setTimeout(() => setFlying(false), 260 * pace);
+    return () => clearTimeout(t);
+  }, [p.sq]); // eslint-disable-line
+  const px = drag ? `calc(${x * 100}% + ${drag.dx}px)` : `${x * 100}%`, py = drag ? `calc(${y * 100}% + ${drag.dy}px)` : `${y * 100}%`;
   return (
-    <motion.div
-      className={`pc${grab ? ' grab' : ''}`}
-      style={{ zIndex: drag ? 9 : flying ? 8 : 3 }}
-      initial={intro && !still ? { x: `${x * 100}%`, y: `${y * 100 - 45}%`, opacity: 0 } : { x: `${x * 100}%`, y: `${y * 100}%`, opacity: 0, scale: 0.6 }}
-      animate={{ x: `${x * 100}%`, y: `${y * 100}%`, opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.35, rotate: 24, transition: { duration: 0.2 * pace, delay: 0.09 * pace } }}
-      transition={{ ...spring, opacity: { duration: 0.18 }, ...(intro && !still ? { delay: 0.012 * (x + (y > 3 ? 7 - y : y) * 5) } : {}) }}
-    >
-      <motion.div className="pc-in" style={{ x: ox, y: oy, scale, rotate: tilt, filter: shadow }}>
-        <motion.img
-          src={pieceUrl[p.type]} alt="" draggable={false}
-          animate={toppled ? { rotate: 88, x: '14%', y: '16%' } : { rotate: 0, x: '0%', y: '0%' }}
-          transition={toppled && !still ? { type: 'spring', stiffness: 110, damping: 9, delay: 0.32 } : { duration: 0.2 }}
-        />
-      </motion.div>
+    <motion.div className={`pc${grab ? ' grab' : ''}${drag ? ' held' : ''}`}
+      style={{ zIndex: drag ? 9 : flying || moved ? 8 : 3, transform: `translate(${px}, ${py})`, transition: drag || still ? 'none' : `transform ${(dropped ? 0.09 : 0.22) * pace}s cubic-bezier(${GLIDE.join()})` }}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.12 }}
+      exit={{ opacity: 0, transition: { duration: 0.05, delay: still ? 0 : 0.14 * pace } }}>
+      <img src={pieceUrl[p.type]} alt="" draggable={false} className={toppled ? 'down' : undefined} />
     </motion.div>
   );
 });
 
-function Shards({ at, dark }: { at: [number, number]; dark: boolean }) {
-  const bits = useMemo(() => Array.from({ length: 9 }, (_, i) => {
-    const a = (i / 9) * Math.PI * 2 + Math.random() * 0.5, d = 55 + Math.random() * 55;
-    return { x: Math.cos(a) * d, y: Math.sin(a) * d, r: Math.random() * 260 - 130, s: 0.6 + Math.random() * 0.8 };
-  }), []);
-  return (
-    <div className="cell fx" style={{ left: `${at[0] * 12.5}%`, top: `${at[1] * 12.5}%` }}>
-      {bits.map((b, i) => (
-        <motion.i key={i} className={`shard${dark ? ' dk' : ''}`}
-          initial={{ x: 0, y: 0, scale: b.s, opacity: 0.95, rotate: 0 }}
-          animate={{ x: `${b.x * 6}%`, y: `${b.y * 6}%`, scale: 0, opacity: 0, rotate: b.r }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.15, 0.8, 0.4, 1] }} />
-      ))}
-    </div>
-  );
-}
-
-const TEETH = Array.from({ length: 7 }, (_, i) => {
-  const a = Math.PI * (0.1 + (0.8 * i) / 6), w = 0.085;
-  const pt = (r: number, t: number) => `${(50 - Math.cos(t) * r).toFixed(1)},${(50 - Math.sin(t) * r).toFixed(1)}`;
-  return `${pt(37, a - w)} ${pt(24, a)} ${pt(37, a + w)}`;
-});
-const Jaw = () => (
-  <g>
-    <path d="M9 50 A41 41 0 0 1 91 50" fill="none" stroke="var(--steel-dk)" strokeWidth="9" strokeLinecap="round" />
-    <path d="M9 50 A41 41 0 0 1 91 50" fill="none" stroke="var(--steel)" strokeWidth="5" strokeLinecap="round" />
-    {TEETH.map((t) => <polygon key={t} points={t} fill="var(--steel)" stroke="var(--steel-dk)" strokeWidth="1.6" strokeLinejoin="round" />)}
-  </g>
-);
-/** The signature moment: steel jaws snap shut around the square where the opponent went wrong. */
-function Jaws({ at }: { at: [number, number] }) {
-  const snap = { type: 'spring', stiffness: 900, damping: 21, mass: 0.7 } as const;
-  return (
-    <div className="cell fx jaws" style={{ left: `${at[0] * 12.5}%`, top: `${at[1] * 12.5}%` }}>
-      <motion.svg viewBox="0 0 100 100" initial={{ opacity: 0, scale: 1.25 }} animate={{ opacity: [0, 1, 1, 0], scale: [1.25, 1, 1, 1.05] }}
-        transition={{ duration: 1.25, times: [0, 0.14, 0.76, 1] }}>
-        <motion.g initial={{ y: -34 }} animate={{ y: 0 }} transition={{ ...snap, delay: 0.17 }}><Jaw /></motion.g>
-        <motion.g initial={{ y: 34 }} animate={{ y: 0 }} transition={{ ...snap, delay: 0.17 }}><g transform="rotate(180 50 50)"><Jaw /></g></motion.g>
-      </motion.svg>
-      <motion.b className="ring bad" initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 2.1, opacity: [0, 0.8, 0] }} transition={{ delay: 0.22, duration: 0.55 }} />
-    </div>
-  );
-}
-
-function Wave({ at }: { at: [number, number] }) {
-  return (
-    <div className="wave fx">
-      {Array.from({ length: 64 }, (_, i) => {
-        const d = Math.hypot((i % 8) - at[0], Math.floor(i / 8) - at[1]);
-        return <motion.i key={i} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: [0, 0.62, 0], scale: [0.6, 1, 1] }} transition={{ delay: 0.12 + d * 0.055, duration: 0.55 }} />;
-      })}
-    </div>
-  );
-}
-
-function ArrowShape({ a, side }: { a: Arrow; side: Side }) {
+function ArrowShape({ a, side, numbered }: { a: Arrow; side: Side; numbered: boolean }) {
   const [x1, y1] = xy(a.from, side).map((v) => v + 0.5), [x2, y2] = xy(a.to, side).map((v) => v + 0.5);
   const dx = x2 - x1, dy = y2 - y1;
   const knight = Math.abs(dx * dy) === 2;
@@ -181,13 +90,13 @@ function ArrowShape({ a, side }: { a: Arrow; side: Side }) {
   const sx = x1 + (knight ? (cx - x1) / sl : ux) * 0.3, sy = y1 + (knight ? (cy - y1) / sl : uy) * 0.3;
   const d = knight ? `M${sx} ${sy} L${cx} ${cy} L${bx} ${by}` : `M${sx} ${sy} L${bx} ${by}`;
   const head = `${x2},${y2} ${bx - uy * 0.23},${by + ux * 0.23} ${bx + uy * 0.23},${by - ux * 0.23}`;
+  const wait = a.n ? a.n * 0.45 : 0, mx = (knight ? cx : (sx + bx) / 2), my = (knight ? cy : (sy + by) / 2);
   return (
     <motion.g className={`arrow ${a.tone ?? 'guide'}`} initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
       <motion.path d={d} fill="none" strokeWidth={0.17} strokeLinejoin="round" strokeLinecap="round"
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.34, ease: [0.3, 0.7, 0.2, 1] }} />
-      <motion.polygon points={head} initial={{ opacity: 0, scale: 0.3 }} animate={{ opacity: 1, scale: 1 }}
-        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-        transition={{ delay: 0.24, type: 'spring', stiffness: 520, damping: 20 }} />
+        initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ delay: wait, duration: 0.3, ease: [0.3, 0.7, 0.2, 1], opacity: { delay: wait, duration: 0.01 } }} />
+      <motion.polygon points={head} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: wait + 0.2, duration: 0.12 }} />
+      {a.n && numbered && <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: wait + 0.24, duration: 0.12 }}><circle cx={mx} cy={my} r={0.19} /><text x={mx} y={my + 0.085}>{a.n}</text></motion.g>}
     </motion.g>
   );
 }
@@ -202,27 +111,14 @@ export default function Board({ fen, side = 'white', movable = null, onMove, las
   const box = useRef<HTMLDivElement>(null);
   const [known, setKnown] = useState(fen);
   const [pieces, setPieces] = useState<P[]>(() => reconcile([], fen));
-  const [burst, setBurst] = useState<{ sq: string; dark: boolean; id: number } | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const [drag, setDrag] = useState<{ sq: string; x: number; y: number; dx: number; dy: number; live: boolean; again: boolean } | null>(null);
   const [cursor, setCursor] = useState<string | null>(null);
   const [promo, setPromo] = useState<{ from: string; to: string } | null>(null);
-  const [intro, setIntro] = useState(true);
-  useEffect(() => { const t = setTimeout(() => setIntro(false), 900); return () => clearTimeout(t); }, []);
 
   if (known !== fen) {
-    const next = reconcile(pieces, fen);
-    const ids = new Set(next.map((p) => p.id));
-    const lost = pieces.filter((p) => !ids.has(p.id));
-    if (lost.length === 1 && next.length === pieces.length - 1) setBurst({ sq: lost[0].sq, dark: lost[0].type[0] === 'b', id: Date.now() });
-    setKnown(fen); setPieces(next); setSel(null); setPromo(null); setDrag(null);
+    setKnown(fen); setPieces(reconcile(pieces, fen)); setSel(null); setPromo(null); setDrag(null);
   }
-
-  useEffect(() => {
-    if (!fx || still || !box.current) return;
-    if (fx.kind === 'bad') animate(box.current, { x: [0, -7, 6, -4, 2, 0] }, { duration: 0.34 });
-    if (fx.kind === 'trap') animate(box.current, { x: [0, 0, -3, 3, -1, 0], y: [0, 0, 2, -2, 1, 0] }, { duration: 0.42 });
-  }, [fx, still]);
 
   const targets = useMemo(() => {
     const m = new Map<string, Map<string, boolean>>();
@@ -320,22 +216,18 @@ export default function Board({ fen, side = 'white', movable = null, onMove, las
           );
         })}
       </div>
-      {fx?.kind === 'mate' && !still && <Wave key={fx.id} at={xy(fx.sq, side)} />}
-      <AnimatePresence initial>
+      <AnimatePresence initial={false}>
         {pieces.map((p) => (
-          <PieceView key={p.id} p={p} side={side} pace={pace} intro={intro} grab={targets.has(p.sq)} toppled={mated === p.sq}
+          <PieceView key={p.id} p={p} side={side} pace={pace} grab={targets.has(p.sq)} toppled={mated === p.sq}
             drag={drag?.live && drag.sq === p.sq ? drag : null} />
         ))}
       </AnimatePresence>
-      {burst && !still && <Shards key={burst.id} at={xy(burst.sq, side)} dark={burst.dark} />}
       <svg className="arrows" viewBox="0 0 8 8" aria-hidden>
-        <AnimatePresence>{arrows.map((a) => <ArrowShape key={a.from + a.to + side} a={a} side={side} />)}</AnimatePresence>
+        <AnimatePresence>{arrows.map((a) => <ArrowShape key={a.from + a.to + side + (a.tone ?? '')} a={a} side={side} numbered={arrows.some((x) => x.n === 2)} />)}</AnimatePresence>
       </svg>
-      {fx && !still && fx.kind === 'trap' && <Jaws key={fx.id} at={xy(fx.sq, side)} />}
-      {fx && !still && (fx.kind === 'good' || fx.kind === 'bad') && (
+      {fx && !still && (
         <div key={fx.id} className="cell fx" style={{ left: `${xy(fx.sq, side)[0] * 12.5}%`, top: `${xy(fx.sq, side)[1] * 12.5}%` }}>
-          <motion.b className={`ring ${fx.kind}`} initial={{ scale: 0.75, opacity: 0.9 }} animate={{ scale: 1.5, opacity: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }} />
-          <motion.b className={`stamp ${fx.kind}`} initial={{ scale: 0, rotate: -40, opacity: 1 }} animate={{ scale: [0, 1.15, 1, 1, 0.6], rotate: 0, opacity: [1, 1, 1, 1, 0] }} transition={{ duration: 1, times: [0, 0.16, 0.26, 0.8, 1] }}><Icon n={fx.kind === 'good' ? 'check' : 'close'} /></motion.b>
+          <motion.b className={`stamp ${fx.kind}`} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: [0, 1, 1, 0], scale: 1 }} transition={{ duration: 0.9, times: [0, 0.12, 0.8, 1], delay: 0.12 }}><Icon n={fx.kind === 'good' ? 'check' : 'close'} /></motion.b>
         </div>
       )}
       <AnimatePresence>

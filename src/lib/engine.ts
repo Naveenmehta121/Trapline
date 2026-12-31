@@ -8,6 +8,9 @@ export const STRENGTHS: Record<Strength, { name: string; skill: number; depth: n
   5: { name: 'Merciless', skill: 20, depth: 16, ms: 1200 },
 };
 
+/** `cp` and `mate` are for the side to move. `mate` is 0 when that side is already mated, negative when it is being mated. */
+export type Study = { cp: number; mate: number | null; pv: string[] };
+
 export class Engine {
   private w: Worker;
   private listeners = new Set<(l: string) => void>();
@@ -41,6 +44,18 @@ export class Engine {
         if (m) cp = m[1] === 'cp' ? +m[2] : Math.sign(+m[2] || -1) * 10000;
       }
       return { move: out.at(-1)!.split(' ')[1], cp };
+    });
+    this.queue = job.catch(() => {});
+    return job;
+  }
+  /** Full strength look at a position, with the line the engine expects. */
+  study(fen: string, ms = 600): Promise<Study> {
+    const job = this.queue.then(async () => {
+      const out = await this.ask(`setoption name Skill Level value 20\nposition fen ${fen}\ngo depth 16 movetime ${ms}`, 'bestmove');
+      const last = out.filter((l) => / score (cp|mate) /.test(l) && !/(upper|lower)bound/.test(l)).at(-1) ?? '';
+      const [, kind, n] = last.match(/score (cp|mate) (-?\d+)/) ?? [, 'cp', '0'];
+      const mate = kind === 'mate' ? +n! : null;
+      return { mate, cp: mate === null ? +n! : mate > 0 ? 10000 : -10000, pv: last.match(/ pv (.+)$/)?.[1].trim().split(' ') ?? [] };
     });
     this.queue = job.catch(() => {});
     return job;

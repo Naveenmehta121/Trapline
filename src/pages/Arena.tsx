@@ -58,8 +58,7 @@ export default function Arena() {
     const g = new Chess(game.fen());
     const v = g.move(m);
     moveSound(v.san);
-    if (g.isCheckmate()) setFx({ kind: 'mate', sq: g.findPiece({ type: 'k', color: g.turn() })[0], id: ++id });
-    else if (mine) setFx({ kind: 'good', sq: m.to, id: ++id });
+    if (mine) setFx({ kind: 'good', sq: m.to, id: ++id });
     setHint(null); setView(null);
     setSans([...sans, v.san]);
   };

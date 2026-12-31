@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { MiniBoard } from '../components/Board';
 import { Count, Icon, Meter, Page, useTitle } from '../components/ui';
+import { logOut, useUser } from '../lib/account';
+import { StreakCard } from '../components/Streak';
 import { rankUrl } from '../components/pieces';
 import { START, courses, lineByKey } from '../lib/content';
 import { dayStreak, exportData, importData, levelOf, progressOf, puzzleRating, resetData, saveSettings, today, useStore, type Settings, type State } from '../lib/store';
@@ -22,7 +24,7 @@ const BADGES: [string, string, string, (s: State) => boolean][] = [
 ];
 export default function Progress() {
   useTitle('Progress');
-  const s = useStore((x) => x);
+  const s = useStore((x) => x), user = useUser();
   const [msg, setMsg] = useState('');
   const [sure, setSure] = useState(false);
   const file = useRef<HTMLInputElement>(null);
@@ -49,15 +51,18 @@ export default function Progress() {
   );
   return (
     <Page>
-      <h1>Progress</h1>
+      <div className="me-head">
+        <h1>{user?.name || 'Progress'}</h1>
+        {user ? <p><span>{user.email}</span><button className="b2" onClick={() => void logOut()}>Log out</button></p> : <Link className="b2" to="/login"><Icon n="user" size={19} />Log in</Link>}
+      </div>
       <section className="panel rank">
         <img src={rankUrl[lvl.rank === 'Knight' ? 'N' : lvl.rank[0]]} alt="" />
         <h2>Level {lvl.n}, {lvl.rank}</h2>
         <Meter value={lvl.part} label={`${lvl.left} of ${lvl.need} points`} />
         <small>{lvl.need - lvl.left} XP to level {lvl.n + 1}</small>
       </section>
+      <StreakCard />
       <section className="today">
-        <div className="tile"><b><Count to={dayStreak(s)} /></b><span>{dayStreak(s) === 1 ? 'day in a row' : 'days in a row'}</span></div>
         <div className="tile"><b><Count to={Object.keys(s.lines).length} /></b><span>lines learned</span></div>
         <div className="tile"><b><Count to={known} /></b><span>lines known by heart</span></div>
         <div className="tile"><b><Count to={Object.keys(s.puzzles.solved).length} /></b><span>puzzles solved</span></div>
@@ -84,7 +89,7 @@ export default function Progress() {
         <MiniBoard fen={START} side="white" />
       </div>
       <h2>Your data</h2>
-      <p className="lead">Progress is stored only in this browser. There is no account. Save a backup to move it to another device.</p>
+      <p className="lead">Progress is stored only in this browser. Your account does not carry it yet. Save a backup to move it to another device.</p>
       <div className="row">
         <button className="btn" onClick={save}>Save a backup</button>
         <button className="btn" onClick={() => file.current?.click()}>Restore a backup</button>

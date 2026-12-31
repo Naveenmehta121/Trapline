@@ -126,6 +126,17 @@ export function dayStreak(s: State): number {
   return n;
 }
 
+/** The longest run of days so far. */
+export function bestStreak(s: State): number {
+  let best = 0, run = 0, prev = '';
+  for (const k of Object.keys(s.days).filter((k) => s.days[k]).sort()) {
+    const [y, m, d] = k.split('-').map(Number);
+    run = today(new Date(y, m - 1, d - 1)) === prev ? run + 1 : 1;
+    prev = k; best = Math.max(best, run);
+  }
+  return best;
+}
+
 export function saveSettings(p: Partial<Settings>) {
   set({ settings: { ...state.settings, ...p } });
   const t = state.settings.theme;

@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import type { Mode } from '../lib/useLine';
 import Lesson, { Rail, Reward, playOnUrl } from '../components/Lesson';
 import { Icon, Page, useTitle } from '../components/ui';
-import { courseBySlug, expand, isMine, ordered, type Line, type Side } from '../lib/content';
+import { courseBySlug, courses, expand, isMine, ordered, traps, type Line, type Side } from '../lib/content';
 import { recordRun, statusOf, useStore } from '../lib/store';
 
 export default function Learn() {
@@ -17,23 +17,28 @@ export default function Learn() {
   const [round, setRound] = useState(0);
   const known = useStore((x) => !!line && statusOf(x, line) === 'known');
   useTitle(line?.name ?? '');
+  // From the traps page, "next" stays in the pattern. Otherwise it follows the course, then the next course.
+  const set = q.get('set') ?? '';
   const next = useMemo(() => {
     if (!course || !line) return undefined;
-    const rows = ordered(course);
-    return rows[rows.indexOf(line) + 1];
-  }, [course, line]);
+    const rows = traps.filter((t) => t.pattern === set), at = rows.indexOf(line);
+    if (at >= 0) return rows[(at + 1) % rows.length];
+    const own = ordered(course);
+    return own[own.indexOf(line) + 1] ?? ordered(courses[(courses.indexOf(course) + 1) % courses.length])[0];
+  }, [course, line, set]);
+  const goMode = (m: Mode) => setQ({ ...(set ? { set } : {}), ...(m === 'recall' ? { mode: 'recall' } : {}) }, { replace: true });
+  const goNext = () => { if (next) nav(`/learn/${next.course}/${next.id}${set ? `?set=${set}` : ''}`); };
   const finish = useCallback((m: number) => { if (line) setDue(recordRun(line, m, mode === 'learn')); }, [line, mode]);
   if (!course || !line) return <Navigate to="/openings" replace />;
   return (
     <Page className="full">
-      <Lesson key={line.id + mode + round} line={line} mode={mode} onFinish={finish} known={known} back={{ to: `/opening/${course.slug}`, label: `Back to the ${course.title}` }}
-        rail={<Rail course={course} line={line} />} onMode={(m) => setQ(m === 'recall' ? { mode: 'recall' } : {}, { replace: true })}
+      <Lesson key={line.id + mode + round} line={line} mode={mode} onFinish={finish} known={known} back={set ? { to: `/traps?p=${set}`, label: 'Back to the traps' } : { to: `/opening/${course.slug}`, label: `Back to the ${course.title}` }}
+        rail={<Rail course={course} line={line} />} onMode={goMode} onNext={goNext}
         finished={(m, restart) => (
           <Reward line={line} mode={mode} mistakes={m} due={due}>
-            {mode === 'learn' ? <button className="b2 main" onClick={() => setQ({ mode: 'recall' }, { replace: true })}>Now play it from memory</button>
+            {mode === 'learn' ? <button className="b2 main" onClick={() => goMode('recall')}>Now play it from memory</button>
               : m > 0 ? <button className="b2 main" onClick={() => setRound((r) => r + 1)}>Try again</button>
-              : next ? <button className="b2 main" onClick={() => nav(`/learn/${course.slug}/${next.id}`)}>Next: {next.name}</button>
-              : <Link className="b2 main" to={`/opening/${course.slug}`}>Back to the {course.title}</Link>}
+              : <button className="b2 main" onClick={goNext}>Next: {next!.name}</button>}
             {(mode === 'learn' || m === 0) && <button className="b2" onClick={restart}><Icon n="repeat" size={18} />Again</button>}
             {!line.sans.at(-1)!.includes('#') && <Link className="b2" to={playOnUrl(line)}><Icon n="swords" size={18} />Play on</Link>}
           </Reward>

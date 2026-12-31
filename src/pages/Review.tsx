@@ -19,6 +19,8 @@ export default function Review() {
   const [i, setI] = useState(0);
   const [due, setDue] = useState<Date | null>(null);
   const [clean, setClean] = useState(0);
+  const [played, setPlayed] = useState(0);
+  const goNext = () => { setDue(null); setI(i + 1); };
   const line = queue[i];
   const upcoming = useStore((s) => {
     const next = Object.entries(s.lines).filter(([k]) => lineByKey.has(k)).map(([, r]) => +new Date(r.card.due)).sort((a, b) => a - b)[0];
@@ -27,6 +29,7 @@ export default function Review() {
   const finish = useCallback((m: number) => {
     if (!line) return;
     setDue(recordRun(line, m, false));
+    setPlayed((c) => c + 1);
     if (m === 0) setClean((c) => c + 1);
     else setQueue((qq) => (qq.filter((l) => l === line).length < 3 ? [...qq, line] : qq));
   }, [line]);
@@ -37,7 +40,7 @@ export default function Review() {
     return (
       <Page className="center">
         <h1>{did ? 'Session finished' : upcoming ? 'Nothing is due right now' : 'Your reviews will show up here'}</h1>
-        <p>{did ? `You played ${i} ${i === 1 ? 'line' : 'lines'}, ${clean} without a slip.`
+        <p>{did ? `You played ${played} ${played === 1 ? 'line' : 'lines'}, ${clean} without a slip.`
           : upcoming ? `The next line is due ${new Date(upcoming).toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' })}. Learn something new in the meantime.`
           : 'Learn a line and TrapLine brings it back just before you would forget it.'}</p>
         <div className="row mid">
@@ -49,7 +52,7 @@ export default function Review() {
   }
   return (
     <Page className="full">
-      <Lesson key={i} line={line} mode="recall" onFinish={finish} back={course ? { to: `/opening/${course.slug}`, label: `Back to the ${course.title}` } : { to: '/', label: 'Back home' }}
+      <Lesson key={i} line={line} mode="recall" onFinish={finish} onNext={goNext} back={course ? { to: `/opening/${course.slug}`, label: `Back to the ${course.title}` } : { to: '/', label: 'Back home' }}
         rail={
           <aside className="rail">
             <header>{course ? <Link to={`/opening/${course.slug}`}><Icon n="back" size={18} />{course.title}</Link> : <b>Review</b>}
@@ -62,7 +65,7 @@ export default function Review() {
         }
         finished={(m) => (
           <Reward line={line} mode="recall" mistakes={m} due={due}>
-            <button className="b2 main" autoFocus onClick={() => { setDue(null); setI(i + 1); }}>{i + 1 < queue.length ? 'Next line' : 'Finish'}</button>
+            <button className="b2 main" autoFocus onClick={goNext}>{i + 1 < queue.length ? 'Next line' : 'Finish'}</button>
           </Reward>
         )} />
     </Page>

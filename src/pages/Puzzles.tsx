@@ -63,7 +63,7 @@ export default function Puzzles() {
   const them = c.side === 'white' ? 'Black' : 'White';
   return (
     <Page className="play">
-      <QuickPuzzle key={cur.id + turn} fen={cur.fen} moves={cur.m} side={c.side} onSolved={solved}
+      <QuickPuzzle key={cur.id + turn} fen={cur.fen} moves={cur.m} side={c.side} onSolved={solved} onNext={next}
         intro={(ok) => (
           <>
             <p className="chips"><span className="chip risk">Rated {cur.r}</span><span className="chip">{c.title}</span>{ok && THEME[cur.t] && <span className="chip trap">{THEME[cur.t]}</span>}</p>

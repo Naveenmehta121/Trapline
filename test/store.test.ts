@@ -19,6 +19,11 @@ describe('progress', () => {
     expect(store.dueLines(store.getState(), +due + 1)).toEqual([line]);
     expect(+store.recordRun(line, 0, true)).toBe(+due);
   });
+  it('finds the longest run of days, over a month end', () => {
+    const days = { '2026-01-30': 1, '2026-01-31': 2, '2026-02-01': 1, '2026-02-03': 4, '2026-02-04': 1 };
+    expect(store.bestStreak({ ...store.getState(), days })).toBe(3);
+    expect(store.bestStreak({ ...store.getState(), days: {} })).toBe(0);
+  });
   it('survives backup and restore, and rejects other files', () => {
     store.recordRun(line, 0, false); store.recordPuzzle('x', true);
     const text = store.exportData();

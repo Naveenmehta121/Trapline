@@ -41,3 +41,14 @@ These use the free Lichess database (https://database.lichess.org) and are only 
 The site already installs to a phone's home screen. For the app stores, wrap `dist/` with [Capacitor](https://capacitorjs.com).
 
 See [CREDITS.md](CREDITS.md) for the work this builds on.
+
+## Turn on accounts (optional)
+
+Sign-in uses Firebase Authentication, which is free for a site like this. The site works without it.
+
+1. Go to <https://console.firebase.google.com> and create a project. Google Analytics is not needed.
+2. Open **Authentication**, press **Get started**, and switch on **Google** and **Email/Password**.
+3. Under **Authentication > Settings > Authorized domains**, add the address of your site, for example `your-name.github.io`.
+4. Under **Project settings > General > Your apps**, add a web app and copy `apiKey`, `authDomain`, `projectId` and `appId` into `src/firebase-config.ts`. These values are meant to be public.
+
+Progress still lives in the browser; accounts do not move it between devices yet.

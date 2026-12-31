@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Board from './Board';
 import { Cheer, Count, Icon, Stars } from './ui';
+import { Dock, WrongCard } from './Dock';
+import { StreakLine } from './Streak';
 import { rankUrl } from './pieces';
 import { PATTERNS, chapters, evalText, isMine, moveNo, type Course, type Line } from '../lib/content';
 import { useLine, type Mode } from '../lib/useLine';
@@ -15,6 +17,8 @@ type Props = {
   /** Where the back arrow on phones goes. */
   back: { to: string; label: string };
   onMode?: (m: Mode) => void; known?: boolean;
+  /** Goes to the next line. */
+  onNext?: () => void;
   finished: (mistakes: number, restart: () => void) => ReactNode;
 };
 /** When a line comes back, in plain words. */
@@ -109,18 +113,19 @@ export function Reward({ mode, mistakes, line, due, scored = true, children }: {
         <p><b>{up ? `Level ${l.n} reached` : `Level ${l.n}, ${l.rank}`}</b><small>{nextRank ? `${nextRank[0]} at level ${nextRank[1]}` : 'Highest rank'}</small></p>
       </div>}
       {line.takeaway && <p className="take">{line.takeaway}</p>}
+      {scored && <StreakLine />}
       {line.adv.length > 0 && <p className="soft">{evalText(line)}.{due && mode === 'recall' ? ` You will see this line again ${whenText(due)}.` : ''}</p>}
       <div className="acts">{children}</div>
     </div>
   );
 }
 
-export default function Lesson({ line, mode, rail, back, onFinish, onMode, known, finished }: Props) {
+export default function Lesson({ line, mode, rail, back, onFinish, onMode, known, onNext, finished }: Props) {
   const g = useLine(line, mode, onFinish);
-  const { ply, at, view, setView, done, mine, auto, guide, them, lastTheirs, lastMine, sprung, tip, missHere } = g;
+  const { ply, at, view, setView, done, mine, auto, guide, them, lastTheirs, lastMine, sprung, tip, wrong } = g;
   const total = line.moves.length, flipped = g.board.side !== line.side;
   const shown = view !== null && at > 0 ? line.moves[at - 1] : null;
-  const state = done && view === null ? 'done' : view !== null ? `v${at}` : mine || auto ? `m${ply}` : 'wait';
+  const state = wrong && view === null ? `w${wrong.uci}` : done && view === null ? 'done' : view !== null ? `v${at}` : mine || auto ? `m${ply}` : 'wait';
   return (
     <div className={`lesson${rail ? '' : ' bare'}${done && view === null && !auto ? ' over' : ''}`}>
       {rail}
@@ -144,7 +149,9 @@ export default function Lesson({ line, mode, rail, back, onFinish, onMode, known
         <div className="talk" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={state} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
-              {done && view === null && !auto ? (
+              {wrong && view === null ? (
+                <WrongCard san={wrong.san} why={wrong.why} onRestart={g.restart} />
+              ) : done && view === null && !auto ? (
                 finished(g.mistakes, g.restart)
               ) : view !== null ? (
                 <><p className="move">{shown ? <><small>{moveNo(at - 1)}</small>{shown.san}</> : 'Starting position'}</p>{shown?.note && <p>{shown.note}</p>}<button className="b2" onClick={() => setView(null)}>Back to the current move</button></>
@@ -166,17 +173,19 @@ export default function Lesson({ line, mode, rail, back, onFinish, onMode, known
               ) : ply === 0 ? <p className="goal">{line.goal}</p> : <p className="soft waiting"><i /><i /><i /><span className="sr">{them} is thinking</span></p>}
             </motion.div>
           </AnimatePresence>
-          <AnimatePresence>{tip && !done && <motion.p className="nudge" key={tip + missHere} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>{tip}</motion.p>}</AnimatePresence>
+          <AnimatePresence>{tip && !done && <motion.p className="nudge" key={tip} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>{tip}</motion.p>}</AnimatePresence>
         </div>
         <Sheet line={line} shown={ply} at={at} onPick={(p) => setView(p >= ply ? null : p)} />
         <footer className="side-foot">
-          <button className="b2 round" aria-label="Previous move" disabled={at === 0} onClick={() => setView(Math.max(0, at - 1))}><Icon n="back" size={20} /></button>
-          <button className="b2 round" aria-label="Next move" disabled={view === null} onClick={() => setView(at + 1 >= ply ? null : at + 1)}><Icon n="next" size={20} /></button>
-          {auto ? <button className="b2 grow" onClick={g.restart}>Stop and play it myself</button>
-            : guide ? (ply === 0 ? <button className="b2 grow" onClick={() => g.setAuto(true)}><Icon n="play" size={18} />Show me</button> : <button className="b2 grow" onClick={g.restart}><Icon n="repeat" size={18} />Start again</button>)
-            : <button className="b2 grow" disabled={!mine || g.hint >= 2} onClick={g.askHint}><Icon n="bulb" size={18} />{g.hint ? 'Show the move' : 'Hint'}</button>}
-          {!guide && <button className="b2 round" aria-label="Restart" disabled={ply === 0} onClick={g.restart}><Icon n="repeat" size={20} /></button>}
-          <button className="b2 round" aria-label="Flip board" aria-pressed={flipped} onClick={() => g.setFlip((f) => !f)}><Icon n="flip" size={20} /></button>
+          <Dock items={[
+            { icon: 'repeat', label: 'Restart', on: g.restart, off: ply === 0 && !wrong, key: 'r' },
+            auto ? { icon: 'close', label: 'Stop', on: g.restart } : guide ? { icon: 'play', label: 'Show me', on: () => { g.restart(); g.setAuto(true); } }
+              : { icon: 'bulb', label: g.hint ? 'Show it' : 'Hint', on: g.askHint, off: !mine || !!wrong || g.hint >= 2, key: 'h' },
+            { icon: 'back', label: 'Back', on: () => setView(Math.max(0, at - 1)), off: at === 0 },
+            { icon: 'next', label: 'Forward', on: () => setView(at + 1 >= ply ? null : at + 1), off: view === null },
+            { icon: 'flip', label: 'Flip', on: () => g.setFlip((f) => !f), pressed: flipped },
+            onNext && { icon: 'skip', label: 'Next line', on: onNext, main: true, key: 'n' },
+          ]} />
         </footer>
       </section>
     </div>

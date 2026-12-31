@@ -32,7 +32,7 @@ export default function Traps() {
               const m = t.moves[t.mistake ?? t.moves.length - 2], c = courseBySlug.get(t.course)!, st = statusOf(s, t);
               return (
                 <motion.li key={lineKey(t)} className="course" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 9) * 0.03 }}>
-                  <Link to={`/learn/${t.course}/${t.id}`}>
+                  <Link to={`/learn/${t.course}/${t.id}?set=${sel.k}`}>
                     <MiniBoard fen={m.after} side={t.side} mark={m.uci.slice(2, 4)} />
                     <div>
                       <h3>{t.name}{st !== 'new' && <span className="ok"><Icon n="check" size={17} /></span>}</h3>

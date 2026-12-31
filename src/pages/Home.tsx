@@ -66,7 +66,7 @@ export default function Home() {
         </ul>
 
         <section className="daily">
-          <QuickPuzzle key={lineKey(trap)} fen={start.before} moves={trap.moves.slice(trap.mistake!).map((m) => m.uci)} side={trap.side}
+          <QuickPuzzle key={lineKey(trap)} fen={start.before} moves={trap.moves.slice(trap.mistake!).map((m) => m.uci)} side={trap.side} onNext={more} nextLabel="Next trap"
             intro={(solved) => (
               <>
                 <p className="kind"><Icon n="trap" size={17} />Trap of the day<span>{course.title}</span></p>
@@ -74,7 +74,7 @@ export default function Home() {
                 <p className="soft">{solved ? trap.takeaway : `You play ${trap.side === 'white' ? 'White' : 'Black'}. Make your move on the board.`}</p>
               </>
             )}
-            after={<><Link className="b2 main" to={`/learn/${trap.course}/${trap.id}`}>Learn the whole line</Link><button className="b2" onClick={more}>Another trap</button></>} />
+            after={<Link className="b2 main" to={`/learn/${trap.course}/${trap.id}`}>Learn the whole line</Link>} />
         </section>
 
         <section>

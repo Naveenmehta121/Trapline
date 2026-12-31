@@ -17,6 +17,7 @@ import Sprint from './pages/Sprint';
 import Arena from './pages/Arena';
 import Library from './pages/Library';
 import Progress from './pages/Progress';
+import Login from './pages/Login';
 
 function Shell() {
   const loc = useLocation();
@@ -38,6 +39,7 @@ function Shell() {
           <Route path="/arena" element={<Arena />} />
           <Route path="/library" element={<Library />} />
           <Route path="/progress" element={<Progress />} />
+          <Route path="/login" element={<Login />} />
           <Route path="*" element={<Page className="center"><h1>This page does not exist</h1><Link className="b2 main" to="/">Go home</Link></Page>} />
         </Routes>
       </AnimatePresence>
