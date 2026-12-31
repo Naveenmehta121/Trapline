@@ -1,4 +1,4 @@
-import { StrictMode, useEffect } from 'react';
+import { Component, StrictMode, useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'motion/react';
@@ -18,6 +18,28 @@ import Arena from './pages/Arena';
 import Library from './pages/Library';
 import Progress from './pages/Progress';
 import Login from './pages/Login';
+import Privacy from './pages/Privacy';
+
+// After an update, a page that was open before may ask for a file that is gone. Load the new version, once.
+window.addEventListener('vite:preloadError', (e) => {
+  try {
+    if (Date.now() - +(sessionStorage.getItem('trapline.reload') ?? 0) < 60_000) return;
+    sessionStorage.setItem('trapline.reload', String(Date.now()));
+  } catch { return; }
+  if (!navigator.onLine) return;
+  e.preventDefault();
+  location.reload();
+});
+
+/** A bug on one page shows a way out, not an empty screen. */
+class Safe extends Component<{ children: ReactNode }, { broken: boolean }> {
+  state = { broken: false };
+  static getDerivedStateFromError = () => ({ broken: true });
+  render() {
+    if (!this.state.broken) return this.props.children;
+    return <main className="page center"><h1>Something went wrong</h1><p className="lead">Your progress is safe.</p><button className="b2 main" onClick={() => { location.hash = '#/'; location.reload(); }}>Back to the start</button></main>;
+  }
+}
 
 function Shell() {
   const loc = useLocation();
@@ -39,7 +61,9 @@ function Shell() {
           <Route path="/arena" element={<Arena />} />
           <Route path="/library" element={<Library />} />
           <Route path="/progress" element={<Progress />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login key="in" />} />
+          <Route path="/signup" element={<Login key="up" fresh />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<Page className="center"><h1>This page does not exist</h1><Link className="b2 main" to="/">Go home</Link></Page>} />
         </Routes>
       </AnimatePresence>
@@ -48,6 +72,6 @@ function Shell() {
 }
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MotionConfig reducedMotion="user"><HashRouter><Shell /></HashRouter></MotionConfig>
+    <MotionConfig reducedMotion="user"><Safe><HashRouter><Shell /></HashRouter></Safe></MotionConfig>
   </StrictMode>,
 );

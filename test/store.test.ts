@@ -34,3 +34,17 @@ describe('progress', () => {
     expect(() => store.importData('{"a":1}')).toThrow();
   });
 });
+
+describe('damaged data', () => {
+  it.each(['{"lines":null,"settings":{}}', '{"lines":{"a":null,"b":{"card":{"due":"nonsense"}}},"settings":{"theme":5,"pace":"x"}}',
+    '{"lines":{},"settings":{},"xp":"9","days":{"x":1,"2026-01-01":"2"},"puzzles":{"solved":7,"by":3,"rating":"a"}}', '{"lines":{},"settings":[],"puzzles":[],"days":[]}'])('does not break the app: %s', (text) => {
+    store.resetData();
+    try { store.importData(text); } catch { /* refused is fine too */ }
+    const s = store.getState();
+    expect(Object.keys(s.lines)).toEqual([]);
+    expect(typeof s.xp).toBe('number');
+    expect(typeof s.puzzles.solved).toBe('object');
+    expect(['calm', 'normal', 'quick']).toContain(s.settings.pace);
+    expect(Object.keys(s.days)).toEqual([]);
+  });
+});

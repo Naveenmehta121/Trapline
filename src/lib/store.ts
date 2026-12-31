@@ -23,6 +23,28 @@ const fresh = (): State => ({
 export const BOARDS = ['green', 'brown', 'blue', 'grey'] as const;
 function merge(data: Partial<State>): State {
   const f = fresh();
+  const map = (x: unknown) => !!x && typeof x === 'object' && !Array.isArray(x);
+  const num = (x: unknown) => typeof x === 'number' && Number.isFinite(x);
+  data = map(data) ? { ...data } : {};
+  // Damaged or hand-edited data must not break the app: anything of the wrong kind falls back to its default.
+  for (const k of ['lines', 'puzzles', 'days', 'settings'] as const) if (!map(data[k])) delete data[k];
+  for (const k of ['xp', 'sprintBest'] as const) if (!num(data[k])) delete data[k];
+  if (data.lines) data.lines = Object.fromEntries(Object.entries(data.lines).filter(([, r]) => map(r) && map(r.card) && Number.isFinite(+new Date(r.card.due))));
+  if (data.days) data.days = Object.fromEntries(Object.entries(data.days).filter(([k, n]) => /^\d{4}-\d\d-\d\d$/.test(k) && num(n)));
+  if (data.puzzles) {
+    const p = data.puzzles = { ...data.puzzles };
+    if (!map(p.solved)) p.solved = {};
+    if (!map(p.by)) delete p.by;
+    if (!num(p.rating)) delete p.rating;
+    if (!num(p.streak)) p.streak = 0;
+    if (!num(p.best)) p.best = 0;
+  }
+  if (data.settings) {
+    const s = data.settings = { ...data.settings };
+    if (!['system', 'light', 'dark'].includes(s.theme)) s.theme = f.settings.theme;
+    if (!['calm', 'normal', 'quick'].includes(s.pace)) s.pace = f.settings.pace;
+    if (typeof s.sound !== 'boolean') s.sound = f.settings.sound;
+  }
   if (data.settings && !BOARDS.includes(data.settings.board)) data.settings.board = 'green';
   return { ...f, ...data, puzzles: { ...f.puzzles, ...data.puzzles }, settings: { ...f.settings, ...data.settings } };
 }

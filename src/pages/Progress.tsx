@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { MiniBoard } from '../components/Board';
 import { Count, Icon, Meter, Page, useTitle } from '../components/ui';
-import { logOut, useUser } from '../lib/account';
+import { deleteAccount, logOut, sayError, useUser } from '../lib/account';
 import { StreakCard } from '../components/Streak';
 import { rankUrl } from '../components/pieces';
 import { START, courses, lineByKey } from '../lib/content';
@@ -26,7 +26,7 @@ export default function Progress() {
   useTitle('Progress');
   const s = useStore((x) => x), user = useUser();
   const [msg, setMsg] = useState('');
-  const [sure, setSure] = useState(false);
+  const [sure, setSure] = useState(false), [leave, setLeave] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const rows = courses.map((c) => ({ c, p: progressOf(s, c) })).filter((r) => r.p.seen).sort((a, b) => b.p.seen - a.p.seen);
   const lvl = levelOf(s.xp);
@@ -97,8 +97,12 @@ export default function Progress() {
         {sure ? <><button className="btn bad" onClick={() => { resetData(); setSure(false); setMsg('Progress erased.'); }}>Yes, erase everything</button><button className="btn" onClick={() => setSure(false)}>Keep it</button></>
           : <button className="btn" onClick={() => setSure(true)}>Erase progress</button>}
       </div>
+      {user && <div className="row">
+        {leave ? <><button className="btn bad" onClick={() => void deleteAccount().then(() => setMsg('Your account is deleted.'), (e) => setMsg(sayError(e))).finally(() => setLeave(false))}>Yes, delete my account</button><button className="btn" onClick={() => setLeave(false)}>Keep it</button></>
+          : <button className="btn" onClick={() => setLeave(true)}>Delete my account</button>}
+      </div>}
       {msg && <p role="status" className="verdict">{msg}</p>}
-      <p className="foot">Courses by TrapLine, checked with Stockfish. Opening names, game statistics and puzzles from the Lichess open database.</p>
+      <p className="foot">Courses by TrapLine, checked with Stockfish. Opening names, game statistics and puzzles from the Lichess open database. <Link to="/privacy">Privacy</Link></p>
     </Page>
   );
 }

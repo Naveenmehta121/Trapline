@@ -14,7 +14,7 @@ A free chess opening and trap trainer. You learn every line by playing it on the
 - **GitHub Pages**: Settings > Pages > Source: GitHub Actions. Every push to `main` then deploys.
 - **Netlify, Vercel, Cloudflare Pages**: build command `npm run build`, output folder `dist`.
 
-There are no accounts and no server. Progress is stored in each visitor's browser; the Progress page can back it up and restore it.
+There is no server of our own. Progress is stored in each visitor's browser; the Progress page can back it up and restore it. Accounts are optional, see below.
 
 ## Add or change lines
 
@@ -50,5 +50,8 @@ Sign-in uses Firebase Authentication, which is free for a site like this. The si
 2. Open **Authentication**, press **Get started**, and switch on **Google** and **Email/Password**.
 3. Under **Authentication > Settings > Authorized domains**, add the address of your site, for example `your-name.github.io`.
 4. Under **Project settings > General > Your apps**, add a web app and copy `apiKey`, `authDomain`, `projectId` and `appId` into `src/firebase-config.ts`. These values are meant to be public.
+5. Remove `localhost` from the authorized domains once the site is live, and set the minimum password length to 8 under **Settings > Password policy**.
+
+Stay on the plain Firebase Authentication. The optional upgrade to Identity Platform lowers the free allowance to 3,000 users a day.
 
 Progress still lives in the browser; accounts do not move it between devices yet.
