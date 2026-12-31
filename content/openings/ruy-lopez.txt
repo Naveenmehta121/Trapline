@@ -7,6 +7,10 @@ summary: The most respected answer to 1...e5. You build slow, lasting pressure, 
 idea: The bishop on b5 presses the knight that holds e5.
 idea: Rook to e1 early. The e-file wins games against the Berlin and the Steinitz.
 idea: Play c3 and d4 only when your king is safe.
+chapter: Morphy Defence | e4 e5 Nf3 Nc6 Bb5 a6
+chapter: Berlin Defence | e4 e5 Nf3 Nc6 Bb5 Nf6
+chapter: Steinitz and ...d6 | e4 e5 Nf3 Nc6 Bb5 d6
+chapter: Other defences | e4 e5 Nf3 Nc6 Bb5
 
 == theory: Closed main line
 goal: Build the ideal Spanish set-up.

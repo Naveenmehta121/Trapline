@@ -7,6 +7,10 @@ summary: Meet 1.e4 with 1...d5 and take the game into your own territory on move
 idea: The queen goes to a5 and stays safe after ...c6.
 idea: Bishop to f5 or g4, then ...e6. Same skeleton as the Caro-Kann.
 idea: The gambit lines with ...Nf6 bring fast piece play.
+chapter: Queen to a5 | e4 d5 exd5 Qxd5 Nc3 Qa5
+chapter: Queen takes d5 | e4 d5 exd5 Qxd5
+chapter: Modern with ...Nf6 | e4 d5 exd5 Nf6
+chapter: White does not take | e4 d5
 
 == theory: Main line 3...Qa5
 goal: Learn one set-up that works against nearly everything.

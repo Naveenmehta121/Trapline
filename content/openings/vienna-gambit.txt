@@ -7,6 +7,12 @@ summary: A King's Gambit with the safety on. One knight move first, then f4, and
 idea: Nc3 guards e4, so f4 comes without the risks of the King's Gambit.
 idea: If Black takes on f4, push e5 and the knight has to go home.
 idea: With Bc4 instead of f4, watch for Qg4 and Qh5 raids.
+chapter: Gambit accepted | e4 e5 Nc3 Nf6 f4 exf4
+chapter: Main line with ...d5 | e4 e5 Nc3 Nf6 f4 d5
+chapter: Gambit: other replies | e4 e5 Nc3 Nf6 f4
+chapter: Bishop lines | e4 e5 Nc3 Nf6 Bc4
+chapter: Against ...Nc6 | e4 e5 Nc3 Nc6
+chapter: Other second moves | e4 e5 Nc3
 
 == theory: Vienna Gambit main line
 goal: Reach a healthy middlegame against the best defence, 3...d5.

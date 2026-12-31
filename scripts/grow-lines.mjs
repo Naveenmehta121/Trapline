@@ -128,7 +128,7 @@ await pool(courses, async (e, c) => {
             const r = await an(h), after = r[0].cp, swing = cap(after) - before;
             if (swing < 130 || after < 170 || (r[1] && cap(after) - cap(r[1].cp) < 60 && cap(after) < 600)) continue;
             const reply = uci(new Chess(m.after), r[0].u);
-            if (reply.to === m.to && !m.captured) continue; // he just hung the piece he moved
+            if (reply.to === m.to && val[m.piece] > (val[m.captured] ?? 0) + 1) continue; // simply hangs the piece that moved
             const hidden = Math.max(0, Math.min(500, cap(after) - shallow));
             found.push({ path: [...sans.slice(0, i), m.san], at: k, line: li, trap: true, p, w: p, swing, after, hidden,
               score: (0.3 + hidden / 150) * Math.sqrt(Math.min(swing, 600)) * 0.95 ** i * (1 + 14 * p) * (m.captured ? 1.25 : 1) });

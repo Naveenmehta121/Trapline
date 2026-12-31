@@ -7,6 +7,10 @@ summary: The most trusted answer to the Queen's Gambit. Solid as stone, and home
 idea: Hold d5, castle quickly, then free yourself with ...c5 or ...dxc4.
 idea: ...h6 and ...b6 solve the bishop on c8.
 idea: The pinned knight on f6 is not always pinned.
+chapter: Main lines with Bg5 | d4 d5 c4 e6 Nc3 Nf6 Bg5
+chapter: Exchange Variation | d4 d5 c4 e6 cxd5
+chapter: Exchange Variation | d4 d5 c4 e6 Nc3 Nf6 cxd5
+chapter: Quiet lines with Nf3 and e3 | d4 d5 c4 e6
 
 == trap: The Elephant Trap #pin-break
 goal: Win a piece from the oldest pin in the book.

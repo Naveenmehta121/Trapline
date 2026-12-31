@@ -20,6 +20,12 @@ describe('courses', () => {
       expect(t.moves.length, lineKey(t)).toBeGreaterThan(t.mistake! + 1);
     }
   });
+  it('has a full set of lines and traps in every course', () => {
+    for (const c of courses) {
+      expect(c.lines.length, c.slug).toBeGreaterThanOrEqual(25);
+      expect(c.lines.filter((l) => l.kind === 'trap').length, c.slug).toBeGreaterThanOrEqual(8);
+    }
+  });
   it('draws each course as one connected trail', () => {
     for (const c of courses) {
       const rows = trail(c);

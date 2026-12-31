@@ -7,6 +7,12 @@ summary: Four-move checkmates end here. Learn to meet early queen attacks and tu
 idea: Develop with tempo. Every hit on the queen is a free move.
 idea: ...g6 and ...Nf6 answer nearly every early queen attack.
 idea: Then jump to d4 and hit c2.
+chapter: Bishop to c4 and early mates | e4 e5 Bc4
+chapter: Queen to h5 or f3 | e4 e5 Qh5
+chapter: Queen to h5 or f3 | e4 e5 Qf3
+chapter: Centre Game and Danish | e4 e5 d4
+chapter: Vienna | e4 e5 Nc3
+chapter: King's Gambit | e4 e5 f4
 
 == trap: Scholar's Mate refuted #fork
 goal: Stop mate, chase the queen, win a rook.

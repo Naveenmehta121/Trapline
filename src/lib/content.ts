@@ -9,7 +9,7 @@ export type Line = {
 };
 export type Course = {
   slug: string; title: string; side: Side; eco: string; level: string; soundness: string; summary: string;
-  ideas: string[]; lines: Line[];
+  ideas: string[]; chapters: string[]; lines: Line[];
 };
 
 export const START = new Chess().fen();
@@ -75,6 +75,10 @@ export const PATTERNS: Record<string, { name: string; look: string }> = {
   'long-diagonal': { name: 'Long diagonal', look: 'A bishop or queen wakes up on an open diagonal and hits the corner.' },
   'legal-mate': { name: 'Legal’s mate', look: 'You ignore the pin on your queen, because three minor pieces give mate.' },
   promotion: { name: 'Early promotion', look: 'A pawn runs through on f2 and becomes a new piece before move ten.' },
+  pin: { name: 'Killer pin', look: 'A piece cannot move because something bigger stands behind it. Attack it again.' },
+  'poisoned-pawn': { name: 'Poisoned pawn', look: 'A free pawn costs time or opens a line. The bill arrives a move later.' },
+  'loose-piece': { name: 'Loose piece', look: 'An unprotected piece is a target. A check or a threat wins it.' },
+  'pawn-kick': { name: 'Pawn kick', look: 'Pawns push the pieces back with tempo until one has nowhere to go.' },
   deflection: { name: 'Deflection', look: 'Give something to pull the king away from the piece he protects.' },
 };
 
@@ -107,9 +111,10 @@ export function trail(course: Course): TrailRow[] {
 
 /** Lines grouped into named variations, in the order the opening branches. */
 export function chapters(course: Course): { name: string; lines: Line[] }[] {
+  const at = (n: string) => (course.chapters.indexOf(n) + 99) % 99 || (course.chapters[0] === n ? 0 : 99);
   const out = new Map<string, Line[]>();
   for (const { line } of trail(course)) out.set(line.chapter, [...(out.get(line.chapter) ?? []), line]);
-  return [...out].map(([name, lines]) => ({ name, lines })).sort((a, b) => +(a.name === 'Sidelines') - +(b.name === 'Sidelines'));
+  return [...out].map(([name, lines]) => ({ name, lines })).sort((a, b) => at(a.name) - at(b.name));
 }
 export const ordered = (course: Course) => chapters(course).flatMap((c) => c.lines);
 export const count = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`;

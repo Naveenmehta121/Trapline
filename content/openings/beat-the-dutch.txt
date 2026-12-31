@@ -7,6 +7,9 @@ summary: The Dutch weakens Black's king on move one. These lines make him feel i
 idea: The h5-e8 diagonal is open from the first move.
 idea: Bishop to g5 provokes pawn moves that weaken the king.
 idea: e4 breaks open the centre before Black castles.
+chapter: Hopton Attack | d4 f5 Bg5
+chapter: Staunton Gambit | d4 f5 e4
+chapter: Staunton accepted | d4 f5 e4 fxe4
 
 == trap: The Hopton queen sacrifice #king-hunt
 goal: Sacrifice the queen on h5 and mate with a bishop.
@@ -27,3 +30,109 @@ takeaway: Bg5 and Qd4 win the pawn back.
 goal: Punish ...d5 and win the pawn back with interest.
 1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 d5 {Holding on. It weakens the king.} 5. Bxf6 {Remove the knight.} exf6 6. Qh5+ {The open diagonal.} g6 7. Qxd5 {One pawn back.} Qe7 8. Qxe4 {And another. You are a pawn up.} Nc6 9. O-O-O {Safe king, extra pawn, better structure.}
 takeaway: Trade on f6, then check on h5.
+# grown
+
+== trap: The knight with no exit #piece-trap
+goal: Trap the b6 knight by pushing the a-pawn.
+1. d4 f5 2. Bg5 Nf6 3. Bxf6 exf6 4. e3 d5 5. c4 dxc4 6. Bxc4 Nd7 7. Bb3 Nb6 8. Ne2 Bd6 9. O-O Bd7 10. Nbc3 g6 11. a4 Qc8 {Black steps off the d-file and blocks the knight's only retreat.} 12. a5 {The knight cannot go to c8, and every other square is covered.} Qd8 13. axb6 {A piece for a pawn.} axb6 14. Ra2 {Keep the rooks strong on the a-file. The game is decided.} Rxa2 15. Bxa2
+takeaway: Before you leave a knight on b6, make sure it still has a retreat square.
+
+== theory: Hopton: Black blocks with ...Nf6
+goal: Damage the pawns, then take over the light squares.
+1. d4 f5 2. Bg5 Nf6 3. Bxf6 {Take. Black has to double pawns and the king's cover is weaker.} exf6 4. e3 {Solid. Your dark-squared bishop is gone, so your pawns belong on dark squares.} d5 5. c4 {Challenge the centre at once.} dxc4 6. Bxc4 {The bishop has the open a2-g8 diagonal in front of it.} Nd7 7. Bb3 {Stay on the diagonal.} Nb6 8. Ne2 Bd6 9. O-O {King safe, and the bishop on b3 stops Black from castling king side.} Bd7 10. Nbc3 g6 11. a4 {Threaten a5, which would trap the knight.} a5 12. Re1 {Take the open file.} Qe7 13. Nb5 {Force a trade that opens the a-file for you.} Bxb5 14. axb5 {Now a5 is under fire.}
+takeaway: Doubled f-pawns do not lose a game, but they give you clear targets and good squares.
+
+== theory: Hopton: the stonewall with ...d5
+goal: Play c4 and h4 to stop Black from getting comfortable.
+1. d4 f5 2. Bg5 d5 3. e3 {Open the bishop's way and prepare c4.} Nf6 4. c4 {Press on d5 before Black builds the wall.} e6 5. Nc3 {Add a third attacker to d5.} Be7 6. h4 {Defend the bishop and keep the option of attacking on the king side.} O-O 7. Nf3 Nbd7 8. cxd5 {Fix the target on d5.} exd5 9. Qc2 {Hit f5 and get ready to castle long.} Nb6 10. Bxf6 Rxf6 11. Bd3 {Another attacker on f5.} Bd7 12. g3 c6 13. Ne2 {On the way to f4, a perfect square for a knight.}
+takeaway: Against a stonewall, trade the dark-squared bishops or make sure your knights own e5.
+
+== trap: The knight that guarded d5 #loose-piece
+goal: Win two pawns when the f6 knight jumps to e4.
+1. d4 f5 2. Bg5 d5 3. e3 Nf6 4. c4 e6 5. Nc3 Be7 6. h4 O-O 7. Nf3 Nbd7 8. cxd5 exd5 9. Qc2 Ne4 {A typical Dutch jump, but the knight was the guard of d5.} 10. Bxe7 {Trade first, so the queen lands on a loose square.} Qxe7 11. Nxd5 {Take the pawn with an attack on the queen and on c7.} Qd6 12. Qxc7 {Two pawns up, and the queens are about to come off.}
+takeaway: Every time a piece moves, ask what it was protecting.
+
+== theory: Hopton: ...d6 and the bishop chase
+goal: Let Black push pawns, then open the centre against the king.
+1. d4 f5 2. Bg5 d6 3. Nc3 {Develop and look at e4.} h6 4. Bf4 {Step back. Black's king side gets looser with each push.} g5 5. Bd2 {The bishop has done its job.} Nf6 6. e4 {Open the centre while the king is still there.} Bg7 7. e5 {Keep hitting. Black has not developed a thing on the queen side.} dxe5 8. dxe5 Ng4 9. Qe2 {Get ready to castle long with a pin on the e-file in the air.} Nxe5 10. f4 {Chase the knight and open more lines.} Nf7 11. O-O-O {A pawn down, but every one of your pieces is ready.} Bd7 12. Nf3 e6 13. fxg5 hxg5 14. g4 {Strike at f5. Black's king has no quiet side.}
+takeaway: Pawns that chased your bishop cannot go back to protect the king.
+
+== trap: The knight that went too far #king-hunt
+goal: Chase the king from e8 to the middle of the board.
+1. d4 f5 2. Bg5 d6 3. Nc3 h6 4. Bf4 g5 5. Bd2 Nf6 6. e4 Ng4 {It looks active, but there is no way back into the game.} 7. h3 {Kick it.} Nf6 8. e5 {Kick it again.} Ne4 9. Qh5+ {Check on the diagonal that Black opened.} Kd7 10. e6+ {Give a pawn to drag the king further.} Kxe6 11. d5+ {Another check, and the d-pawn covers the exit squares.} Kd7 12. Nxe4 {Collect the knight. The king on d7 will not survive.}
+takeaway: With g5 and f5 already pushed, any check on h5 is deadly.
+
+== trap: The pawn is pinned to the queen #pin
+goal: Know why 2.Bg5 is annoying: ...e6 loses on the spot.
+1. d4 f5 2. Bg5 g6 3. Nc3 e6 {Black forgets what stands behind the pawn. It happens more often than you think.} 4. Bxd8 {Thank you.} Kxd8 5. Qc1 {Black took back, but you have a queen for a bishop.} d5 6. e3 {Develop quietly. There is no hurry any more.}
+takeaway: With a bishop on g5, the e7 pawn is glued to its square until the diagonal is blocked.
+
+== trap: The runaway knight #piece-trap
+goal: Chase the knight until it has to give itself up.
+1. d4 f5 2. e4 Nf6 3. e5 {Gain space with tempo.} Ng4 {The wrong square. It had to go home to g8.} 4. h3 {Now it can only go to h6, or take on f2.} Nxf2 5. Kxf2 {Take it. The attack is over before it started.} e6 6. Qh5+ {Check, and Black's king side is wide open.}
+takeaway: A knight that attacks alone runs out of squares.
+
+== theory: Staunton without taking: ...Nf6
+goal: Push e5, develop fast and aim everything at the king.
+1. d4 f5 2. e4 Nf6 3. e5 {Hit the knight. It has to go back to where it came from.} Ng8 4. Nf3 {Develop. You have a big lead in space.} e6 5. Bd3 {Aim at f5 and h7.} d5 6. Be3 Ne7 7. Nc3 c5 8. Nb5 {Head for the hole on d6.} Nec6 9. dxc5 {Give up the pawn on d4 to open lines.} Nd7 10. Bg5 {Attack the queen and d8.} Be7 11. Nd6+ {A monster knight. Black cannot castle any more.} Kf8 12. Bxf5 {Open the e-file and rip away the cover.} Bxg5 13. Bxe6 Ncxe5 14. Bxd7 Nxd7 15. Qxd5 {Material is level, but the king on f8 has no shelter.} Qe7+ 16. Kf1 {Step aside. Your attack goes on and Black's does not exist.}
+takeaway: A pawn on e5 cuts Black's king side off from its defenders.
+
+== trap: The queen on the wrong square #queen-trap
+goal: Jump into d6 and win the queen.
+1. d4 f5 2. e4 Nf6 3. e5 Ng8 4. Nf3 e6 5. Bd3 d5 6. Be3 Ne7 7. Nc3 c5 8. Nb5 Nec6 9. dxc5 Qe7 {It guards d6, or so Black thinks.} 10. Nd6+ {Check! The queen has to give herself up for the knight.} Qxd6 11. cxd6 {Queen for a knight.} g6 12. Bf4 {Protect the pawn on d6. It splits the board in two.}
+takeaway: A knight on d6, protected by a pawn, is worth more than a rook in such positions.
+
+== theory: Black gambits a second pawn
+goal: Keep the pawn, trade pieces and castle.
+1. d4 f5 2. e4 e6 3. exf5 Nf6 4. fxe6 {Take it. Black has too little to show for it.} d5 5. Nf3 {Develop and get ready to castle.} Bxe6 6. Bb5+ {Offer a trade that Black does not want.} Bd7 7. Bxd7+ {One less attacker.} Qxd7 8. O-O {King safe. The e-file will be yours.} Nc6 9. Re1+ {Check on the open file.} Be7 10. Bf4 {Develop and look at c7.} O-O-O 11. Nbd2 Qf5 12. Bg3 h5 13. c3 {Everything is protected and you are a pawn up.}
+takeaway: When you are a pawn up, every trade brings you closer to the win.
+
+== trap: Queen and king on one file #pin
+goal: Pin the queen's pieces on the e-file.
+1. d4 f5 2. e4 e6 3. exf5 Nf6 4. fxe6 d5 5. Nf3 Bxe6 6. Bb5+ Bd7 7. Bxd7+ Qxd7 8. O-O Qe7 {Black hopes to swap queens or delay castling. It is a disaster.} 9. Re1 {The rook looks through the queen at the king.} Ne4 10. c4 {Attack the centre while the knight on e4 cannot move away.} Nd7 11. cxd5 {Another pawn, and the pin does not go away.}
+takeaway: Never leave king and queen on a file that a rook can reach.
+
+== trap: The counterattack with ...e5 #king-hunt
+goal: Answer the pawn push with a check on h5.
+1. d4 f5 2. e4 e6 3. exf5 e5 {Black wants to win the pawn back in style.} 4. Qh5+ {The check that spoils it. There is no good block.} Ke7 5. dxe5 {Take a second pawn and open the centre.} Nc6 6. Bg5+ {Every piece comes with a threat. Black's king is lost in the middle.}
+takeaway: After ...f5 the diagonal to e8 is open. Check there first, think later.
+
+== theory: The plain recapture
+goal: Use the open e-file and the better pawns.
+1. d4 f5 2. e4 e6 3. exf5 {Simple and strong. Black's e-file is open now.} exf5 4. Bd3 {Hit f5.} Nf6 5. Nf3 {Develop and castle.} Be7 6. O-O {King safe before anything else.} O-O 7. Re1 {The rook belongs here.} d6 8. c4 {Take space and keep Black's pieces out of d5.} Ne4 9. Nbd2 {Challenge Black's only active piece.} Nxd2 10. Bxd2 Bf6 11. Qc2 {Hit f5 again.} Kh8 12. Bc3 {The bishop supports the push d5.} c5 13. Rad1 {Everyone has joined. You have an easy game with a big plus.}
+takeaway: An Exchange French where Black has a hole on e6 and a weak king: that is what 2.e4 gives you.
+
+== trap: The knight on e5 is hanging #loose-piece
+goal: Attack two things with one queen move.
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 Nc6 5. d5 {Kick the knight.} Ne5 6. Qd4 {Attack the knight on e5 and hold e4 in your sights.} Nh5 {Trading bishops comes one move too late. The knight on e5 falls.} 7. Qxe5 {Take it. The queen can always get out.} d6 8. Qxe4 {And the e-pawn too.} Nf6 9. Bxf6 gxf6 10. Bb5+ {Check, and Black's king has no cover.}
+takeaway: A central queen is dangerous when nothing can chase her.
+
+== theory: Staunton: ...c6 and ...d5
+goal: Open the f-file and play for quick development.
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 c6 5. f3 {Offer the pawn. You want the open f-file.} d5 6. fxe4 dxe4 7. Nge2 {Develop towards g3, where the knight hits e4.} Bg4 8. h3 {Ask the bishop to make up its mind.} Bh5 9. Qd2 {Connect and prepare to castle long.} Nbd7 10. Ng3 {Two attackers on e4, and the bishop is hit.} Bg6 11. Bc4 {The best diagonal on the board.} Qc7 12. Qe3 {Pile up on e4.} Nb6 13. Bb3 {Keep the diagonal. You will win the pawn back or attack.}
+takeaway: A gambit pawn buys time. Spend it on pieces, not on more pawn moves.
+
+== trap: The dark square collapse #f7-strike
+goal: Punish ...e6 with a pawn push and invade on g6.
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 c6 5. f3 d5 6. fxe4 e6 {Black props up d5, but now the knight on f6 is pinned to the queen.} 7. e5 {Attack the pinned knight.} h6 8. Be3 {Keep the bishop. Black's knight must go all the way back.} Ng8 9. Nh3 {Head for f4 and the light squares.} Ne7 10. Bd3 {Look at g6.} g6 11. Nf4 {Attack g6 and e6 together.} Nf5 12. Bxf5 {Remove the only good defender.} gxf5 13. Ng6 {The rook is attacked and the king cannot run.} Rg8 14. Qh5 {All the big pieces arrive. The discovered check is deadly.}
+takeaway: When the g-pawn moves, look at the squares f6 and h6 and at the one it left behind.
+
+== theory: Staunton: Black gives the pawn back
+goal: Take back on e4 and push the h-pawn.
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 e6 5. Nxe4 {Pawn regained, and the knight stands beautifully.} Be7 6. Bxf6 {Swap your bishop for a key defender.} Bxf6 7. c3 {A solid centre.} O-O 8. Nf3 {Develop. Black's e6 pawn is backward.} d6 9. h4 {Start the attack. The rook can join by h3.} Nc6 10. Neg5 {Pressure on h7 and e6.} g6 11. Qd2 {Connect and prepare to castle long.} Bg7 12. d5 {Strike in the centre before Black untangles.} Ne5 13. Nxe5 Bxe5 14. g3 exd5 15. f4 {Drive the bishop back. Lines open for you.}
+takeaway: You have a space advantage and an easy attack. Start with the h-pawn.
+
+== theory: Staunton: the fianchetto
+goal: Castle long and attack while Black keeps the pawn.
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 g6 5. f3 {Challenge e4 at once.} d5 6. Qd2 {Prepare to castle long.} Bg7 7. O-O-O {The king is safe and the rook joins the centre.} Nc6 8. h4 {Launch the h-pawn.} exf3 9. Nxf3 {Take back with a developing move.} Bf5 10. Ne5 {Jump into the middle.} O-O 11. Re1 {Another piece in play.} Qd6 12. Nxc6 {Break the pawn chain.} bxc6 13. Bf4 {Your pieces are active and Black's c-pawns are weak. That is the deal for the pawn.}
+takeaway: With kings on opposite sides, speed matters more than a pawn.
+
+== trap: Two loose corners #fork
+goal: Fork the rook and the bishop from e5.
+1. d4 f5 2. e4 fxe4 3. Nc3 d5 4. Qh5+ g6 5. Qxd5 Bh6 {Black offers a bishop trade and leaves the rook alone.} 6. Qe5 {One move, two targets: h8 and c7 behind it.} Bxc1 7. Qxh8 {The rook is gone.} Bd2+ 8. Kxd2 {And the bishop does not get out either.}
+takeaway: The queen on e5 looks at h8 all day long.
+
+== theory: The greedy ...d5
+goal: Win a pawn with a check on h5 and keep the initiative.
+1. d4 f5 2. e4 fxe4 3. Nc3 d5 4. Qh5+ {Check first. Black must weaken the king side.} g6 5. Qxd5 {Pick up the pawn.} Nf6 6. Qb3 {Step out of the attack.} Nc6 7. d5 {Kick the knight.} Na5 8. Qa4+ {Check. The knight on a5 is short of squares.} c6 9. b4 {It has none left.} Nxd5 10. Nxd5 {Take first.} Bg7 11. Qxa5 {And take again.} b6 12. Qa3 {Keep the queen safe and look at the bishop in the corner.} Bxa1 13. Nc3 {You have two pieces for a rook with a much better position.}
+takeaway: Checks on h5 win material as soon as the f-pawn has left.

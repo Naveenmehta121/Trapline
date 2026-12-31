@@ -26,11 +26,12 @@ function parseMoves(text) {
 
 function parseCourse(slug, text) {
   const [head, ...blocks] = text.split(/^== /m);
-  const course = { slug, ideas: [], lines: [] };
+  const course = { slug, ideas: [], chapters: [], lines: [] };
   for (const row of head.split('\n')) {
     const m = row.match(/^(\w+):\s*(.*)$/);
     if (!m) continue;
     if (m[1] === 'idea') course.ideas.push(m[2]);
+    else if (m[1] === 'chapter') course.chapters.push(m[2].split(' | '));
     else course[m[1]] = m[2];
   }
   const errors = [];
@@ -42,6 +43,7 @@ function parseCourse(slug, text) {
     const line = { id: slugify(h[2]), kind: h[1], name: h[2], pattern: h[3] ?? null };
     let body = '';
     for (const row of rows.slice(1)) {
+      if (row.startsWith('#')) continue;
       const m = row.match(/^(goal|takeaway):\s*(.*)$/);
       if (m) line[m[1]] = m[2]; else body += ' ' + row;
     }

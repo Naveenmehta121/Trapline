@@ -7,6 +7,11 @@ summary: Open the centre on move three and get your pieces out fast. Little theo
 idea: d4 on move three opens the centre before Black is ready.
 idea: In the gambit version, Bc4 gives a pawn for speed and pressure on f7.
 idea: Queen to d5 with the bishop on c4 is the move to look for.
+chapter: Scotch Gambit with Bc4 | e4 e5 Nf3 Nc6 d4 exd4 Bc4
+chapter: Four Knights and ...Nf6 | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6
+chapter: Classical with ...Bc5 | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5
+chapter: Early queen and other tries | e4 e5 Nf3 Nc6 d4 exd4 Nxd4
+chapter: Black does not take | e4 e5 Nf3 Nc6 d4
 
 == theory: Mieses Variation
 goal: Gain space with e5 and make Black's pieces awkward.

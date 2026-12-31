@@ -16,30 +16,21 @@ const popFile = join(ROOT, 'content/popularity.json');
 const pop = existsSync(popFile) ? JSON.parse(readFileSync(popFile, 'utf8')) : {}; // position -> { move: percent of games }
 const key = (fen) => fen.split(' ').slice(0, 4).join(' ');
 
-const eco = [], named = new Map();
+const eco = [];
 for (const f of 'abcde') {
   for (const row of readFileSync(join(ROOT, `content/reference/${f}.tsv`), 'utf8').trim().split('\n').slice(1)) {
     const [code, name, pgn] = row.split('\t');
     const sans = pgn.replace(/\d+\.\s*/g, '').trim();
     eco.push([code, name, sans]);
-    const g = new Chess();
-    sans.split(' ').forEach((s) => g.move(s));
-    named.set(key(g.fen()), name);
   }
 }
-/** Names each line after the deepest named variation it passes through and folds tiny groups together. */
+/** A line belongs to the chapter whose opening moves it follows the longest. */
 function chapterise(c) {
-  const names = c.lines.map((l) => l.moves.map((m) => named.get(key(m.fen))).filter(Boolean));
-  const short = (n) => (n.includes(': ') ? n.split(': ')[1] : n).split(', ')[0].replace(/ (Variation|Defense|Attack|System)$/, '');
-  const size = {};
-  names.forEach((ns) => { for (const s of new Set(ns.map(short))) size[s] = (size[s] ?? 0) + 1; });
-  c.lines.forEach((l, i) => {
-    const mine = [...new Set(names[i].map(short))].reverse();
-    l.chapter = mine.find((s) => size[s] >= 3 && size[s] <= 11) ?? 'Sidelines';
-  });
-  const final = {};
-  c.lines.forEach((l) => { final[l.chapter] = (final[l.chapter] ?? 0) + 1; });
-  c.lines.forEach((l) => { if (final[l.chapter] < 2) l.chapter = 'Sidelines'; });
+  for (const l of c.lines) {
+    const path = l.moves.map((m) => m.san).join(' ') + ' ';
+    l.chapter = c.chapters.filter(([, p]) => path.startsWith(p + ' ')).sort((x, y) => y[1].length - x[1].length)[0]?.[0] ?? 'Other tries';
+  }
+  c.chapters = [...new Set(c.chapters.map(([n]) => n))];
 }
 
 let missing = 0;

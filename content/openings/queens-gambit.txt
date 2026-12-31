@@ -7,6 +7,10 @@ summary: The classic 1.d4 opening. Offer a wing pawn, take the centre, and squee
 idea: c4 attacks d5. If Black takes, you get the pawn back and the centre.
 idea: In the Exchange line, rooks on b1 and c1 and the b4-b5 push give a plan for life.
 idea: Queen to a4, b3 or f3 punishes loose queenside pawns.
+chapter: Accepted | d4 d5 c4 dxc4
+chapter: Declined | d4 d5 c4 e6
+chapter: Slav | d4 d5 c4 c6
+chapter: Other defences | d4 d5 c4
 
 == theory: Declined, Exchange Variation
 goal: Reach the famous Carlsbad structure with a ready-made plan.

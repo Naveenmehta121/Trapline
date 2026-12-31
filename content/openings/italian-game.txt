@@ -7,6 +7,11 @@ summary: The best first opening to learn. Your bishop stares at f7, you castle f
 idea: The f7 pawn is guarded only by the king. Every trap here is a different way of hitting it.
 idea: Play c3 and d4 to build a pawn centre with gain of time on the bishop on c5.
 idea: If nothing tactical is there, castle and play the slow d3 plan. You are never worse.
+chapter: Giuoco Piano | e4 e5 Nf3 Nc6 Bc4 Bc5
+chapter: Two Knights with d3 | e4 e5 Nf3 Nc6 Bc4 Nf6
+chapter: Other third moves | e4 e5 Nf3 Nc6 Bc4
+chapter: Philidor | e4 e5 Nf3 d6
+chapter: Second-move mistakes | e4 e5 Nf3
 
 == theory: Classical centre with c3 and d4
 goal: Build the big centre and leave Black with a target on d5.

@@ -5,6 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 // Relative base: the same build works on GitHub Pages, Netlify, any sub-folder, and inside a Capacitor app.
 export default defineConfig({
   base: './',
+  // The course text gets its own file, so browsers can cache it apart from the app.
+  build: { chunkSizeWarningLimit: 1500, rollupOptions: { output: { manualChunks: (id: string) => (id.includes('courses.json') ? 'courses' : undefined) } } },
   plugins: [
     react(),
     VitePWA({

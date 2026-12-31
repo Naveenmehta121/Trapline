@@ -7,6 +7,12 @@ summary: The sharpest reply to 1.e4 and the best scoring. Learn the Najdorf and 
 idea: Trade your c-pawn for White's d-pawn. You get two centre pawns and the open c-file.
 idea: Rook to c8 is nearly always useful.
 idea: White attacks the king, you attack the queenside. Do not lose a tempo.
+chapter: Open Sicilian | e4 c5 Nf3 d6 d4
+chapter: Open Sicilian | e4 c5 Nf3 Nc6 d4
+chapter: Alapin with c3 | e4 c5 c3
+chapter: Closed and Grand Prix | e4 c5 Nc3
+chapter: Smith-Morra and early d4 | e4 c5 d4
+chapter: Bowdler and sidelines | e4 c5
 
 == theory: Najdorf with ...e5
 goal: Learn the set-up used by Fischer and Kasparov.

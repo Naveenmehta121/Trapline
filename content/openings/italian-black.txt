@@ -7,6 +7,11 @@ summary: What to do when they play Bc4 against you. Defend the Fried Liver prope
 idea: Against Ng5, answer ...d5 and then ...Na5.
 idea: The knight on f6 can often take e4 thanks to the ...d5 fork.
 idea: When White gets greedy, aim at g2 and f2.
+chapter: Quiet lines with d3 and c3 | e4 e5 Nf3 Nc6 Bc4 Nf6
+chapter: Quiet lines with d3 and c3 | e4 e5 Nf3 Nc6 Bc4 Bc5
+chapter: White attacks with Ng5 | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5
+chapter: White opens with d4 | e4 e5 Nf3 Nc6 Bc4 Nf6 d4
+chapter: Blackburne Shilling | e4 e5 Nf3 Nc6 Bc4 Nd4
 
 == theory: Stop the Fried Liver for good
 goal: Play the right defence to 4.Ng5.

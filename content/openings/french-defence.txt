@@ -7,6 +7,11 @@ summary: A counterpuncher's opening. Let White build a centre, then break it wit
 idea: The chain on d4 and e5 is attacked at its base: ...c5, ...Nc6, ...Qb6.
 idea: Your problem piece is the bishop on c8. Trade it or free it.
 idea: The queen on b6 creates tactics on b2 and d4.
+chapter: Advance Variation | e4 e6 d4 d5 e5
+chapter: Exchange Variation | e4 e6 d4 d5 exd5
+chapter: Tarrasch | e4 e6 d4 d5 Nd2
+chapter: Nc3 main lines | e4 e6 d4 d5 Nc3
+chapter: Sidelines | e4 e6
 
 == theory: Against the Advance
 goal: Pile up on d4.

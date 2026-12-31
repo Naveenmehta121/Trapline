@@ -22,8 +22,19 @@ Courses are text files in `content/openings`. Copy a `== trap:` block, write the
 
     npm run content        # checks that every move is legal
     npm run check:engine   # checks the lines with Stockfish (needs a native stockfish)
-    npm run puzzles        # rebuilds the puzzles (slow)
     npm test
+
+`chapter: Name | e4 e5 Nf3` at the top of a course groups the lines that start with those moves.
+
+## Rebuild the data (optional)
+
+These use the free Lichess database (https://database.lichess.org) and are only needed to refresh the content.
+
+    npm run puzzles -- puzzles.csv                      # picks the puzzles for each opening
+    BOOK=book.tsv node scripts/grow-lines.mjs drafts     # proposes new variations and traps as drafts
+    BOOK=book.tsv node scripts/popularity.mjs            # how often each reply is played
+
+`book.tsv` has one row per position: the first four FEN fields, a tab, then `move:whiteWins:draws:blackWins` separated by commas.
 
 ## Mobile app
 

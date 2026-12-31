@@ -7,6 +7,10 @@ summary: Face the Ruy Lopez with confidence. Two solid defences and the traps Wh
 idea: The bishop on b3 can be caged by ...b5 and ...c4.
 idea: An early h3 by White can be met with ...h5.
 idea: The Berlin and the Marshall are your two serious weapons.
+chapter: Main line with 4.Ba4 | e4 e5 Nf3 Nc6 Bb5 a6 Ba4
+chapter: Exchange Variation | e4 e5 Nf3 Nc6 Bb5 a6 Bxc6
+chapter: Berlin | e4 e5 Nf3 Nc6 Bb5 Nf6
+chapter: Other defences | e4 e5 Nf3 Nc6 Bb5
 
 == trap: Noah's Ark Trap #piece-trap
 goal: Cage the Spanish bishop with pawns.

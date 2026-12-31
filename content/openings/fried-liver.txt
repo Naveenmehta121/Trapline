@@ -7,6 +7,10 @@ summary: Knight to g5 on move four. Black has one good reply, and many players d
 idea: Ng5 attacks f7 twice on move four. Only ...d5 defends properly.
 idea: After ...Nxd5 you sacrifice on f7 and drag the king to e6.
 idea: Against the best defence you keep an extra pawn and careful development.
+chapter: Fried Liver and Lolli | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5
+chapter: Black plays ...Na5 | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5
+chapter: Black plays ...Nd4 or ...b5 | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5
+chapter: Traxler and other tries | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5
 
 == trap: The Fried Liver Attack #king-hunt
 goal: Sacrifice a knight and drag the king into the middle of the board.

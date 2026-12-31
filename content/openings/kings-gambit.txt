@@ -7,6 +7,10 @@ summary: The romantic opening. You give the f-pawn for open lines and a fast att
 idea: Nf3 comes first. It stops the check on h4.
 idea: The f-file is your motorway. Castle and use it.
 idea: Black's ...g5 holds the pawn. Break it with h4.
+chapter: Accepted: the g-pawn defence | e4 e5 f4 exf4 Nf3 g5
+chapter: Accepted: other defences | e4 e5 f4 exf4
+chapter: Falkbeer with ...d5 | e4 e5 f4 d5
+chapter: Declined | e4 e5 f4
 
 == theory: Kieseritzky Gambit
 goal: Break up the pawn chain with h4 and win the f4 pawn back.

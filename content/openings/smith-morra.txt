@@ -7,6 +7,11 @@ summary: The fun way to beat the Sicilian. One pawn gives you two open files and
 idea: Bishop on c4, queen on e2, rooks on d1 and c1. Same set-up every time.
 idea: The push e5 is the tactical trigger. Always check it.
 idea: Knight to d5 or b5 works because of the open c- and d-files.
+chapter: Accepted: ...Nc6 | e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6
+chapter: Accepted: other set-ups | e4 c5 d4 cxd4 c3 dxc3
+chapter: Declined with ...Nf6 | e4 c5 d4 cxd4 c3 Nf6
+chapter: Declined with ...d5 | e4 c5 d4 cxd4 c3 d5
+chapter: Declined with ...d3 and others | e4 c5 d4 cxd4 c3
 
 == theory: The standard set-up
 goal: Learn the piece placement that works against almost everything.

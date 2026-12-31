@@ -7,6 +7,8 @@ summary: One set-up against almost everything. Learn the pyramid, then learn whe
 idea: Bishop to f4 before e3. Pawns on d4, e3 and c3 make the pyramid.
 idea: Knight to e5 and bishop to d3 point at the king.
 idea: When Black castles without a knight on f6, look for Bxh7+.
+chapter: Against ...d5 | d4 d5
+chapter: Against ...Nf6 | d4 Nf6
 
 == theory: The pyramid set-up
 goal: Reach the dream position with a knight on e5 and a kingside attack.

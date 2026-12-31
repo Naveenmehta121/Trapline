@@ -7,6 +7,11 @@ summary: Give White the centre, then attack the king with pawns. The favourite w
 idea: Same first moves against almost everything: ...Nf6, ...g6, ...Bg7, ...d6, ...0-0.
 idea: Play ...e5. When White closes with d5, push ...f5.
 idea: The bishop on g7 becomes a tactical weapon when e5 opens.
+chapter: Classical | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3
+chapter: Sämisch and f3 | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3
+chapter: Four Pawns and other e4 lines | d4 Nf6 c4 g6 Nc3 Bg7 e4
+chapter: White delays e4 | d4 Nf6 c4 g6
+chapter: London and quiet systems | d4 Nf6
 
 == theory: Classical Mar del Plata
 goal: Learn the pawn storm that has mated grandmasters.
