@@ -1,6 +1,6 @@
 # Player guide
 
-How to get the most out of [TrapLine](https://naveenmehta121.github.io/Trapline/).
+How to get the most out of [Trapline](https://naveenmehta121.github.io/Trapline/).
 
 - [Your first ten minutes](#your-first-ten-minutes)
 - [Learning a line](#learning-a-line)
@@ -33,7 +33,7 @@ Every opening has two kinds of lines:
 
 There are two ways to play a line:
 
-- **Learn it** shows an arrow for your next move and a note that explains it.
+- **Learn it** shows an arrow for your next move, and the teacher above the board explains it.
 - **From memory** hides the help. Ask for a **Hint** if you are stuck.
 
 A line counts as **known** after two runs in a row from memory without a mistake.
@@ -51,7 +51,7 @@ The pieces stay where they are, and the board shows arrows:
 
 A short text gives the reason. Press **Start again** to play the line from the first move.
 
-If your move is good but belongs to another line, TrapLine tells you so and you can carry on.
+If your move is good but belongs to another line, Trapline tells you so and you can carry on.
 
 ## Reviews
 
@@ -81,7 +81,7 @@ You find all of this on your profile, the **Progress** page.
 
 ## Accounts and your data
 
-You can use everything without an account.
+Trapline is completely free. You can learn your first five lines as a guest. After that, a free account opens the rest. Puzzles, Sprint and Play are open to everyone, and lines you have started stay open.
 
 - **Progress stays in the browser you use.** An account does not carry it to another device yet.
 - To move to another device, open **Progress**, press **Save a backup**, and use **Restore a backup** on the other device.
@@ -102,7 +102,7 @@ With the board selected, the arrow keys move between squares and `Enter` picks u
 
 ## Questions
 
-**Is it really free?** Yes. There are no ads and nothing to buy.
+**Is it really free?** Yes, completely. There are no ads, no paid plan and nothing to buy.
 
 **Does it work on a phone?** Yes. Open the site and choose "Add to Home Screen" in your browser menu.
 

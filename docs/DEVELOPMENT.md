@@ -1,6 +1,6 @@
 # Developer guide
 
-TrapLine is a static site. There is no server of our own: lines, puzzles and Stockfish run in the visitor's browser. Only the optional login talks to another service, Firebase Authentication.
+Trapline is a static site. There is no server of our own: lines, puzzles and Stockfish run in the visitor's browser. Only the optional login talks to another service, Firebase Authentication.
 
 ## Commands
 
@@ -20,7 +20,7 @@ TrapLine is a static site. There is no server of our own: lines, puzzles and Sto
 | `content/openings` | The courses, one text file each |
 | `content/evals.json`, `content/popularity.json` | Engine scores and how often each reply is played |
 | `src/pages` | One file per page |
-| `src/components` | The board, the lesson, the puzzle, the streak and the controls |
+| `src/components` | The board, the lesson, the puzzle, the teacher (`Knight.tsx`, `Teacher.tsx`), the streak and the controls |
 | `src/lib` | Progress (`store.ts`), a line in play (`useLine.ts`), Stockfish (`engine.ts`), the reasons after a wrong move (`why.ts`), accounts (`account.ts`) |
 | `public/data` | Puzzles and opening names |
 | `public/engine` | Stockfish for the browser |
@@ -74,7 +74,7 @@ BOOK=book.tsv node scripts/popularity.mjs          # counts how often each reply
 
 ## Put it online
 
-The site works on any static host and in any sub-folder.
+The site works on any static host. Set its address first, see [Search engines](#search-engines).
 
 **GitHub Pages**
 
@@ -84,7 +84,17 @@ The site works on any static host and in any sub-folder.
 
 **Netlify, Vercel or Cloudflare Pages:** build command `npm run build`, output folder `dist`.
 
+## Search engines
+
+The build writes a real page for every opening and line, with its own title, description and text, plus `sitemap.xml` and `share.jpg` for link previews. Titles and descriptions are in `src/lib/seo.ts`, and the pages are made in `scripts/pages.ts`.
+
+The address of the live site is in `src/lib/site.ts`. A copy on another address sets it when it builds: `SITE_URL=https://example.com/ npm run build`. On a host other than GitHub Pages, serve `404.html` for unknown addresses.
+
+To appear in Google sooner, add the site in [Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml`.
+
 ## Accounts
+
+Guests can learn `FREE_LINES` lines before the sign-up (`src/lib/site.ts`). Without Firebase settings there is no limit.
 
 Login uses Firebase Authentication. Without its settings the site still works and login stays off. A copy of this project needs its own Firebase project:
 
@@ -102,4 +112,4 @@ The build adds a Content Security Policy to `index.html` (see `vite.config.ts`).
 
 ## Mobile app
 
-The site can already be installed from the browser. For the app stores, wrap `dist/` with [Capacitor](https://capacitorjs.com).
+The site can already be installed from the browser. For the app stores, build with `SITE_URL=./` and wrap `dist/` with [Capacitor](https://capacitorjs.com).

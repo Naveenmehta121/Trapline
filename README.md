@@ -1,17 +1,19 @@
-# TrapLine
+<p align="center"><img src="art/logo/trapline.png" alt="Trapline" width="260"></p>
 
-**Learn chess openings and their traps by playing them on the board. Free, in the browser, no account needed.**
+# Trapline
+
+**Learn chess openings and their traps by playing them on the board. Completely free, in the browser.**
 
 ### [Play now: naveenmehta121.github.io/Trapline](https://naveenmehta121.github.io/Trapline/)
 
-![The TrapLine home page](docs/images/home.jpg)
+![The Trapline home page](docs/images/home.jpg)
 
 | 28 openings | 765 lines | 405 traps | 4,480 puzzles |
 |---|---|---|---|
 
 ## What you can do
 
-- **Learn lines by playing them.** You make every move yourself, and short notes say why it is played.
+- **Learn lines by playing them.** You make every move yourself, and the teacher above the board says why it is played.
 - **Spring traps.** Each trap shows the mistake people make and how to punish it.
 - **See why a move is wrong.** Arrows show your move and the reply that beats it. Then you start again from move one.
 - **Remember what you learned.** Lines come back for review just before you would forget them.
@@ -91,7 +93,7 @@ To add lines, host your own copy or switch on accounts, read the [developer guid
 
 ## Privacy
 
-There are no ads and no tracking. Progress stays in your browser. An account is optional and stores only a name and an email address, through Google Firebase. An account does not carry progress to another device yet.
+There is no paid plan, no ads and no tracking. Progress stays in your browser. The first five lines need no account. After that a free account opens the rest. It stores only a name and an email address, through Google Firebase. An account does not carry progress to another device yet.
 
 ## Built with
 
