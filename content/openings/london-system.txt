@@ -1,0 +1,39 @@
+title: London System
+side: white
+eco: D02, A45-A48
+level: Beginner
+soundness: Sound
+summary: One set-up against almost everything. Learn the pyramid, then learn when to break it for a kingside attack.
+idea: Bishop to f4 before e3. Pawns on d4, e3 and c3 make the pyramid.
+idea: Knight to e5 and bishop to d3 point at the king.
+idea: When Black castles without a knight on f6, look for Bxh7+.
+
+== theory: The pyramid set-up
+goal: Reach the dream position with a knight on e5 and a kingside attack.
+1. d4 d5 2. Bf4 {Get the bishop out before closing it in.} Nf6 3. e3 {First brick.} c5 4. c3 {Second brick. d4 is rock solid.} Nc6 5. Nd2 {This knight first, so ...Qb6 can be met well.} e6 6. Ngf3 {Control e5.} Bd6 7. Bg3 {Let Black take here: it opens your h-file.} O-O 8. Bd3 {Aim at h7.} b6 9. Ne5 {The outpost.} Bb7 10. f4 {Lock the knight in. This is a stonewall with a good bishop.} Ne7 11. Qf3 {The queen heads for h3 or h5.}
+takeaway: Ne5, f4, Qf3, then g4 or Qh3. Easy to remember, hard to meet.
+
+== theory: Against the early ...Qb6
+goal: Defend b2 without losing time.
+1. d4 d5 2. Bf4 c5 3. e3 Nc6 4. c3 Qb6 {The critical test. b2 is hit.} 5. Qb3 {Offer the trade.} c4 6. Qc2 {Step back. Black's queen now stands badly.} Nf6 7. Nd2 {Prepare the e4 break.} g6 8. Ngf3 {Develop.} Bf5 9. Qc1 {Safe square. Then b3 or Ne5 breaks the chain.}
+takeaway: Qb3 is your answer to ...Qb6. If ...c4, then Qc2.
+
+== theory: Against the King's Indian set-up
+goal: Stay solid and play in the centre.
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 {Against ...g6 the bishop belongs on e2.} d6 6. h3 {A home for the bishop on h2.} Nbd7 7. O-O {Castle.} b6 8. c4 {Take more space. There is no ...d5 to worry about.} Bb7 9. Nc3 {A normal, healthy position.}
+takeaway: Versus ...g6: Be2, h3, c4. Forget the kingside attack.
+
+== trap: The Greek Gift #king-hunt
+goal: Sacrifice on h7 when the f6 knight has been chased away.
+1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 5. Bd3 O-O 6. Nbd2 c5 7. c3 Nc6 8. Ne5 {The outpost.} Nxe5 {It opens the door.} 9. dxe5 {The f6 knight must go.} Nd7 {The king has lost its best defender.} 10. h4 {The preparation. Now g5 is supported.} a6 {A slow move, and it is too late.} 11. Bxh7+ {The Greek Gift.} Kxh7 12. Qh5+ {The king is alone.} Kg8 13. Nf3 {The second wave: Ng5 is coming.} f6 14. Ng5 {Leave it there. Taking opens the h-file.} fxg5 15. hxg5 {Mate on h7 and h8.} Bxg5 16. Bxg5 {Black must give the queen.}
+takeaway: Checklist: bishop on d3, pawn on h4, queen to h5, knight to g5, no black knight on f6.
+
+== trap: Poisoned b2 #queen-trap
+goal: Leave b2 hanging and win the queen.
+1. d4 d5 2. Bf4 c5 3. e3 Qb6 {Hits b2 early.} 4. Nc3 {Ignore it.} Qxb2 {Poison.} 5. Nxd5 {Threat on c7 with check and rook.} Kd8 {The only way to cover c7.} 6. Rb1 {Hit the queen.} Qxa2 7. dxc5 {Threatens Nb4+ with a discovered attack.} Qa5+ 8. c3 {Calm.} Nd7 9. Bc7+ {King and queen on one diagonal.} Qxc7 10. Nxc7 {Queen won.}
+takeaway: If Black's queen goes to b2, c7 has lost its guard. Jump at it.
+
+== trap: Jobava jump to b5 #fork
+goal: Fork king and rook from c7.
+1. d4 d5 2. Nc3 {The Jobava London. The knight eyes b5.} Nf6 3. Bf4 Nbd7 {Looks solid. It takes away the king's and queen's squares.} 4. Nb5 {Straight at c7.} Nb6 {Too slow. Black had to try 4...e5.} 5. Nxc7+ {The bishop protects the knight. King and rook are forked.} Kd7 6. Nxa8 {Take the rook.} Nxa8 7. e3 {The exchange and a pawn up, and the black king is stuck on d7.}
+takeaway: Bishop on f4 and knight on c3 mean one thing: Nb5.

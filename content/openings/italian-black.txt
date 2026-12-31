@@ -1,0 +1,39 @@
+title: Italian for Black
+side: black
+eco: C50-C59
+level: Beginner
+soundness: Sound
+summary: What to do when they play Bc4 against you. Defend the Fried Liver properly, and set a few traps yourself.
+idea: Against Ng5, answer ...d5 and then ...Na5.
+idea: The knight on f6 can often take e4 thanks to the ...d5 fork.
+idea: When White gets greedy, aim at g2 and f2.
+
+== theory: Stop the Fried Liver for good
+goal: Play the right defence to 4.Ng5.
+1. e4 e5 {Meet him in the centre.} 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 {The only good way.} 5. exd5 Na5 {Not ...Nxd5. Chase the bishop.} 6. Bb5+ c6 {Offer a pawn for time.} 7. dxc6 bxc6 8. Be2 h6 {Chase the knight.} 9. Nf3 e4 {Again.} 10. Ne5 Bd6 {And develop with tempo.} 11. d4 exd3 12. Nxd3 Qc7 {You have full play for the pawn.} 13. b3 O-O
+takeaway: ...d5, ...Na5, ...c6, ...h6, ...e4, ...Bd6. Every move hits something.
+
+== theory: The centre fork
+goal: Free your game with a temporary knight sacrifice.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Nc3 {Natural and harmless.} Nxe4 {Take. You get it back.} 5. Nxe4 d5 {Fork the bishop and the knight.} 6. Bd3 dxe4 7. Bxe4 Bd6 {Easy development.} 8. d4 exd4 {Open the centre.} 9. Bxc6+ bxc6 10. Qxd4 O-O {Two bishops and open files for you.} 
+takeaway: White's bishop on c4 and knight on c3: check ...Nxe4 and ...d5.
+
+== theory: Greco line, the right way
+goal: Beat the attack that crushed players for 300 years.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 {Attack e4 while he prepares.} 5. d4 exd4 6. cxd4 Bb4+ {Never retreat to b6 here.} 7. Nc3 Nxe4 8. O-O Bxc3 {Take with the bishop, not the knight.} 9. d5 {The Møller Attack.} Bf6 {The key move.} 10. Re1 Ne7 11. Rxe4 d6 {Solid.} 12. Bg5 Bxg5 13. Nxg5 h6 {Best. You are at least equal.} 14. Qe2 hxg5 15. Re1 Be6 {Give one back to finish development.}
+takeaway: 8...Bxc3 and 9...Bf6. Two moves, no more fear.
+
+== trap: Blackburne Shilling Gambit #smothered-mate
+goal: Win a shilling, or the king.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 {A bluff, best in fast games.} 4. Nxe5 {He takes the bait.} Qg5 {Hit the knight and g2.} 5. Nxf7 {Fork? You are faster.} Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# {Smothered by his own pieces.}
+takeaway: If White just takes the knight on d4 you are a bit worse. A blitz weapon.
+
+== trap: The Traxler Counterattack #king-hunt
+goal: Ignore the fork and attack the king.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 Bc5 {The Traxler. Pure aggression.} 5. Nxf7 {He takes the bait.} Bxf2+ {Here we go.} 6. Kxf2 Nxe4+ {The king is pulled out.} 7. Kg1 {The usual move.} Qh4 {Mate on f2.} 8. g3 Nxg3 {More fuel.} 9. hxg3 Qxg3+ {The king is bare.} 10. Kf1 Rf8 {The knight on f7 is pinned to his own king.} 11. Qh5 {Defends for a moment.} d5 {Open the last bishop with tempo.} 12. Bxd5 Nb4 {Hit d5 and c2. White cannot hold everything.}
+takeaway: After Kxf2: ...Nxe4+, ...Qh4, ...Nxg3, ...Rf8, ...d5.
+
+== theory: Traxler with king to f1
+goal: Know the critical line.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 Bc5 5. Nxf7 Bxf2+ 6. Kf1 {The best defence.} Qe7 {Save the queen and leave the rook.} 7. Nxh8 d5 {Open lines.} 8. exd5 Nd4 {A monster.} 9. c3 {He attacks it.} Bg4 {Attack the queen instead of moving.} 10. Qa4+ Nd7 {Block. Everything is still loose.} 11. Kxf2 Qh4+ {A rook and a piece down, and you have at least a draw.}
+takeaway: ...Qe7, ...d5, ...Nd4, ...Bg4. Every move must threaten something.

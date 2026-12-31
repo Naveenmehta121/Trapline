@@ -1,0 +1,34 @@
+title: Albin Countergambit
+side: black
+eco: D08-D09
+level: Intermediate
+soundness: Playable
+summary: Answer the Queen's Gambit with a gambit of your own. The pawn on d4 is a thorn, and Lasker's trap is a work of art.
+idea: The d4 pawn cramps White. Defend it with pieces.
+idea: If White plays e3 too soon, ...Bb4+ and ...dxe3 win.
+idea: Castle long and push the h-pawn.
+
+== trap: The Lasker Trap #promotion
+goal: Promote to a knight on move seven.
+1. d4 d5 2. c4 e5 {The Albin.} 3. dxe5 d4 {The thorn.} 4. e3 {It looks logical to remove it.} Bb4+ {Check first.} 5. Bd2 dxe3 {Ignore the bishop.} 6. Bxb4 {He takes a piece.} exf2+ {The pawn keeps running.} 7. Ke2 fxg1=N+ {A knight, not a queen! It is check.} 8. Rxg1 Bg4+ {Skewer the king and queen.} 9. Kf2 Qxd1
+takeaway: 7...fxg1=Q 8.Qxd8+ would only be equal. The knight wins.
+
+== trap: Lasker Trap, king to e1 #promotion
+goal: Keep the attack going if the king runs.
+1. d4 d5 2. c4 e5 3. dxe5 d4 4. e3 Bb4+ 5. Bd2 dxe3 6. Bxb4 exf2+ 7. Ke2 fxg1=N+ 8. Ke1 {He leaves the knight.} Qh4+ {Keep checking.} 9. Kd2 Nc6 {Develop with threats on b4 and d4.} 10. Bc3 Bg4 {The queen is hit and the king is lost in the middle.}
+takeaway: More pieces, more checks. Do not grab, attack.
+
+== theory: Against the big centre
+goal: Meet 4.e4 and f4 with an instant counterattack.
+1. d4 d5 2. c4 e5 3. dxe5 d4 4. e4 {White builds a wall.} Nc6 {Attack e5.} 5. f4 g5 {Break the wall.} 6. f5 {He keeps it closed.} Nxe5 {A dream square for the knight.} 7. Nf3 Bb4+ {Develop with check.} 8. Bd2 Nc6 {Keep the knight and hold d4.} 9. Bxb4 Nxb4 {You are fully equal and White's king is still in the centre.}
+takeaway: Against f4, strike with ...g5.
+
+== theory: Main line with 5.g3
+goal: Win the pawn back and equalise.
+1. d4 d5 2. c4 e5 3. dxe5 d4 4. Nf3 {The best move.} Nc6 {Protect d4, attack e5.} 5. g3 {White prepares Bg2.} Nge7 {The modern move: go to g6.} 6. Bg2 Ng6 {Two attackers on e5.} 7. O-O Ngxe5 {Pawn back.} 8. Nxe5 Nxe5 9. Nd2 Be7 {Finish development.} 10. Nf3 Nxf3+ 11. Bxf3 O-O {Slightly worse but very solid.}
+takeaway: ...Nge7-g6xe5. Simple and quick.
+
+== theory: Against 5.a3
+goal: Know the critical test.
+1. d4 d5 2. c4 e5 3. dxe5 d4 4. Nf3 Nc6 5. a3 {Stops ...Bb4+ and prepares b4.} Nge7 {Same plan.} 6. b4 Ng6 {Hit e5.} 7. Bb2 a5 {Break up the queenside.} 8. b5 Ncxe5 {The pawn is back.} 9. Nxe5 Nxe5 {You are fine.} 10. Bxd4 Nxc4 {Take one yourself.}
+takeaway: Use ...a5 at once against b4.

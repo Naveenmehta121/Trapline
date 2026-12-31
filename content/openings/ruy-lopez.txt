@@ -1,0 +1,39 @@
+title: Ruy Lopez
+side: white
+eco: C60-C99
+level: Intermediate
+soundness: Sound
+summary: The most respected answer to 1...e5. You build slow, lasting pressure, and several famous traps come along for free.
+idea: The bishop on b5 presses the knight that holds e5.
+idea: Rook to e1 early. The e-file wins games against the Berlin and the Steinitz.
+idea: Play c3 and d4 only when your king is safe.
+
+== theory: Closed main line
+goal: Build the ideal Spanish set-up.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 {Pressure the defender of e5.} a6 4. Ba4 {Keep the pin idea alive.} Nf6 5. O-O {You can ignore the attack on e4 for now.} Be7 6. Re1 {Now e4 is protected and the threat on e5 is real.} b5 7. Bb3 d6 8. c3 {Room for the bishop on c2 and support for d4.} O-O 9. h3 {Stop ...Bg4 before playing d4.} Na5 10. Bc2 {Keep the Spanish bishop. It becomes a monster.} c5 11. d4 {Now the centre.} Qc7 12. Nbd2 {On to f1 and g3, as in every Closed Spanish.} cxd4 13. cxd4 {You have more space and a kingside plan.}
+takeaway: Order to remember: Re1, Bb3, c3, h3, Bc2, d4, Nbd2-f1-g3.
+
+== theory: Berlin Defence, the easy way
+goal: Avoid the famous Berlin endgame and keep a small, safe edge.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 {Skip the endgame. Win the pawn back with the rook.} Nd6 6. Nxe5 {Take back.} Be7 7. Bf1 {A tidy retreat. The bishop will come out on d3 or g2.} Nxe5 8. Rxe5 {The rook is active and nothing is weak.} O-O 9. d4 {Take space.} Bf6 10. Re1 {Back to base. You are slightly better with no risk.}
+takeaway: Re1, Nxe5, Bf1, Rxe5, d4. Simple chess.
+
+== theory: Exchange Variation
+goal: Trade queens and play with the better pawns.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 {Give the bishop, damage the pawns.} dxc6 5. O-O {Bobby Fischer's move. Now e5 really is attacked.} f6 6. d4 {Open the centre.} exd4 7. Nxd4 c5 8. Nb3 {Offer the queen trade.} Qxd1 9. Rxd1 {You have a kingside majority that can make a passed pawn. Black's queenside majority cannot.} Bg4 10. f3 {Gain a tempo.} Be6 11. Nc3 {Develop. Every pawn endgame favours you.}
+takeaway: Trade pieces. The pure king and pawn ending is winning for White.
+
+== trap: Berlin blunder #discovered-attack
+goal: Win the queen when Black grabs your bishop.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Nxb5 {Takes the bishop. It looks free.} 7. Nxc6+ {Discovered check from the rook. The knight also attacks the queen.} Be7 8. Nxd8 {Queen for a bishop.} Kxd8 9. a4 {Even the last black knight is chased.} Nd6 10. Nc3 {You have a queen for two pieces.}
+takeaway: Rook on e1 against a king on e8: every knight move in between is a threat.
+
+== trap: The Tarrasch Trap #pin-break
+goal: Win a piece in the Open Spanish because of a pinned d-pawn.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 {The Open Defence.} 6. d4 {Open the centre before the king is safe.} b5 7. Bb3 d5 8. dxe5 {Win the pawn back.} Be6 9. c3 {Give the bishop a square on c2.} Be7 10. Re1 O-O 11. Nd4 {Attack e6 and c6 together.} Qd7 {A natural defence that loses.} 12. Nxe6 {Take the defender.} fxe6 {If 12...Qxe6 then 13.Rxe4 also works.} 13. Rxe4 {The d-pawn cannot take: it shields the queen on d7.} dxe4 14. Qxd7 {The d-file is open and the queen is gone.}
+takeaway: Queen on d7 behind a pawn on d5: that pawn is pinned.
+
+== trap: Tarrasch's long trap in the Steinitz #pin-break
+goal: A 17-move trap that Tarrasch caught a master with in 1892.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 {The old Steinitz Defence. Solid but passive.} 4. d4 {Open the game.} Bd7 5. Nc3 Nf6 6. O-O Be7 7. Re1 {This hints at winning e5. Black must take on d4 now.} O-O {Castling is the mistake.} 8. Bxc6 Bxc6 9. dxe5 dxe5 10. Qxd8 {Trade queens. The rook's recapture matters.} Raxd8 11. Nxe5 {A pawn.} Bxe4 {He wins it back, or so it seems.} 12. Nxe4 Nxe4 13. Nd3 {Not 13.Rxe4 because of mate on d1. Now the knight on e4 is pinned.} f5 14. f3 {Attack the pinned knight.} Bc5+ 15. Nxc5 Nxc5 16. Bg5 {Hit the rook.} Rd5 17. Be7 {Hit the other rook.} Re8 18. c4 {Rook and bishop are overloaded. You win the exchange.}
+takeaway: In the Steinitz, Black has to give up the centre with ...exd4 in time.

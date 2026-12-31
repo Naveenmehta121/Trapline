@@ -1,0 +1,44 @@
+title: Beat the Caro-Kann
+side: white
+eco: B10-B19
+level: Beginner
+soundness: Sound
+summary: The Caro-Kann is solid, but it has some of the most famous short losses in chess. Learn the traps and one good main line.
+idea: Watch the d6 and f7 squares. Black's king often has no air.
+idea: The bishop on f5 or g6 can be chased with pawns.
+idea: In the Fantasy with f3, your bishop on c4 and an open f-file do the work.
+
+== theory: Advance Variation
+goal: Take space and play around the bishop on f5.
+1. e4 c6 2. d4 {Full centre.} d5 3. e5 {Gain space.} Bf5 4. Nf3 {The calm, strong set-up.} e6 5. Be2 {No rush.} c5 {Black hits the chain.} 6. Be3 {Defend d4 with development.} cxd4 7. Nxd4 {The knight hits f5.} Ne7 8. O-O {Castle.} Nbc6 9. Bb5 {Pin and add pressure.} a6 10. Bxc6+ {Damage the pawns.} bxc6 11. c4 {Open the position while Black is undeveloped.}
+takeaway: Be2, Be3, 0-0, then c4 to open the game.
+
+== theory: Classical main line
+goal: Gain space on the kingside and castle long.
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 {Hit the bishop.} Bg6 6. h4 {Threaten to trap it.} h6 7. Nf3 {Next idea: Ne5.} Nd7 {Black stops it.} 8. h5 {Fix the kingside.} Bh7 9. Bd3 {Trade Black's best piece.} Bxd3 10. Qxd3 {You are ahead in development.} e6 11. Bd2 {Prepare to castle long.} Ngf6 12. O-O-O {A classic position with more space for you.}
+takeaway: h4-h5, trade bishops, castle long.
+
+== trap: The smothered mate on d6 #smothered-mate
+goal: Checkmate on move six.
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 {A good defence, with one deadly hole.} 5. Qe2 {Looks odd. It pins the e7 pawn.} Ngf6 {The most natural move in the world.} 6. Nd6# {The e-pawn cannot take because the king is behind it.}
+takeaway: A queen on e2 and a knight on e4 make Nd6 a threat.
+
+== trap: The Lasker Trap #f7-strike
+goal: Chase the bishop, then mate on f7.
+1. e4 c6 2. Nc3 d5 3. Nf3 {The Two Knights Attack.} dxe4 4. Nxe4 Bf5 {Good in the main line, bad here.} 5. Ng3 Bg6 6. h4 {Same idea as usual.} h6 7. Ne5 {This is the difference: e5 is free.} Bh7 8. Qh5 {Threatens mate.} g6 9. Bc4 {Leave the queen there. Mate on f7 is threatened again.} gxh5 {Greedy.} 10. Bxf7# {The king has no squares.}
+takeaway: In the Two Knights, there is no pawn on d4 but the knight gets to e5.
+
+== trap: Réti's double check #king-hunt
+goal: Sacrifice the queen and mate with two pieces.
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Qd3 {Offer a pawn for time.} e5 {Black opens the centre with his king in it.} 6. dxe5 Qa5+ 7. Bd2 {Block with tempo.} Qxe5 8. O-O-O {Castle and leave the knight.} Nxe4 {He takes. It is over.} 9. Qd8+ {The queen sacrifice.} Kxd8 10. Bg5+ {Double check. Only the king can move.} Kc7 11. Bd8# {Réti against Tartakower, Vienna 1910.}
+takeaway: A double check cannot be blocked or captured. The king must run.
+
+== trap: The Fantasy king hunt #king-hunt
+goal: Give the centre and a rook, take the king.
+1. e4 c6 2. d4 d5 3. f3 {The Fantasy Variation. Keep the big centre.} dxe4 4. fxe4 e5 {The main reply.} 5. Nf3 {Do not take on e5. Develop.} exd4 {Loses time.} 6. Bc4 {Aim at f7 and castle soon.} Bb4+ 7. c3 {Offer more.} dxc3 8. Bxf7+ {The d-file is open again.} Kxf7 9. Qxd8 {Queen won. Black hopes for the pawn on b2.} cxb2+ 10. Ke2 bxa1=Q 11. Ng5+ {Two queens will not help.} Kg6 12. Qe8+ {Drive him to the edge.} Kh6 13. Ne6+ {Discovered check from the bishop.} g5 14. Bxg5#
+takeaway: In the Fantasy, never take on e5. Nf3 and Bc4 come first.
+
+== trap: Hunt the f5 bishop #piece-trap
+goal: Win the bishop with pawns.
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. h4 {A tricky move. g4 is a real threat now.} e6 {It blocks the way home.} 5. g4 {Hit the bishop.} Be4 6. f3 {Hit it again.} Bg6 7. h5 {It has no square left.} Bxc2 {The best Black can get.} 8. Qxc2 {You are a piece up.}
+takeaway: After 4.h4 Black needs ...h5 or ...h6. If not, g4 wins the bishop.

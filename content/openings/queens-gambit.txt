@@ -1,0 +1,44 @@
+title: Queen's Gambit
+side: white
+eco: D06-D69
+level: Beginner
+soundness: Sound
+summary: The classic 1.d4 opening. Offer a wing pawn, take the centre, and squeeze. Not really a gambit: Black cannot keep the pawn.
+idea: c4 attacks d5. If Black takes, you get the pawn back and the centre.
+idea: In the Exchange line, rooks on b1 and c1 and the b4-b5 push give a plan for life.
+idea: Queen to a4, b3 or f3 punishes loose queenside pawns.
+
+== theory: Declined, Exchange Variation
+goal: Reach the famous Carlsbad structure with a ready-made plan.
+1. d4 {Take the centre with a protected pawn.} d5 2. c4 {Attack d5 from the side.} e6 3. Nc3 {More pressure on d5.} Nf6 4. cxd5 {Fix the pawn structure.} exd5 5. Bg5 {Pin the knight that guards d5.} Be7 6. e3 {Open the way for the bishop.} O-O 7. Bd3 {Aim at h7.} Nbd7 8. Qc2 {Line up with the bishop.} Re8 9. Nge2 {This keeps f3 and e4 possible.} Nf8 10. O-O {Castle short.} c6 11. f3 {Prepare e4 with a big centre.} Be6 12. Rae1 {Everything supports e4.}
+takeaway: Two plans: b4-b5 (minority attack) or f3 and e4 (centre). Pick one.
+
+== theory: Queen's Gambit Accepted
+goal: Win the pawn back and develop faster.
+1. d4 d5 2. c4 dxc4 {Accepted. It cannot be held.} 3. Nf3 {Stop ...e5 first.} Nf6 4. e3 {Open the bishop towards c4.} e6 5. Bxc4 {Pawn back.} c5 {Black must challenge the centre.} 6. O-O a6 7. Bb3 {Sidestep ...b5 with a gain of time.} Nc6 8. Nc3 {Develop and support e4 and d5.} b5 9. Qe2 {Clear d1 for the rook.} Bb7 10. Rd1 {Face the black queen.} Qc7 11. d5 {The thematic break.}
+takeaway: Rook to d1, then push d5. That is the whole plan.
+
+== theory: Slav main line
+goal: Win the c4 pawn back by stopping ...b5 first.
+1. d4 d5 2. c4 c6 {The Slav keeps the bishop on c8 free.} 3. Nf3 Nf6 4. Nc3 dxc4 {Now ...b5 is a threat.} 5. a4 {Stop it.} Bf5 6. e3 {Ready to take on c4.} e6 7. Bxc4 Bb4 {Black controls e4.} 8. O-O {King safe.} Nbd7 9. Qe2 {Prepare e4.} O-O 10. e4 {Take the centre anyway.} Bg6 11. Bd3 {Support it.}
+takeaway: a4 first, collect c4, then work for e4.
+
+== trap: Do not defend c4 #long-diagonal
+goal: Win a piece when Black tries to keep the pawn.
+1. d4 d5 2. c4 dxc4 3. e3 {Threaten to take back.} b5 {The beginner's mistake.} 4. a4 {Attack the base of the chain.} c6 5. axb5 cxb5 6. Qf3 {The long diagonal is open and the rook on a8 is trapped.} Nc6 {Black must give a piece.} 7. Qxc6+ {Take it with check.} Bd7 8. Qa6 {Safe, and a whole piece up.}
+takeaway: After ...b5, play a4 and Qf3. Every time.
+
+== trap: The Rubinstein Trap #queen-trap
+goal: Win the queen with a knight sacrifice on d5.
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Bg5 {Pin.} Nbd7 5. e3 Be7 6. Nc3 O-O 7. Rc1 {The rook will matter on the c-file.} Re8 8. Qc2 {Double up.} a6 9. cxd5 exd5 10. Bd3 c6 11. O-O Ne4 {Active, but dangerous.} 12. Bf4 {Keep this bishop and look at c7.} f5 {The mistake. Rubinstein fell for it twice.} 13. Nxd5 {The c-pawn is overloaded.} cxd5 14. Bc7 {The queen has no square.}
+takeaway: Rook on c1, queen on c2, bishop on f4: check Nxd5 and Bc7.
+
+== theory: Against the Baltic 2...Bf5
+goal: Get the bishop pair and an easy plan against the early bishop move.
+1. d4 d5 2. c4 Bf5 {The bishop leaves the queenside light squares weak.} 3. cxd5 {Take first.} Bxb1 {Black needs this or loses d5.} 4. Qa4+ {Check before recapturing.} c6 5. Rxb1 {Now take the bishop.} Qxd5 6. Nf3 {You have the bishop pair.} e6 7. e3 Nd7 8. a3 {Stop ...Bb4+ and prepare b4.} Ngf6 9. b4 {Gain space on the queenside where Black is weak.}
+takeaway: Qa4+ before Rxb1. Then a3 and b4.
+
+== theory: Against the Marshall 2...Nf6
+goal: Build a big centre and a lead in development.
+1. d4 d5 2. c4 Nf6 {It looks natural. It gives up the centre.} 3. cxd5 Nxd5 4. e4 {Gain time.} Nf6 5. Nc3 {Support the centre.} e5 {Black tries tactics.} 6. Nf3 {Develop and keep everything.} exd4 7. Qxd4 {The queen is strong here.} Qxd4 8. Nxd4 {Ahead in development, with threats on b5 and e5.} Bc5 9. Ndb5 {Attack c7.}
+takeaway: If Black takes back on d5 with a knight, e4 comes with tempo.

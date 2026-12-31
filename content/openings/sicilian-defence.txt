@@ -1,0 +1,49 @@
+title: Sicilian Defence
+side: black
+eco: B20-B99
+level: Intermediate
+soundness: Sound
+summary: The sharpest reply to 1.e4 and the best scoring. Learn the Najdorf and the Dragon, plus the traps that beat gambit players.
+idea: Trade your c-pawn for White's d-pawn. You get two centre pawns and the open c-file.
+idea: Rook to c8 is nearly always useful.
+idea: White attacks the king, you attack the queenside. Do not lose a tempo.
+
+== theory: Najdorf with ...e5
+goal: Learn the set-up used by Fischer and Kasparov.
+1. e4 c5 {Fight for d4 without copying White.} 2. Nf3 d6 {Stop e5 and prepare ...Nf6.} 3. d4 cxd4 {Trade a wing pawn for a centre pawn.} 4. Nxd4 Nf6 {Hit e4 and force Nc3.} 5. Nc3 a6 {The Najdorf. No piece may come to b5, and ...b5 is prepared.} 6. Be3 e5 {Chase the knight and take the centre.} 7. Nb3 Be6 {Watch d5.} 8. f3 Be7 {Simple development.} 9. Qd2 O-O {King safe first.} 10. O-O-O Nbd7 {Knight to b6 or a race with ...b5.} 11. g4 b5 {Your attack starts. Be fast.} 12. g5 b4 {Do not retreat, counterattack.}
+takeaway: ...a6, ...e5, ...Be6, ...Be7, castle, ...b5-b4.
+
+== theory: Dragon against the Yugoslav Attack
+goal: Hold the kingside and open the c-file.
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 {The Dragon. The bishop will breathe fire down the long diagonal.} 6. Be3 Bg7 {Not ...Ng4 because of Bb5+.} 7. f3 O-O {Castle.} 8. Qd2 Nc6 {Develop and press d4.} 9. Bc4 Bd7 {Free c8 for the rook.} 10. O-O-O Rc8 {Your open file.} 11. Bb3 Nxd4 {Trade before the b-pawn runs.} 12. Bxd4 b5 {Go. The knight on c3 is the target.}
+takeaway: ...Bd7, ...Rc8, ...Nxd4, ...b5. You attack c3.
+
+== theory: Against the Alapin 2.c3
+goal: Hit e4 at once and get an easy game.
+1. e4 c5 2. c3 Nf6 {White cannot protect with Nc3, so attack e4.} 3. e5 Nd5 {A safe central square.} 4. d4 cxd4 {Open the c-file.} 5. Nf3 Nc6 {Develop. Do not cling to the pawn.} 6. cxd4 d6 {Attack the e5 wedge.} 7. Bc4 Nb6 {Gain a tempo.} 8. Bb5 dxe5 {Open the centre.} 9. Nxe5 Bd7 {Break the pin. The game is equal.} 10. Nxd7 Qxd7 {Solid. White has an isolated pawn to look after.} 11. Nc3 e6 {Block it on d4.}
+takeaway: ...Nf6-d5-b6, ...d6, ...Bd7. Then play against the d-pawn.
+
+== trap: The Siberian Trap #mating-net
+goal: Beat the Smith-Morra with mate on h2.
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 {Take it. You know the trap.} 4. Nxc3 Nc6 {Develop.} 5. Nf3 e6 {Keep the bishop on c4 blunt.} 6. Bc4 Qc7 {Look at h2 from far away.} 7. O-O Nf6 {Ready to jump.} 8. Qe2 Ng4 {Threatens ...Nd4! already.} 9. h3 {The natural kick loses.} Nd4 {The knight on f3 guards h2. Remove it.} 10. hxg4 Nxe2+ {The queen falls with check.} 11. Nxe2 Qxc4 {And the bishop too.}
+takeaway: Queen on c7, knight on g4, then ...Nd4. If the f3 knight moves, ...Qh2 is mate.
+
+== trap: The Siberian Trap, mate version #mating-net
+goal: The knight takes and it is mate.
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 e6 6. Bc4 Qc7 7. O-O Nf6 8. Qe2 Ng4 9. h3 Nd4 10. Nxd4 {It saves the queen, but lets go of h2.} Qh2# {Mate.}
+takeaway: The f3 knight had two jobs: guard h2 and guard d4.
+
+== trap: Free knight on e5 #fork
+goal: Win a piece on move four.
+1. e4 c5 2. d4 cxd4 3. Nf3 {White delays taking back.} e5 {A cheeky move that protects d4.} 4. Nxe5 {Free pawn? No.} Qa5+ {Fork the king and the knight.} 5. Nc3 {Any block is the same.} Qxe5 {A knight for a pawn.} 6. Nd5 {A bit of noise.} Qxe4+ {Take that too.} 7. Be2 Kd8 {Cover c7 and keep the extra piece.}
+takeaway: Loose piece on the fifth rank? Look for ...Qa5+.
+
+== trap: Accelerated Dragon punch #pin-break
+goal: Punish an early f3 with ...Qb6 and ...Nxe4.
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 {The Accelerated Dragon keeps ...d5 possible in one move.} 5. Nc3 Bg7 6. Be3 Nf6 7. Bc4 O-O 8. f3 {Yugoslav style, but wrong here.} Qb6 {Hit b2 and line up on the d4 knight.} 9. Qd2 {Natural, and it loses a pawn.} Nxe4 {The g7 bishop now hits d4 too.} 10. fxe4 Bxd4 {Take with the bishop.} 11. Bxd4 Qxd4 12. Qxd4 Nxd4 {A clean extra pawn.} 
+takeaway: With bishop on e3 and knight on d4 on one diagonal, ...Qb6 and ...Nxe4 is the trick.
+
+== trap: Knight to f5 fails #piece-trap
+goal: Meet the counterattack on your queen's line by taking on b2.
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Nc3 Bg7 6. Be3 Nf6 7. Bc4 O-O 8. f3 Qb6 9. Nf5 {A discovered attack on your queen.} Qxb2 {Take the pawn and hit c3.} 10. Bd2 gxf5 {And the knight too.} 11. Bb3 Qa3 {Walk out safely, a piece up.}
+takeaway: When your queen is hit, look for a square where it attacks something.

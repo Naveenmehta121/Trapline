@@ -1,0 +1,44 @@
+title: French Defence
+side: black
+eco: C00-C19
+level: Intermediate
+soundness: Sound
+summary: A counterpuncher's opening. Let White build a centre, then break it with ...c5 and ...f6.
+idea: The chain on d4 and e5 is attacked at its base: ...c5, ...Nc6, ...Qb6.
+idea: Your problem piece is the bishop on c8. Trade it or free it.
+idea: The queen on b6 creates tactics on b2 and d4.
+
+== theory: Against the Advance
+goal: Pile up on d4.
+1. e4 e6 {Prepare ...d5.} 2. d4 d5 3. e5 c5 {Hit the base of the chain.} 4. c3 Nc6 {More pressure.} 5. Nf3 Qb6 {And more.} 6. a3 c4 {Stop b4 and fix the queenside.} 7. Nbd2 Na5 {Watch b3.} 8. Be2 Bd7 {Prepare to castle long.} 9. O-O Ne7 {The knight heads for c6 or g6.} 10. Rb1 h6 {Keep Ng5 out.}
+takeaway: ...c5, ...Nc6, ...Qb6, then ...c4 against a3.
+
+== theory: Winawer main line
+goal: Damage the pawns and attack the centre.
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 {Pin the knight. Now e4 is really attacked.} 4. e5 c5 {Strike.} 5. a3 Bxc3+ {Give the bishop for bad pawns.} 6. bxc3 Ne7 {Flexible: it goes to f5 or g6.} 7. Qg4 O-O {Castle straight into it. Modern and good.} 8. Bd3 Nbc6 {Develop and wait.} 9. Qh5 Ng6 {Block.} 10. Nf3 Qc7 {Hit c3 and e5.}
+takeaway: ...Bxc3+, ...Ne7, ...0-0, ...Nbc6, ...Qc7.
+
+== theory: Classical Steinitz
+goal: Fight the big centre with pieces.
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 {Develop and attack e4.} 4. e5 Nfd7 {Get ready for ...c5.} 5. f4 c5 {Always.} 6. Nf3 Nc6 {Press.} 7. Be3 cxd4 {Open the diagonal.} 8. Nxd4 Bc5 {Active.} 9. Qd2 O-O 10. O-O-O a6 {Now ...b5 with an attack.} 
+takeaway: ...cxd4, ...Bc5, ...0-0, ...a6, ...b5.
+
+== theory: Tarrasch with ...c5
+goal: Get free piece play at the cost of nothing.
+1. e4 e6 2. d4 d5 3. Nd2 c5 {The most active reply.} 4. exd5 Qxd5 {Keep the pawns healthy.} 5. Ngf3 cxd4 6. Bc4 Qd6 {Stay flexible.} 7. O-O Nf6 {Develop.} 8. Nb3 Nc6 {Hold d4 for a moment.} 9. Nbxd4 Nxd4 {Trade.} 10. Nxd4 a6 {Stop Nb5 and prepare ...b5.} 
+takeaway: ...Qxd5-d6, ...Nf6, ...Nc6, ...a6, ...Qc7.
+
+== trap: The overloaded bishop on c3 #fork
+goal: Win pawns and the king's safety on the queenside.
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 {Fix the target on d4.} 7. cxd4 Nge7 {Heading for f5.} 8. Nc3 Nf5 {Third attacker on d4.} 9. Na4 {Chases the queen, but the edge is a bad place.} Qa5+ {Check.} 10. Bd2 Bb4 {Pin and pressure.} 11. Bc3 {Trying to hold it together.} b5 {Hit the knight.} 12. Nc5 {It jumps forward.} Bxc3+ {Remove the guard.} 13. bxc3 Qxc3+ {Win a pawn with check.} 14. Kf1 Nfxd4 {And another. White cannot castle.}
+takeaway: Knight on a4? Check on a5 and push ...b5.
+
+== theory: Early queen raid on g7
+goal: Use the open g-file against an early queen adventure.
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. Qg4 {Too early. There is no pawn on e5 to stop ...Nf6.} Nf6 {Develop with tempo.} 5. Qxg7 Rg8 {The queen has to run.} 6. Qh6 Rg6 {Chase it.} 7. Qe3 c5 {Open the centre while White's queen is misplaced.} 8. Bd2 Nc6 {Everything comes with a threat on d4.} 9. Bb5 Bd7 {You are ahead in development.}
+takeaway: Qg4 is only good when a pawn on e5 stops ...Nf6.
+
+== trap: Bishop leaves b2 #piece-trap
+goal: Punish the natural developing move Be3.
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Bd7 {Patience! Taking on d4 now would lose the queen to Bb5+.} 8. Be3 {It guards d4 and forgets b2.} Qxb2 {Safe this time.} 9. Nbd2 Nb4 {Attack the bishop on d3.} 10. Nb3 Qc3+ {Pull the king out.} 11. Ke2 Nxd3 {You have a pawn, the bishop pair and the safer king.}
+takeaway: When the c1 bishop moves, look at b2.

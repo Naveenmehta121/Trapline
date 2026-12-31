@@ -1,0 +1,39 @@
+title: Spanish for Black
+side: black
+eco: C60-C89
+level: Intermediate
+soundness: Sound
+summary: Face the Ruy Lopez with confidence. Two solid defences and the traps White forgets about.
+idea: The bishop on b3 can be caged by ...b5 and ...c4.
+idea: An early h3 by White can be met with ...h5.
+idea: The Berlin and the Marshall are your two serious weapons.
+
+== trap: Noah's Ark Trap #piece-trap
+goal: Cage the Spanish bishop with pawns.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 d6 5. d4 b5 {Hit it.} 6. Bb3 Nxd4 {Trade.} 7. Nxd4 exd4 8. Qxd4 {Natural, and losing.} c5 {Hit the queen.} 9. Qd5 {Threatens mate and the rook.} Be6 {Block with tempo.} 10. Qc6+ Bd7 {Again.} 11. Qd5 c4 {The bishop has no way out.}
+takeaway: Pawns on a6, b5, c4: the ark is closed.
+
+== trap: The Fishing Pole #mating-net
+goal: Offer a knight on g4 and open the h-file.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Ng4 {The Fishing Pole. The bait is out.} 5. h3 h5 {Leave it there.} 6. hxg4 {He bites.} hxg4 {The h-file is open.} 7. Ne1 Qh4 {Mate is threatened.} 8. f3 g3 {Take away the escape.} 9. Nd3 Qh1# {Mate.}
+takeaway: Queen on h4, pawn on g3, rook on h8. No defence.
+
+== trap: Mortimer Trap #fork
+goal: Set a trap in the quiet Berlin.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d3 Ne7 {A strange retreat that offers e5.} 5. Nxe5 {He takes.} c6 {The bishop is hit, and if it moves the knight is lost.} 6. Bc4 {The natural retreat.} Qa5+ {Fork.} 7. Nc3 Qxe5 {A piece for a pawn.} 
+takeaway: ...c6 then ...Qa5+. The same fork as in the Sicilian.
+
+== trap: Exchange Spanish h-file #mating-net
+goal: The fishing pole idea against the Exchange Variation.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 {Take with the d-pawn.} 5. O-O Bg4 {Pin.} 6. h3 h5 {Do not move the bishop.} 7. hxg4 {He takes.} hxg4 {The knight must move and the file is open.} 8. Nxe5 Qh4 {Mate on h1 is threatened.} 9. f4 g3 {Close the door.} 10. Nf3 Qh1#
+takeaway: ...h5 is the answer to h3 when your rook is still on h8.
+
+== theory: Berlin Defence
+goal: Reach the famous wall that beat Kasparov.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 {The Berlin.} 4. O-O Nxe4 {Take it.} 5. d4 Nd6 {Hit the bishop.} 6. Bxc6 dxc6 7. dxe5 Nf5 8. Qxd8+ Kxd8 {You cannot castle, but there are no queens.} 9. Nc3 Ke8 {A safe home.} 10. h3 h5 {Stop g4.} 11. Bf4 Be7 {You have the bishop pair and no weaknesses.}
+takeaway: King to e8, pawn to h5, bishops stay home. Very hard to beat.
+
+== theory: Marshall Attack
+goal: Give a pawn for a long kingside attack.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O {Hide your plan.} 8. c3 d5 {The Marshall.} 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 c6 {Support the knight. You have time instead of a pawn.} 12. d4 Bd6 {Gain a tempo.} 13. Re1 Qh4 {And another.} 14. g3 Qh3 {Next: ...Bg4, ...Rae8.} 15. Be3 Bg4 {All pieces attack.} 16. Qd3 Rae8
+takeaway: ...c6, ...Bd6, ...Qh4-h3, ...Bg4, ...Rae8.

@@ -1,0 +1,34 @@
+title: Queen's Gambit Declined
+side: black
+eco: D30-D69
+level: Beginner
+soundness: Sound
+summary: The most trusted answer to the Queen's Gambit. Solid as stone, and home to the Elephant Trap.
+idea: Hold d5, castle quickly, then free yourself with ...c5 or ...dxc4.
+idea: ...h6 and ...b6 solve the bishop on c8.
+idea: The pinned knight on f6 is not always pinned.
+
+== trap: The Elephant Trap #pin-break
+goal: Win a piece from the oldest pin in the book.
+1. d4 d5 2. c4 e6 {Support d5.} 3. Nc3 Nf6 4. Bg5 Nbd7 {Looks like it loses a pawn. It does not.} 5. cxd5 exd5 6. Nxd5 {He believes the f6 knight is pinned.} Nxd5 {It is not.} 7. Bxd8 Bb4+ {The point. White must give the queen back.} 8. Qd2 Bxd2+ 9. Kxd2 Kxd8 {Count: you are a piece up.}
+takeaway: ...Nbd7 sets the trap. ...Bb4+ springs it.
+
+== trap: Cambridge Springs fork #fork
+goal: Win a piece with the queen on a5.
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Nbd7 5. Nf3 c6 6. e3 Qa5 {The Cambridge Springs. Pressure on c3 and along the fifth rank.} 7. Nd2 {The standard defence.} dxc4 {Now the bishop on g5 is loose.} 8. Nxc4 {A natural recapture, and a blunder.} Qxg5 {Free bishop.} 9. h4 Qg6 {Step away, a piece up.}
+takeaway: Queen on a5 sees all the way to g5 once d5 is gone.
+
+== theory: Tartakower Variation
+goal: Solve the bishop problem with ...b6.
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 {Break the pin.} 5. e3 O-O 6. Nf3 h6 {Ask the bishop.} 7. Bh4 b6 {The bishop will come to b7 or e6.} 8. cxd5 Nxd5 {Trade pieces.} 9. Bxe7 Qxe7 10. Nxd5 exd5 {Hanging pawns may come, but your pieces are free.} 11. Rc1 Be6 {A better diagonal now.} 12. Qa4 c5 {The freeing break.}
+takeaway: ...h6, ...b6, trade, ...c5.
+
+== theory: Exchange Variation
+goal: Hold the structure and play on the kingside.
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 {The bishop on c8 is free now.} 5. Bg5 Be7 6. e3 c6 {Solid support.} 7. Bd3 Nbd7 8. Qc2 O-O 9. Nf3 Re8 {Control e4.} 10. O-O Nf8 {Protect h7 and head for g6 or e6.} 11. Rab1 a5 {Slow the minority attack.} 12. a3 Ng6 {Your play is on the kingside.}
+takeaway: ...Re8, ...Nf8, ...a5. Then use e4.
+
+== theory: Against the Catalan
+goal: Take on c4 and develop the queenside.
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 Be7 5. Bg2 O-O 6. O-O dxc4 {Take when he has castled.} 7. Qc2 a6 {Prepare ...b5.} 8. Qxc4 b5 {Gain time.} 9. Qc2 Bb7 {Oppose the big bishop.} 10. Bd2 Be4 {Hit the queen.} 11. Qc1 Bb7 {Ready to repeat, or to play ...Nbd7 and ...c5.}
+takeaway: ...dxc4, ...a6, ...b5, ...Bb7, ...c5.

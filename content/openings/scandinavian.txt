@@ -1,0 +1,29 @@
+title: Scandinavian Defence
+side: black
+eco: B01
+level: Beginner
+soundness: Sound
+summary: Meet 1.e4 with 1...d5 and take the game into your own territory on move one. Simple development, few surprises.
+idea: The queen goes to a5 and stays safe after ...c6.
+idea: Bishop to f5 or g4, then ...e6. Same skeleton as the Caro-Kann.
+idea: The gambit lines with ...Nf6 bring fast piece play.
+
+== theory: Main line 3...Qa5
+goal: Learn one set-up that works against nearly everything.
+1. e4 d5 {Attack e4 at once.} 2. exd5 Qxd5 3. Nc3 Qa5 {Off the d-file, with a small pin later.} 4. d4 Nf6 {Develop.} 5. Nf3 c6 {A back door for the queen.} 6. Bc4 Bf5 {Bishop out before ...e6.} 7. Bd2 e6 {Solid.} 8. Nd5 Qd8 {The queen returns. This is why you played ...c6.} 9. Nxf6+ Qxf6 {Good development.} 10. Qe2 Nd7 {Now castle long or play ...Bd6.}
+takeaway: ...Qa5, ...Nf6, ...c6, ...Bf5, ...e6. In that order.
+
+== theory: Knight f3 and castle long
+goal: Use an early pin and castle long with pressure on d4.
+1. e4 d5 2. exd5 Qxd5 3. Nf3 {White avoids the usual line.} Bg4 {Pin.} 4. Be2 Nc6 {Fast development.} 5. d4 O-O-O {Rook on d8 already. d4 is under fire.} 6. Be3 e5 {Blow up the centre.} 7. c4 Qa5+ {Check to gain a tempo.} 8. Bd2 Bb4 {Everything develops with threats.} 9. d5 Bxf3 {Remove a defender.} 10. Bxf3 Nd4 {A wonderful square.}
+takeaway: ...Bg4, ...Nc6, ...0-0-0, ...e5.
+
+== trap: Icelandic ambush #pin-break
+goal: Give a pawn for a dangerous e-file.
+1. e4 d5 2. exd5 Nf6 {The gambit way.} 3. c4 {White holds the pawn.} e6 {The Icelandic Gambit.} 4. dxe6 Bxe6 {Open lines.} 5. d4 Bb4+ {Check to disturb him.} 6. Bd2 Qe7 {Now a discovered check is in the air.} 7. Bxb4 {Greedy.} Qxb4+ {Take back with check.} 8. Qd2 Nc6 {Fast development beats a pawn.} 9. Qxb4 Nxb4 {The threat is ...Nc2+.} 10. Na3 O-O-O
+takeaway: Bishop on e6 and queen on e7 face the king. Every bishop move is a threat.
+
+== trap: Portuguese queen grab #piece-trap
+goal: Punish greedy pawn moves in the Portuguese.
+1. e4 d5 2. exd5 Nf6 3. d4 Bg4 {The Portuguese.} 4. f3 Bf5 {White's kingside is a bit loose now.} 5. g4 {Too much.} Bg6 {Just step back.} 6. c4 e6 {Open the centre.} 7. dxe6 Nc6 {Do not hurry. Develop first.} 8. exf7+ Bxf7 {Three pawns, no development. You are better.} 9. Be3 Bb4+ {Bring everything.} 10. Nc3 Qe7 
+takeaway: When White makes only pawn moves, open the centre.

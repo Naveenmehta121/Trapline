@@ -1,0 +1,54 @@
+title: Italian Game
+side: white
+eco: C50-C54
+level: Beginner
+soundness: Sound
+summary: The best first opening to learn. Your bishop stares at f7, you castle fast, and half of all beginner mistakes lose on the spot.
+idea: The f7 pawn is guarded only by the king. Every trap here is a different way of hitting it.
+idea: Play c3 and d4 to build a pawn centre with gain of time on the bishop on c5.
+idea: If nothing tactical is there, castle and play the slow d3 plan. You are never worse.
+
+== theory: Classical centre with c3 and d4
+goal: Build the big centre and leave Black with a target on d5.
+1. e4 {Claim the centre and open lines for the bishop and queen.} e5 2. Nf3 {Develop with a threat: the e5 pawn is attacked.} Nc6 3. Bc4 {The Italian bishop. It eyes f7, the weakest square in Black's camp.} Bc5 4. c3 {Prepares d4, so that a capture on d4 can be met with a pawn.} Nf6 5. d4 {Hit the bishop and take the centre.} exd4 6. cxd4 {Two pawns side by side on d4 and e4: that is what c3 was for.} Bb4+ 7. Bd2 {The solid reply. You block the check and offer a trade.} Bxd2+ 8. Nbxd2 {Recapture with a developing move. The knight also guards e4.} d5 {Black must strike now or be squashed.} 9. exd5 {Give up the big centre for quick, easy piece play.} Nxd5 10. Qb3 {Attack the knight on d5 and look through it at f7.} Nce7 11. O-O {King safe. Rooks come to e1 and d1 next.} O-O 12. Rfe1 {You own the open file. The d4 pawn is isolated but your pieces are more active.} c6
+takeaway: You trade the big centre for active pieces. Rooks belong on e1 and d1, knight on e5.
+
+== theory: The slow Italian with d3
+goal: Keep the tension, bring every piece to a good square, then break with d4.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 {Quiet and very popular at every level. e4 is solid and d4 can come later.} d6 6. O-O {King first.} O-O 7. Re1 {Support e4 and clear f1 for the knight's tour.} a6 8. Bb3 {Step back before Black plays ...Na5 or ...b5. The bishop is worth keeping.} Ba7 9. h3 {Stop the pin on g4.} h6 10. Nbd2 {The knight is heading for g3 by way of f1.} Re8 11. Nf1 {From here it goes to g3 or e3 and looks at f5.} Be6 12. Bc2 {Avoid the trade and prepare d4.} d5
+takeaway: The knight walks b1-d2-f1-g3. Then you play d4 when it suits you.
+
+== trap: Legal's Mate #legal-mate
+goal: Give up your queen and checkmate with three minor pieces.
+1. e4 e5 2. Nf3 d6 3. Bc4 {Develop and aim at f7.} Bg4 {Black pins the knight. Is it really pinned?} 4. Nc3 {A third piece out. Remember this knight: it gives the mate.} g6 5. Nxe5 {The knight moves anyway! If Black takes your queen, it is mate in two.} Bxd1 6. Bxf7+ {The king has exactly one square.} Ke7 7. Nd5# {Knight, knight and bishop cover every square.}
+takeaway: A pin against the queen is not absolute. If you have mate, the queen does not matter.
+
+== trap: Legal's trick, when Black declines #legal-mate
+goal: If Black sees the mate, you are still a clean pawn up.
+1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 dxe5 {Black takes the knight and leaves the queen alone.} 6. Qxg4 {You win the bishop back and keep the extra pawn, with a big lead in development.} Nf6 7. Qe2 {Step out of the attack. You are a pawn up with an easy game.} Bg7 8. d3 {Open the way for the last bishop.} O-O 9. O-O {A safe extra pawn.} Nc6 
+takeaway: Good traps cost nothing. Here the worst case is winning a pawn.
+
+== trap: Greco's Attack #king-hunt
+goal: Let Black grab a rook while you hunt the king.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 {Offer the e4 pawn for a lead in development.} Nxe4 8. O-O {Castling unpins the knight and threatens to win the piece back.} Nxc3 9. bxc3 Bxc3 {Greedy. Black wants the rook on a1.} 10. Qb3 {Hit the bishop and f7 at the same time.} Bxa1 11. Bxf7+ {Now the king cannot castle.} Kf8 12. Bg5 {Attack the queen and shut the king in.} Ne7 13. Ne5 {Threatens Qf3 with a mating attack.} Bxd4 14. Bg6 {A quiet killer. The queen now threatens mate on f7.} d5 15. Qf3+ {Switch to the open f-file.} Bf5 16. Bxf5 {Every piece is attacking.} Bxe5 17. Be6+ {A discovered check from the queen.} Bf6 18. Bxf6 {Tear away the last defender.} gxf6 19. Qxf6+ Ke8 20. Qf7# {First played by Gioachino Greco around 1620.}
+takeaway: A rook in the corner is worth less than three attacking pieces.
+
+== trap: The pawn steamroller #piece-trap
+goal: Punish the timid bishop retreat by pushing everyone out of the way.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb6 {Natural, but it gives you a free hand. Black needed the check on b4.} 7. d5 {Kick the first knight.} Ne7 8. e5 {Kick the second one.} Ng4 9. d6 {Kick the first one again, and rip open the king.} cxd6 10. exd6 Nc6 11. Qe2+ {Check first. Black can no longer castle.} Kf8 12. O-O {Your king is safe, his is stuck, and the pawn on d6 chokes everything.}
+takeaway: When your centre pawns can move with tempo, keep pushing.
+
+== trap: Damiano's disaster #king-hunt
+goal: Punish 2...f6, the worst way to defend e5.
+1. e4 e5 2. Nf3 f6 {It guards e5 but opens the diagonal to the king.} 3. Nxe5 {Sacrifice at once.} fxe5 4. Qh5+ {There is no good answer.} Ke7 {After 4...g6 you fork king and rook with Qxe5+.} 5. Qxe5+ Kf7 6. Bc4+ {Bring in the bishop with check.} d5 7. Bxd5+ {The bishop is immune.} Kg6 8. h4 {Threatens h5+ and mate.} h5 9. Bxb7 {The point: if ...Bxb7 then Qf5+ and mate on h6.} Bxb7 10. Qf5+ Kh6 11. d4+ {Discovered check from the bishop on c1.} g5 12. Qf7 {Mate on h5 cannot be stopped sensibly.}
+takeaway: Never move the f-pawn to defend e5. If they do, take on e5 first and think later.
+
+== trap: Philidor's cramped knight #f7-strike
+goal: Exploit the blocked bishop on c8 and win a piece on f7.
+1. e4 e5 2. Nf3 d6 3. Bc4 Nd7 {It blocks the bishop and takes a square from the queen.} 4. d4 {Open the centre while Black is tangled.} Be7 5. dxe5 {Force matters.} dxe5 6. Qd5 {Threatens mate on f7. The only defence is ugly.} Nh6 7. Bxh6 {Take the defender.} O-O {Black cannot take because of Qxf7 mate.} 8. Bc1 {Go home with an extra piece.} Nb6 9. Qxd8 {When you are ahead, trade queens.} Bxd8
+takeaway: Queen on d5 plus bishop on c4 is a standard battery against f7.
+
+== trap: Refuting the Blackburne Shilling #f7-strike
+goal: Do not bite on e5. Take the knight, then win the loose bishop.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 {A bluff. Black hopes for 4.Nxe5 Qg5, which is awful for you.} 4. Nxd4 {Simple and strong.} exd4 5. O-O {Black has moved one piece twice and has nothing developed.} Bc5 {It protects d4 but stands loose.} 6. Bxf7+ {Pull the king out.} Kxf7 7. Qh5+ {Fork the king and the bishop on c5.} g6 8. Qxc5 {You win a pawn and the black king cannot castle.} d6 9. Qxd4 {And another pawn, hitting the rook on h8.}
+takeaway: When a move looks like a gift, look for the simple capture. Then hunt loose pieces.

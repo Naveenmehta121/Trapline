@@ -1,0 +1,29 @@
+title: Beat the Dutch
+side: white
+eco: A80-A83
+level: Beginner
+soundness: Sound
+summary: The Dutch weakens Black's king on move one. These lines make him feel it.
+idea: The h5-e8 diagonal is open from the first move.
+idea: Bishop to g5 provokes pawn moves that weaken the king.
+idea: e4 breaks open the centre before Black castles.
+
+== trap: The Hopton queen sacrifice #king-hunt
+goal: Sacrifice the queen on h5 and mate with a bishop.
+1. d4 f5 2. Bg5 {The Hopton Attack. It invites ...h6 and ...g5.} h6 3. Bh4 g5 4. Bg3 {The bishop looks trapped soon.} f4 {Black thinks he wins it.} 5. e3 {Open the queen's diagonal. Mate on h5 is threatened.} h5 6. Bd3 {Now g6 is the target.} Rh6 {It guards g6, but not for long.} 7. Qxh5+ {Remove the guard.} Rxh5 8. Bg6#
+takeaway: Pawns on f4, g5 and h5 leave the king naked. Look for checks on h5 and g6.
+
+== theory: Hopton Attack main line
+goal: Damage the pawns and play a healthy game.
+1. d4 f5 2. Bg5 g6 {The solid reply.} 3. Nc3 {Threaten e4.} d5 4. e3 {Quiet and strong.} Bg7 5. h4 {Start the attack early.} c6 6. Bd3 {Develop.} Be6 7. Nf3 {Aim for e5 and g5.} Nd7 8. Qe2 {Prepare to castle long.} Ngf6 9. O-O-O
+takeaway: Nc3, e3, h4, castle long.
+
+== theory: Staunton Gambit
+goal: Open the centre and get fast development for a pawn.
+1. d4 f5 2. e4 {Hit f5 at once.} fxe4 3. Nc3 {Attack e4.} Nf6 4. Bg5 {Pin the defender.} Nc6 {The best reply.} 5. d5 {Chase it.} Ne5 6. Qd4 {Attack e5 and e4.} Nf7 7. Bxf6 {Take the defender of e4.} exf6 8. Nxe4 {The pawn is back and you are ahead in development.} Be7 9. O-O-O {A strong set-up.}
+takeaway: Bg5 and Qd4 win the pawn back.
+
+== trap: Staunton, clinging to the pawn #king-hunt
+goal: Punish ...d5 and win the pawn back with interest.
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 d5 {Holding on. It weakens the king.} 5. Bxf6 {Remove the knight.} exf6 6. Qh5+ {The open diagonal.} g6 7. Qxd5 {One pawn back.} Qe7 8. Qxe4 {And another. You are a pawn up.} Nc6 9. O-O-O {Safe king, extra pawn, better structure.}
+takeaway: Trade on f6, then check on h5.

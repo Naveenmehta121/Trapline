@@ -1,0 +1,39 @@
+title: Evans Gambit
+side: white
+eco: C51-C52
+level: Intermediate
+soundness: Sound
+summary: The attacking Italian. One wing pawn buys a big centre, open diagonals and a week of headaches for Black.
+idea: b4 pulls the bishop away, so c3 and d4 come with tempo.
+idea: The a3-f8 diagonal is yours. A bishop on a3 stops Black from castling.
+idea: Queen to b3 hits f7 and supports everything.
+
+== theory: Accepted with 5...Ba5
+goal: Get the full centre and win the pawn back.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 {A wing pawn for the centre.} Bxb4 5. c3 {With tempo.} Ba5 6. d4 {The whole point.} d6 7. Qb3 {Hit f7.} Qd7 {Best. It looks clumsy but holds.} 8. dxe5 {Open the d-file.} Bb6 9. Nbd2 {Simple development.} Na5 10. Qc2 {Keep the queen flexible.} Nxc4 11. Nxc4 {You have space and quick development.}
+takeaway: b4, c3, d4, Qb3. Four moves with a threat behind each.
+
+== theory: Accepted with 5...Be7
+goal: Follow the line Kasparov used to beat Anand in 1995.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Be7 {The modern retreat.} 6. d4 Na5 7. Be2 {Kasparov's idea. Keep the bishop.} exd4 8. Qxd4 {The queen eyes g7.} Nf6 9. e5 {Chase.} Nc6 10. Qh4 {Swing across.} Nd5 11. Qg3 {Attack g7. Black has to weaken the king.} g6 12. O-O {You have great pressure for one pawn.}
+takeaway: Be2, Qxd4, e5, Qh4, Qg3. The queen lives on the kingside.
+
+== theory: Declined with ...Bb6
+goal: Gain queenside space for free.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bb6 {Declined. You keep the pawn and gain space.} 5. a4 {Threaten to trap the bishop with a5.} a6 6. Nc3 {Head for d5.} Nf6 7. Nd5 {Trade off a good defender or take the bishop.} Nxd5 8. exd5 Nd4 9. a5 {Push it back.} Ba7 10. d6 {A sharp pawn thrust that ruins Black's development.}
+takeaway: a4 and Nd5 punish the retreat.
+
+== theory: The compromised defence
+goal: Three pawns down and Black cannot breathe.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O {Castle and let him eat.} dxc3 {A third pawn. Greedy.} 8. Qb3 {Hit f7.} Qf6 9. e5 {Push the queen around.} Qg6 10. Nxc3 {All your pieces are out.} Nge7 11. Ba3 {Pin down the dark squares.} O-O {Black gets castled, but stays tied up.} 12. Rad1 {Every piece is active. Nd5 and Bd3 come next.}
+takeaway: Bishop on a3 and rook on d1. Black has pawns but no moves.
+
+== trap: Bishop on c5 falls #f7-strike
+goal: The d5 fork again, in Evans clothes.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 {The bishop goes back to a loose square.} 6. d4 exd4 7. O-O {Tempt him.} dxc3 {He takes it.} 8. Bxf7+ {Pull out the king.} Kxf7 9. Qd5+ {Fork king and bishop.} Kf8 10. Qxc5+ {The king cannot castle and your attack rolls on.} d6 11. Qxc3 {You take the pawn back as well.}
+takeaway: Loose bishop on c5, open d5: Bxf7+ and Qd5+.
+
+== trap: Natural knight, lost king #f7-strike
+goal: Exploit 7...Nf6 with the bishop on a3.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O Nf6 {Developing, but the king is stuck now.} 8. Ba3 {No castling.} d6 9. e5 {Tear open the e-file.} dxe5 {He should have moved the knight.} 10. Qb3 {f7 is hit and cannot be held by castling.} Qd7 11. Re1 {Aim at the king.} e4 12. Ng5 {More on f7 and e4.} Ne5 13. Nxe4 {The centre is gone and the king is still on e8.}
+takeaway: When Black cannot castle, open the e-file with e5.

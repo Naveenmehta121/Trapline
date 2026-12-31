@@ -1,0 +1,29 @@
+title: King's Indian Defence
+side: black
+eco: E60-E99
+level: Intermediate
+soundness: Sound
+summary: Give White the centre, then attack the king with pawns. The favourite weapon of Fischer and Kasparov against 1.d4.
+idea: Same first moves against almost everything: ...Nf6, ...g6, ...Bg7, ...d6, ...0-0.
+idea: Play ...e5. When White closes with d5, push ...f5.
+idea: The bishop on g7 becomes a tactical weapon when e5 opens.
+
+== theory: Classical Mar del Plata
+goal: Learn the pawn storm that has mated grandmasters.
+1. d4 Nf6 2. c4 g6 {Prepare the fianchetto.} 3. Nc3 Bg7 4. e4 d6 {Now stop e5.} 5. Nf3 O-O {King safe.} 6. Be2 e5 {The break.} 7. O-O Nc6 {Ask White to decide.} 8. d5 Ne7 {Head for the kingside.} 9. Ne1 Nd7 {Clear the f-pawn.} 10. Be3 f5 {Go.} 11. f3 f4 {Lock and gain a tempo.} 12. Bf2 g5 {Next: ...h5, ...g4, ...Rf6-g6.} 13. Nd3 Ng6 {Room for the rook on f7.}
+takeaway: ...Nd7, ...f5, ...f4, ...g5, ...Ng6, ...h5, ...g4. Learn it as one phrase.
+
+== theory: Against the Sämisch
+goal: Offer a pawn for the long diagonal.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Be3 c5 {A strong pawn offer.} 7. dxc5 dxc5 {Open the d-file.} 8. Qxd8 Rxd8 9. Bxc5 Nc6 {Your bishop on g7 rules the board.} 10. Ba3 a5 {Prepare ...Nb4.} 11. Rd1 Be6 {Full compensation and easy moves.}
+takeaway: Against f3, play ...c5. A pawn for the dark squares.
+
+== trap: The Exchange Variation trick #long-diagonal
+goal: Win the pawn back with interest.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. dxe5 {White wants a boring game.} dxe5 8. Qxd8 Rxd8 9. Nxe5 {A free pawn?} Nxe4 {No. The bishop on g7 wakes up.} 10. Nxe4 Bxe5 {Material is level, and you have the better bishop.} 11. O-O Nc6 {Head for d4.} 12. Bg5 Re8 {Step aside. Your pieces are the active ones.}
+takeaway: In the Exchange, ...Nxe4 is the answer to Nxe5.
+
+== trap: Four Pawns overreach #long-diagonal
+goal: Break the giant centre with one queen move.
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 {The Four Pawns Attack.} c5 {Strike at once.} 6. dxc5 {He takes.} Qa5 {Pin the knight and threaten e4.} 7. cxd6 {Greedy.} Nxe4 {The centre explodes.} 8. dxe7 Bxc3+ {Take with check.} 9. bxc3 Qxc3+ {King and rook are forked.} 10. Ke2 Nc6 {Develop. The white king has no shelter.}
+takeaway: ...c5 and ...Qa5 is the cure for a big centre.

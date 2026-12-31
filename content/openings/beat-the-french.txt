@@ -1,0 +1,44 @@
+title: Beat the French
+side: white
+eco: C00-C19
+level: Intermediate
+soundness: Sound
+summary: Keep the French locked up. Take space with e5, defend d4, and catch the queen that comes looking for pawns.
+idea: Your e5 pawn cramps the kingside. That is where you attack.
+idea: d4 is Black's target. Know when it is poisoned.
+idea: Bishop on d3 plus knight on f3 always hint at Bxh7+.
+
+== theory: Advance with a3
+goal: Gain queenside space and hold the centre.
+1. e4 e6 2. d4 d5 3. e5 {Space, and a bad bishop for Black.} c5 {He attacks the base of the chain.} 4. c3 {Support it.} Nc6 5. Nf3 Qb6 {More pressure on d4 and b2.} 6. a3 {Prepare b4.} Nh6 7. b4 {Take space with tempo.} cxd4 8. cxd4 {The c-file opens but you control it.} Nf5 9. Bb2 {Protect d4 again.} Bd7 10. g4 {Chase the knight.} Nfe7 11. Nc3 {More space on both sides.}
+takeaway: a3, b4, Bb2, Nc3. Everything protects d4.
+
+== trap: The poisoned d4 pawn #discovered-attack
+goal: Win the queen with a discovered attack.
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 {Leave d4 underdefended on purpose.} cxd4 7. cxd4 Nxd4 {He counts two attackers against one defender.} 8. Nxd4 Qxd4 9. Bb5+ {Check, and the queen is attacked by yours.} Bd7 10. Bxd7+ {Take with check first. The queen will not run away.} Kxd7 11. Qxd4 {Queen for a bishop.}
+takeaway: Bishop on d3 in front of the queen on d1: d4 is poisoned until Black plays ...Bd7.
+
+== theory: Milner-Barry Gambit
+goal: Give the pawn for real and attack.
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Bd7 {Now the threat on d4 is real.} 8. O-O {Give it.} Nxd4 9. Nxd4 Qxd4 10. Nc3 {Lead in development for one pawn. Nb5 is a threat.} a6 {The best move.} 11. Qe2 {Protect e5 and clear the d-file.} Ne7 12. Kh1 {Prepare f4.} Nc6 13. f4 {You have space and time for the pawn.}
+takeaway: 10.Nc3, Qe2, Kh1, f4. Black must defend for a long time.
+
+== trap: One pawn too many #king-hunt
+goal: Punish the queen for taking on e5 as well.
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Bd7 8. O-O Nxd4 9. Nxd4 Qxd4 10. Nc3 Qxe5 {A second pawn.} 11. Re1 {Gain time.} Qd6 {Natural, and wrong.} 12. Nb5 {Hit the queen again.} Bxb5 13. Bxb5+ {The king loses castling.} Kd8 14. Bd2 {Ba5+ is coming. Two pawns mean nothing here.}
+takeaway: Every queen move by Black is a free move for you.
+
+== theory: The Winawer poisoned pawn
+goal: Grab g7 with the queen and use the bishops.
+1. e4 e6 2. d4 d5 3. Nc3 {Protect e4.} Bb4 {The Winawer. It pins the knight.} 4. e5 c5 5. a3 {Ask the bishop.} Bxc3+ 6. bxc3 {You have the bishop pair and dark squares.} Ne7 7. Qg4 {There is no dark bishop to guard g7.} Qc7 8. Qxg7 {Take it.} Rg8 9. Qxh7 {And another.} cxd4 10. Ne2 {Protect c3.} Nbc6 11. f4 {Protect e5.} dxc3 12. Qd3 {Come home. The h-pawn can now run.}
+takeaway: You run the h-pawn, Black attacks the centre. Bring the queen back in time.
+
+== trap: Alekhine-Chatard Attack #king-hunt
+goal: Open the h-file with a pawn sacrifice.
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Be7 5. e5 Nfd7 6. h4 {Offer the pawn.} Bxg5 {Taking is risky.} 7. hxg5 Qxg5 8. Nh3 {Hit the queen.} Qe7 9. Qg4 {Hit g7. The h-file is yours.} g6 10. Ng5 {Aim at h7.} h6 {A natural kick. The h-pawn is now a target.} 11. Bd3 {Leave the knight. If ...hxg5 then Rxh8+.} Kd8 12. O-O-O {All your pieces attack, his are asleep.}
+takeaway: One pawn for the h-file and three tempi.
+
+== trap: The French Greek Gift #king-hunt
+goal: The classic Bxh7+ against the Winawer.
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 Ne7 5. Nf3 O-O {Castling into it.} 6. Bd3 {Aim at h7.} c5 {The usual break, but he had no time.} 7. Bxh7+ {The Greek Gift.} Kxh7 8. Ng5+ {The follow-up is always the knight.} Kg6 {If 8...Kg8 then 9.Qh5 is decisive.} 9. h4 {Threatens h5+.} cxd4 10. Qg4 {A discovered attack is ready.} Nf5 11. h5+ {Drive him on.} Kh6 12. Nxf7+ {Double check. The queen falls.} Kh7 13. Nxd8
+takeaway: Pawn on e5, bishop on d3, knight on f3, no defender on f6: sacrifice.

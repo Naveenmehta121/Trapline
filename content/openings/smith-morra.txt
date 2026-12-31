@@ -1,0 +1,44 @@
+title: Smith-Morra Gambit
+side: white
+eco: B21
+level: Beginner
+soundness: Playable
+summary: The fun way to beat the Sicilian. One pawn gives you two open files and a set of traps that Sicilian players hit every day.
+idea: Bishop on c4, queen on e2, rooks on d1 and c1. Same set-up every time.
+idea: The push e5 is the tactical trigger. Always check it.
+idea: Knight to d5 or b5 works because of the open c- and d-files.
+
+== theory: The standard set-up
+goal: Learn the piece placement that works against almost everything.
+1. e4 c5 2. d4 {Open the game.} cxd4 3. c3 {The gambit.} dxc3 4. Nxc3 {One pawn for fast development.} Nc6 5. Nf3 d6 6. Bc4 {The attacking square.} e6 7. O-O {Castle.} Nf6 8. Qe2 {Clear d1 for the rook.} Be7 9. Rd1 {Face the black queen. e5 is a threat.} e5 {Black stops it but weakens d5.} 10. h3 {No pin on g4.} O-O 11. Be3 {Rook to c1 comes next and all your pieces are perfect.}
+takeaway: Bc4, 0-0, Qe2, Rd1, Be3, Rac1. Learn it once.
+
+== theory: Declined with ...Nf6
+goal: Get a good version of the Alapin.
+1. e4 c5 2. d4 cxd4 3. c3 Nf6 {The main way to decline.} 4. e5 {Chase the knight.} Nd5 5. Nf3 {Develop before taking on d4.} Nc6 6. cxd4 {Now take. You have the centre.} d6 7. Bc4 {Hit the knight.} Nb6 8. Bb5 {Pin instead of retreating.} dxe5 9. Nxe5 {Pressure on c6.} Bd7 10. Nxd7 {Take the bishop pair.} Qxd7 11. Nc3 {An easy, open game.}
+takeaway: e5, Nf3, cxd4, Bc4, Bb5.
+
+== trap: The e5 bomb #deflection
+goal: Win the queen with e5 and a bishop sacrifice on f7.
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 d6 5. Bc4 Nf6 {Natural, and already a mistake.} 6. e5 {Open the d-file.} dxe5 {Loses at once.} 7. Bxf7+ {Drag the king off the queen.} Kxf7 8. Qxd8 {The queen is yours.}
+takeaway: Queens facing each other on the d-file: Bxf7+ wins the queen.
+
+== trap: The e5 bomb with knights out #deflection
+goal: The same trick after 5...d6 and 6...Nf6.
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 Nf6 {Black needed 6...e6 or 6...a6.} 7. e5 {Boom.} Nxe5 {Taking with the knight looks safe.} 8. Nxe5 dxe5 9. Bxf7+ {Same trick.} Kxf7 10. Qxd8 {Queen for two pieces.}
+takeaway: Before ...e6 is played, always look at e5.
+
+== trap: The e5 bomb, king takes #fork
+goal: Win a rook when Black recaptures with the king.
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 Nf6 7. e5 dxe5 {The better capture.} 8. Qxd8+ {Now trade queens.} Kxd8 {Taking with the knight was necessary.} 9. Ng5 {f7 is hit twice.} e6 {It blocks the bishop, but not the knight.} 10. Nxf7+ {Fork king and rook.} Ke8 11. Nxh8 {The rook is yours.} Bd7 12. Bd3 {Hit h7 and help the knight get out.}
+takeaway: King on d8 means Ng5 and Nxf7+.
+
+== theory: The e5 push, best defence
+goal: Keep the pressure without queens.
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 Nf6 7. e5 dxe5 8. Qxd8+ Nxd8 {Best.} 9. Nb5 {Threat on c7.} Rb8 10. Nxe5 {Threatens Nc7 mate.} e6 11. O-O {Your pieces are out, his are not.} Bc5 12. b4 {Gain more time.} Be7 13. Nxa7 {The pawn is back.}
+takeaway: No queens, still an attack.
+
+== theory: Dodging the Siberian Trap
+goal: Meet ...Qc7 and ...Nf6 without walking into mate on h2.
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 e6 6. Bc4 Qc7 {Warning sign. Black dreams of ...Ng4 and ...Nd4.} 7. O-O Nf6 8. Nb5 {Hit the queen instead of playing 8.Qe2.} Qb8 9. e5 {Sacrifice a second pawn to open lines.} Nxe5 10. Nxe5 Qxe5 11. Re1 {Every move is a threat.} Qb8 12. Qd4 {The queen dominates and Black is stuck.}
+takeaway: Queen on c7 and knight on f6? Play Nb5, not Qe2.

@@ -1,0 +1,29 @@
+title: Survival Kit for Black
+side: black
+eco: C20-C23
+level: Beginner
+soundness: Sound
+summary: Four-move checkmates end here. Learn to meet early queen attacks and turn them into free wins.
+idea: Develop with tempo. Every hit on the queen is a free move.
+idea: ...g6 and ...Nf6 answer nearly every early queen attack.
+idea: Then jump to d4 and hit c2.
+
+== trap: Scholar's Mate refuted #fork
+goal: Stop mate, chase the queen, win a rook.
+1. e4 e5 2. Bc4 Nc6 {Protect e5 first.} 3. Qh5 {Threat: mate on f7.} g6 {Block and hit the queen.} 4. Qf3 {Threat again.} Nf6 {Block and develop.} 5. Qb3 {A third try on f7.} Nd4 {Counterattack: queen and c2.} 6. Bxf7+ Ke7 {Perfectly safe.} 7. Qc4 b5 {Now the queen has to leave the bishop.} 
+takeaway: ...g6, ...Nf6, ...Nd4. Three moves and White is losing.
+
+== theory: The Wayward Queen
+goal: Meet 2.Qh5 with calm development.
+1. e4 e5 2. Qh5 {Attacks e5.} Nc6 {Protect it.} 3. Bc4 {Threatens mate.} g6 {Stop it.} 4. Qf3 Nf6 {Stop it again.} 5. Ne2 Bg7 {Develop.} 6. d3 d6 {Open the bishop.} 7. Bg5 h6 {Ask it to go.} 8. Bxf6 Qxf6 {Trade queens or keep the bishop pair. You are better.} 9. Qxf6 Bxf6
+takeaway: Do not try to trap the queen. Just develop and hit it.
+
+== trap: Fool's Mate #mating-net
+goal: The shortest checkmate in chess.
+1. f3 {A weakening move.} e5 {Take the centre and open the queen.} 2. g4 {A disaster.} Qh4# {Nothing can block.}
+takeaway: Do not touch the f- and g-pawns early. If he does, look at h4.
+
+== trap: Early queen gets caught #queen-trap
+goal: Win time, then the queen.
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4 {Trying to chase the knight.} Nd4 {Hit the queen instead.} 6. Qd1 d5 {Open everything.} 7. exd5 Bxg4 {Win the pawn with an attack on the queen.} 8. f3 Ne4 {The attack plays itself. ...Qh4+ is coming.} 
+takeaway: Pawn pushes with an early queen leave holes. Jump into them.

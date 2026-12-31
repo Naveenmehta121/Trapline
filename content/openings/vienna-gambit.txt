@@ -1,0 +1,54 @@
+title: Vienna Game & Gambit
+side: white
+eco: C25-C29
+level: Beginner
+soundness: Sound
+summary: A King's Gambit with the safety on. One knight move first, then f4, and Black's most natural reply already loses ground.
+idea: Nc3 guards e4, so f4 comes without the risks of the King's Gambit.
+idea: If Black takes on f4, push e5 and the knight has to go home.
+idea: With Bc4 instead of f4, watch for Qg4 and Qh5 raids.
+
+== theory: Vienna Gambit main line
+goal: Reach a healthy middlegame against the best defence, 3...d5.
+1. e4 e5 2. Nc3 {Guard e4 and keep the f-pawn free.} Nf6 3. f4 {The Vienna Gambit.} d5 {The best answer. Hit back in the centre.} 4. fxe5 {Open the f-file.} Nxe4 5. Nf3 {Develop and stop ...Qh4+.} Be7 6. Qe2 {Challenge the knight on e4.} Nxc3 7. dxc3 {Take towards the bishop. You will castle long.} O-O 8. Bf4 {Develop and protect e5.} c5 9. O-O-O {Opposite sides. Your attack with h4 and g4 is easy to play.}
+takeaway: Against 3...d5: take on e5, Nf3, Qe2, castle long, attack.
+
+== theory: The knight goes home
+goal: Meet 3...exf4 by gaining time and taking the whole centre.
+1. e4 e5 2. Nc3 Nf6 3. f4 exf4 {Most people take. It already costs time.} 4. e5 {Hit the knight. No square in the centre is safe.} Ng8 {Back home. Black has made no progress at all.} 5. Nf3 {Stop ...Qh4+ and develop.} d6 6. d4 {Take the whole centre.} dxe5 7. Qe2 {Pin the pawn on e5 instead of rushing.} Be7 8. Qxe5 {Hit g7 and f4 at the same time.} Nf6 9. Bxf4 {Everything is developed and c7 is hanging.} c6 10. O-O-O {A big lead in development for free.}
+takeaway: After ...exf4, always e5. The knight has nowhere to go.
+
+== trap: Holding f4 with ...g5 #piece-trap
+goal: Overrun Black when he spends more time on the pawn.
+1. e4 e5 2. Nc3 Nf6 3. f4 exf4 4. e5 Ng8 5. Nf3 g5 {King's Gambit habits. Here Black is far behind.} 6. d4 {Take the centre first.} d5 7. h4 {Now hit the chain.} g4 8. Ng1 {A funny retreat. The knight comes back to f4.} Bh6 9. Nge2 {Attack f4.} f3 10. Nf4 {A dream square. d5 and h5 are both weak.}
+takeaway: Centre first, then h4, then the knight lands on f4.
+
+== trap: The e-file ambush #discovered-attack
+goal: Meet 4...Qe7 by lining up your own queen.
+1. e4 e5 2. Nc3 Nf6 3. f4 exf4 4. e5 Qe7 {Black pins the e-pawn to save the knight.} 5. Qe2 {Unpin. The knight must move after all.} Ng8 6. Nf3 {Nd5 is coming, hitting queen and c7.} d6 7. Nd5 {Fork threat.} Qd8 8. exd6+ {Discovered check from your queen.} Be7 9. Nxc7+ {The d6 pawn protects the knight.} Kf8 10. dxe7+ {Take with check.} Nxe7 11. Nxa8 {A rook and a pawn up.}
+takeaway: Qe2 answers ...Qe7 every time. Then Nd5 and exd6+ come by themselves.
+
+== trap: Knight to c6 gets run over #piece-trap
+goal: Win space and time against 3...Nc6.
+1. e4 e5 2. Nc3 Nf6 3. f4 Nc6 {Looks natural but does nothing about the centre.} 4. fxe5 {Take.} Nxe5 5. d4 {Kick the first knight.} Nc6 6. e5 {Kick the second one.} Ng8 7. Nf3 {Both knights are at home and you own the board.} d6 8. Bb5 {Pin and develop.} dxe5 9. Nxe5 {Attack c6 twice.} Nge7 10. O-O {f7 is next. Black is close to lost.}
+takeaway: Two pawns abreast that hit two knights are worth a lot.
+
+== trap: The d4 push #piece-trap
+goal: Leave the knight hanging and come out a pawn up.
+1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 d4 {Tricky. Black attacks your knight instead of saving his.} 5. exf6 {Take his first.} dxc3 6. bxc3 {Be calm. 6.fxg7 runs into the nasty check on h4.} Qxf6 7. Nf3 {Develop and stop ...Qh4+.} Bg4 8. Bc4 {Eye f7.} Nd7 9. d4 {An extra pawn and a huge centre.}
+takeaway: In a mutual capture race, do not get greedy. Watch the h4 check.
+
+== trap: Hidden mate on f7 #f7-strike
+goal: Mate in five after a natural-looking capture.
+1. e4 e5 2. Nc3 Nf6 3. Bc4 {The quieter Vienna, with its own trick.} Nxe4 {Playable, if Black knows what comes next.} 4. Qh5 {Threatens mate on f7 and hits e5.} Nxc3 {Grabs a knight and misses mate. Black had to play 4...Nd6.} 5. Qxf7# {Scholar's mate with interest.}
+takeaway: Do not take back on e4 at once. Qh5 is stronger.
+
+== trap: Queen to g4 surprise #king-hunt
+goal: Attack g7 early and punish the queen's counterattack on f2.
+1. e4 e5 2. Nc3 Nc6 3. Bc4 Bc5 4. Qg4 {Out early on purpose: g7 is unprotected.} Qf6 {Defends g7 and attacks f2. It loses.} 5. Nd5 {Hit the queen and c7. Let him take on f2.} Qxf2+ 6. Kd1 {The king is quite safe here. Count Black's hanging pieces.} Kf8 7. Nh3 {The queen is being hunted.} Qd4 8. d3 {Open the bishop and guard e4. c7, g7 and the queen are all in trouble.} d6 9. Qf3 {Mate threats on f7 with the queen out of play.}
+takeaway: Queen to g4 is safe when Black has no knight on f6 to hit it.
+
+== theory: Frankenstein-Dracula
+goal: Learn the safe route through the wildest line in the Vienna.
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nxe4 4. Qh5 Nd6 {The only move.} 5. Bb3 {Keep the bishop. 5.Qxe5+ is calmer but less fun.} Nc6 6. Nb5 {Go for c7.} g6 7. Qf3 {Threaten mate again.} f5 8. Qd5 {And again.} Qe7 9. Nxc7+ Kd8 10. Nxa8 {You are a rook up. Black gets a real attack for it.} b6 11. d3 {Develop. Your next moves are Bd2 or Bg5, then castle long.} Bb7 12. h4 {The best plan. It stops ...g5 ideas and prepares Bg5.}
+takeaway: You are a rook ahead. Give some back if it stops the attack.

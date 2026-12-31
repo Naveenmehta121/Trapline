@@ -1,0 +1,49 @@
+title: King's Gambit
+side: white
+eco: C30-C39
+level: Intermediate
+soundness: Playable
+summary: The romantic opening. You give the f-pawn for open lines and a fast attack. Fun, sharp, and still full of poison under 2000.
+idea: Nf3 comes first. It stops the check on h4.
+idea: The f-file is your motorway. Castle and use it.
+idea: Black's ...g5 holds the pawn. Break it with h4.
+
+== theory: Kieseritzky Gambit
+goal: Break up the pawn chain with h4 and win the f4 pawn back.
+1. e4 e5 2. f4 {Offer a pawn to open the f-file.} exf4 3. Nf3 {Stop ...Qh4+.} g5 {Protect the extra pawn.} 4. h4 {Hit the chain before ...Bg7 and ...h6.} g4 5. Ne5 {Active, and eyeing g4 and f7.} Nf6 6. Bc4 {Point at f7.} d5 7. exd5 Bd6 8. d4 {Support the knight and attack f4.} Nh5 9. O-O {The rook joins in.} Qxh4 10. Qe1 {Offer a queen trade. You have full play for the pawn.} Qxe1 11. Rxe1 {The e-file is yours and Black's king is still in the centre.}
+takeaway: h4 at once, then Ne5, Bc4, d4.
+
+== theory: Modern Defence with ...d5
+goal: Play a normal, active position against the solid defence.
+1. e4 e5 2. f4 exf4 3. Nf3 d5 {The calm way: return the pawn for easy development.} 4. exd5 Nf6 5. Bc4 {Protect d5 and develop.} Nxd5 6. O-O {King safe, rook on the f-file.} Be7 7. Bxd5 {Trade to win time.} Qxd5 8. Nc3 {Gain a tempo on the queen.} Qd8 9. d4 {The f4 pawn will fall and you have the centre.} O-O 10. Bxf4 {Material is level and you are ahead in development.}
+takeaway: Trade on d5, then Nc3 with tempo, then collect f4.
+
+== theory: Declined with ...Bc5
+goal: Develop naturally and chase the strong bishop.
+1. e4 e5 2. f4 Bc5 {Declined. Note that 3.fxe5 loses to 3...Qh4+.} 3. Nf3 {Now f4xe5 is a real threat.} d6 4. Nc3 Nf6 5. Bc4 Nc6 6. d3 {Solid. The one problem is the bishop on c5.} Bg4 7. Na4 {Go and trade it.} Bb6 8. Nxb6 {The bishop pair is yours and castling is now possible.} axb6 9. O-O {Your king is safe and the f-file will open.}
+takeaway: The bishop on c5 stops you castling. Na4 fixes that.
+
+== theory: Falkbeer Counter-Gambit
+goal: Meet 2...d5 with simple moves and keep a pawn.
+1. e4 e5 2. f4 d5 {Black gives a pawn instead of taking one.} 3. exd5 e4 {It cramps you, so remove it.} 4. d3 {Attack the wedge.} Nf6 5. dxe4 Nxe4 6. Nf3 {Cover h4.} Bc5 7. Qe2 {Pressure the pinned knight on e4.} Bf5 8. Nc3 {Attack it again.} Qe7 9. Be3 {Block, develop, and offer the trade.} Bxe3 10. Qxe3 {A pawn up.} Nxc3 11. Qxe7+ {Trade queens and enjoy the ending.} Kxe7 12. bxc3
+takeaway: d3 and Qe2 defuse the Falkbeer.
+
+== trap: Punishing 2...f6 #king-hunt
+goal: Hunt the king down the board after a feeble defence.
+1. e4 e5 2. f4 f6 {Defending with the f-pawn is a well-known crime.} 3. fxe5 {Open the diagonal.} fxe5 4. Qh5+ {Again this check.} Ke7 {4...g6 loses the rook to Qxe5+.} 5. Qxe5+ Kf7 6. Bc4+ {Join in with check.} d5 7. Bxd5+ Kg6 8. Qg3+ {Keep checking. Black will lose the queen or be mated.} Qg5 9. Bf7+ {A beautiful little deflection of the king.} Kxf7 10. Qxg5 {The queen drops.}
+takeaway: King on e7 or f7 with the light squares open means keep checking.
+
+== trap: Muzio Gambit #f7-strike
+goal: Give a whole knight for the open f-file.
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Bc4 {Allow the knight to be hit.} g4 5. O-O {The Muzio. Castle and leave the knight.} gxf3 6. Qxf3 {Queen, rook and bishop all look at f7.} Bh6 {It protects f4 but the king has no cover.} 7. d4 {Open the last bishop and hit f4 again.} Nc6 8. Bxf7+ {Open the king first.} Kxf7 9. Bxf4 {Crash through on the f-file.} Bxf4 10. Qxf4+ {Three open lines, one lonely king.} Nf6 11. Nc3 {Bring the last piece. e5 is coming.} d6 12. Rad1 {Two pieces down on paper, better on the board.}
+takeaway: A piece or two for total control of the f-file. Never slow down.
+
+== trap: Propping up g5 with ...f6 #king-hunt
+goal: Sacrifice on g5 and win the rook.
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 f6 {It protects g5 and opens the king's diagonal.} 5. Nxg5 {Of course.} fxg5 6. Qh5+ {That check again.} Ke7 7. Qxg5+ {Keep checking.} Ke8 8. Qh5+ {Repeat to reach the best square.} Ke7 9. Qe5+ {King and rook are forked.} Kf7 10. Bc4+ {Even stronger than taking at once.} d5 11. Bxd5+ {Now the rook or the queen falls.}
+takeaway: Any time the f-pawn moves to f6, look at Qh5+.
+
+== trap: Propping up g5 with ...h6 #pin-break
+goal: Win a rook because the h-pawn is pinned.
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 h6 {A very common reply.} 5. hxg5 {Open the h-file.} hxg5 {It takes back and forgets the rook.} 6. Rxh8 {A whole rook.} Nh6 7. Nc3 {Develop. You are winning.} Qf6 8. Rxf8+ {Trade it for the bishop and remove his attackers.} Kxf8 9. d4 {Take the centre.}
+takeaway: Rooks facing each other on the h-file: the h-pawn is pinned.

@@ -1,0 +1,34 @@
+title: Englund Gambit
+side: black
+eco: A40
+level: Beginner
+soundness: Risky
+summary: A mate in eight against 1.d4. Unsound, but thousands of London players walk into it every day.
+idea: The queen on e7 and b4 hits b2, b4 and f4 at once.
+idea: If White defends with the wrong piece on move six, it is over.
+idea: Good players will be better out of the opening. Keep it for blitz.
+
+== trap: The famous mate on c1 #mating-net
+goal: Mate on move eight.
+1. d4 e5 {Give a pawn at once.} 2. dxe5 Nc6 {Attack it.} 3. Nf3 Qe7 {Attack again.} 4. Bf4 {The natural defence.} Qb4+ {Check, bishop and b2 all at once.} 5. Bd2 Qxb2 {Take, and hit the rook.} 6. Bc3 {It looks like it traps the queen.} Bb4 {Pin. White is lost.} 7. Qd2 Bxc3 {Remove the bishop.} 8. Qxc3 Qc1# {Mate.}
+takeaway: ...Qb4+, ...Qxb2, ...Bb4. Know these three moves by heart.
+
+== trap: The famous mate, knight takes #mating-net
+goal: Win the rook when White avoids mate.
+1. d4 e5 2. dxe5 Nc6 3. Nf3 Qe7 4. Bf4 Qb4+ 5. Bd2 Qxb2 6. Bc3 Bb4 7. Qd2 Bxc3 8. Nxc3 {It avoids mate on c1.} Qxa1+ {The rook is gone.} 9. Nd1 Nge7 {Develop. You are a rook up.} 
+takeaway: Either mate or a rook. Both are fine.
+
+== trap: Smothered on d3 #smothered-mate
+goal: Mate with a single knight.
+1. d4 e5 2. dxe5 Nc6 3. Nf3 Qe7 4. c4 {White plays it like a normal Queen's Gambit.} Nxe5 {Pawn back.} 5. Nbd2 {It looks solid.} Nd3# {The e-pawn is pinned by your queen.}
+takeaway: Queen on e7, white pawn on e2, no pawn on c2: ...Nd3 is mate.
+
+== theory: When White knows 6.Nc3
+goal: Get out alive against the best defence.
+1. d4 e5 2. dxe5 Nc6 3. Nf3 Qe7 4. Bf4 Qb4+ 5. Bd2 Qxb2 6. Nc3 {The refutation. Rb1 is coming.} Bb4 {Develop and hold.} 7. Rb1 Qa3 {The only square.} 8. Nd5 Bxd2+ {Trade the bishops.} 9. Qxd2 Kd8 {Ugly, but it covers c7.} 10. e4 Nge7 {Challenge the strong knight. You are worse, but there is still a game.}
+takeaway: If they know Nc3 you are clearly worse. Keep this opening for blitz.
+
+== theory: Meeting 4.Qd5 with ...f6
+goal: Turn it into a real gambit with development.
+1. d4 e5 2. dxe5 Nc6 3. Nf3 Qe7 4. Qd5 {White holds the pawn with the queen.} f6 {Open the game.} 5. exf6 Nxf6 {Develop with tempo on the queen.} 6. Qb3 d5 {Take the centre.} 7. Nc3 Bd7 {Threatens ...Na5, hitting the queen.} 8. e3 O-O-O {Castle with every piece ready. Fast play for one pawn.}
+takeaway: When the queen comes out early, gain time on it.

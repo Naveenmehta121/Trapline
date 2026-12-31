@@ -1,0 +1,34 @@
+title: Danish Gambit
+side: white
+eco: C21
+level: Beginner
+soundness: Playable
+summary: Two pawns for two raging bishops. If Black does not know the one correct answer, the game may last fifteen moves.
+idea: Bishops on c4 and b2 cut the board in half. f7 and g7 are both targets.
+idea: Queen to b3 or d5 usually wins something.
+idea: If Black knows 5...d5, you get an equal ending. That is the worst case.
+
+== theory: Full Danish with the best defence
+goal: Know the equal ending so the worst case never scares you.
+1. e4 e5 2. d4 {Open the centre immediately.} exd4 3. c3 {The Danish.} dxc3 4. Bc4 {Offer a second pawn.} cxb2 5. Bxb2 {Two bishops aimed at the king. Two pawns down.} d5 {The best defence: give the pawns back.} 6. Bxd5 Nf6 7. Bxf7+ {A neat trick that wins the queen for a moment.} Kxf7 8. Qxd8 Bb4+ {And Black wins it back.} 9. Qd2 {The best block.} Bxd2+ 10. Nxd2 {An even ending with easy play for you.} Re8 11. Ngf3 {Develop and castle. Your kingside majority is healthy.}
+takeaway: Bxf7+ and Qxd8 leads to a balanced ending. That is the floor.
+
+== trap: Queen to d5 fork #fork
+goal: Win the knight when Black lands on e4.
+1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2 Nf6 {Natural development, but not best.} 6. e5 {Push with tempo.} Ne4 {Looks active.} 7. Qd5 {Mate on f7 and the knight on e4.} Qh4 {It guards the knight and threatens mate on f2. It is not enough.} 8. g3 {Cover f2 and hit the queen.} Qg4 9. f3 {Hit it again.} Qh5 10. Qxe4 {The knight falls. You are a piece for two pawns up.}
+takeaway: Qd5 is the move you look for in every Danish. Black's only good reply is ...Ng5.
+
+== trap: The queen raid backfires #f7-strike
+goal: Let Black grab g2 and catch the king.
+1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2 Qg5 {Attack g2 and the bishop. Greedy.} 6. Nf3 {Develop with tempo.} Qxg2 7. Rg1 {Again with tempo.} Bb4+ 8. Nbd2 {Block and develop.} Qh3 9. Bxf7+ {Here it comes.} Kxf7 10. Ng5+ {Fork the king and the queen.}
+takeaway: A queen that eats pawns alone gets trapped alone.
+
+== theory: Defence with ...Bb4+
+goal: Keep long-term pressure against the solid defence.
+1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4 cxb2 5. Bxb2 Bb4+ {Black trades a piece to slow you down.} 6. Nc3 {Block with a developing move.} Nf6 7. Qb3 {Hit the bishop and f7.} Bxc3+ 8. Qxc3 {Queen and bishop now stare at g7.} d6 9. Nf3 {Develop.} O-O 10. O-O {Two pawns down, but every piece you own is pointed at the king.} Nc6 11. Rae1 {Prepare e5.}
+takeaway: Keep queens on. Your bishop on b2 has no opponent.
+
+== theory: Black declines with 3...d5
+goal: Reach a pleasant position with an isolated pawn and active pieces.
+1. e4 e5 2. d4 exd4 3. c3 d5 {The clean way to decline.} 4. exd5 Qxd5 5. cxd4 Nc6 6. Nf3 Bg4 7. Nc3 {Gain a tempo.} Bb4 {The pin saves the queen from moving.} 8. Be2 {Prepare to castle.} Bxf3 9. Bxf3 {Two bishops.} Qc4 {Capablanca's move, which stops you castling.} 10. Bxc6+ {Simplest: damage the pawns.} bxc6 11. Qe2+ {Trade queens and keep an equal game.} Qxe2+ 12. Kxe2
+takeaway: Against ...Qc4 take on c6 and trade queens. It is level and safe.

@@ -1,0 +1,39 @@
+title: Stafford Gambit
+side: black
+eco: C42
+level: Beginner
+soundness: Risky
+summary: An internet legend. You give a pawn in the Petrov and set a minefield. Objectively bad, wonderful in blitz.
+idea: Bishop to c5, knight to g4 and queen to h4 or d6. Everything aims at f2 and h2.
+idea: The open d-file means a discovered attack can win the queen.
+idea: Strong players will refute it. Use it in fast games and know the escape plan.
+
+== trap: Queen sacrifice mate #mating-net
+goal: Mate with two bishops and a knight.
+1. e4 e5 2. Nf3 Nf6 {The Petrov.} 3. Nxe5 Nc6 {The Stafford. Give a pawn for quick development.} 4. Nxc6 dxc6 {Take with the d-pawn: the queen and bishop are free.} 5. d3 Bc5 {Aim at f2.} 6. Bg5 {The pin looks strong.} Nxe4 {It is not a pin!} 7. Bxd8 Bxf2+ {The king has one square.} 8. Ke2 Bg4# {Mate.}
+takeaway: Same idea as Legal's Mate, with colours reversed.
+
+== trap: Pushing e5 loses the queen #discovered-attack
+goal: Punish the natural pawn push.
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6 5. e5 {It chases the knight, but to a great square.} Ne4 {Sit here and dare him.} 6. d3 {He attacks the knight.} Bc5 {Ignore it. f2 is the target.} 7. dxe4 Bxf2+ {Pull the king off the queen.} 8. Ke2 Bg4+ {Check, and the queen behind falls.} 9. Kxf2 Qxd1 {Queen for two pieces.}
+takeaway: Open d-file plus ...Bxf2+ wins the queen.
+
+== trap: Knight, queen and bishop on f2 #king-hunt
+goal: Break through on f2 when White castles on autopilot.
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6 5. Nc3 Bc5 {Aim at f2.} 6. Bc4 {Natural development.} Ng4 {Second attacker.} 7. O-O Qh4 {Third attacker, and mate on h2.} 8. h3 Bxf2+ {Start with the bishop.} 9. Rxf2 Qxf2+ {The rook falls.} 10. Kh1 h5 {Now nobody can take the knight, because the h-file would open.}
+takeaway: ...Bc5, ...Ng4, ...Qh4. If White has not reacted, f2 falls.
+
+== trap: Pushing d4 loses a rook #fork
+goal: Punish 5.e5 and 6.d4.
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6 5. e5 Ne4 {Sit in the centre.} 6. d4 {It stops ...Bc5 and allows something else.} Qh4 {Mate on f2.} 7. g3 Nxg3 {A sacrifice you cannot refuse to enjoy.} 8. fxg3 Qe4+ {Fork king and rook.} 9. Qe2 Qxh1 {A rook and pawn for the knight.}
+takeaway: Queen on h4 and knight on e4: if g3, then ...Nxg3.
+
+== trap: Castling into the h-file #mating-net
+goal: Let White take the knight and mate on g3.
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6 5. d3 Bc5 6. Be2 h5 {Support ...Ng4.} 7. O-O {Castling into it.} Ng4 {Threat: ...Qh4.} 8. h3 Qd6 {Threatens mate on h2.} 9. hxg4 hxg4 {The h-file is open. ...Qh2 is mate next.} 10. g3 {Stops one mate.} Qxg3# {And here is the other. The f-pawn is pinned by the bishop.}
+takeaway: ...h5 before ...Ng4, so that taking the knight opens the file.
+
+== theory: When White knows the refutation
+goal: Stay practical when the traps fail.
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6 5. d3 Bc5 6. Be2 h5 {Keep the option of ...Ng4.} 7. c3 {The best plan: d4 shuts out the bishop.} Bb6 {Step back early.} 8. d4 {He plays it at once, and the e4 pawn hangs.} Nxe4 {Pawn back.} 9. O-O Be6 {Develop and castle long. White is only slightly better.}
+takeaway: White is better with precise play. Take on e4 the moment d3 becomes d4.

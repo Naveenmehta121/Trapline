@@ -1,0 +1,49 @@
+title: Caro-Kann Defence
+side: black
+eco: B10-B19
+level: Beginner
+soundness: Sound
+summary: The rock. You get a strong pawn on d5, a good light-squared bishop, and very few ways to lose quickly.
+idea: Get the bishop to f5 or g4 before playing ...e6.
+idea: Break with ...c5 when White takes space.
+idea: Endings are usually good for you.
+
+== theory: Classical 4...Bf5
+goal: Develop the good bishop and reach a rock-solid middlegame.
+1. e4 c6 {Prepare ...d5 with a pawn ready to take back.} 2. d4 d5 {Challenge e4.} 3. Nc3 dxe4 {Trade.} 4. Nxe4 Bf5 {The bishop gets out and gains a tempo.} 5. Ng3 Bg6 {Keep it.} 6. h4 h6 {Make a home on h7.} 7. Nf3 Nd7 {Stop Ne5.} 8. h5 Bh7 {Fine here.} 9. Bd3 Bxd3 {Trade.} 10. Qxd3 e6 {Solid.} 11. Bd2 Ngf6 {Develop.} 12. O-O-O Be7 {Castle next. Then ...c5.} 
+takeaway: ...Bf5-g6-h7, ...Nd7, ...e6, ...Ngf6, ...Be7, castle, ...c5.
+
+== theory: Against the Advance
+goal: Get the bishop out, then undermine the centre.
+1. e4 c6 2. d4 d5 3. e5 Bf5 {Out before ...e6.} 4. Nf3 e6 {Now lock up.} 5. Be2 Ne7 {Ready to come to c6.} 6. O-O c5 {Strike at the base of the chain.} 7. dxc5 Nec6 {Win time on e5 and develop. The c5 pawn comes back later.} 8. Bg5 Be7 {Offer trades.} 9. Bxe7 Qxe7 {You will take on c5.} 10. c4 dxc4 {Open the d-file for your rooks.}
+takeaway: ...Bf5, ...e6, ...Ne7, ...c5, ...Nec6.
+
+== theory: Exchange Variation
+goal: Equalise easily and use the half-open c-file.
+1. e4 c6 2. d4 d5 3. exd5 cxd5 {Take towards the centre.} 4. Bd3 Nc6 {Hit d4.} 5. c3 Nf6 {Develop.} 6. Bf4 Bg4 {The bishop finds a good post.} 7. Qb3 Qd7 {Protect b7.} 8. Nd2 e6 {Solid.} 9. Ngf3 Bxf3 {Trade when the queen cannot take back.} 10. Nxf3 Bd6 {Offer the dark bishops too.} 11. Bxd6 Qxd6 {Equal. Play ...b5-b4, the minority attack.}
+takeaway: ...Nc6, ...Nf6, ...Bg4, ...e6, ...Bd6, then push the b-pawn.
+
+== theory: Panov Attack
+goal: Meet the isolated pawn plan with solid development.
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 {The Panov: open play.} Nf6 {Protect d5.} 5. Nc3 e6 {The solid choice.} 6. Nf3 Bb4 {Pin, like a Nimzo-Indian.} 7. cxd5 Nxd5 {Block the d-pawn with a knight.} 8. Bd2 Nc6 9. Bd3 O-O {King safe. The d4 pawn is the target.} 10. O-O Be7 {Keep the bishop.}
+takeaway: Blockade d5 and trade pieces. The isolated pawn gets weaker.
+
+== theory: Tartakower 4...Nf6
+goal: The modern favourite: easy development and an attack with the h-pawn.
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 {Offer a trade that opens the e-file for you.} 5. Nxf6+ exf6 {A solid shield for the king.} 6. c3 Bd6 {Best square.} 7. Bd3 O-O 8. Qc2 Re8+ {Check before anything.} 9. Ne2 h5 {Surprising and strong. The pawn goes to h4 and h3.} 10. O-O h4 {Take space around the white king.} 11. h3 Nd7 {On to f8 and g6 or d5.}
+takeaway: ...exf6, ...Bd6, ...0-0, ...Re8+, ...h5!
+
+== trap: Fantasy greed #fork
+goal: Punish 5.dxe5 with a queen check.
+1. e4 c6 2. d4 d5 3. f3 {The Fantasy Variation.} dxe4 {Take and open the diagonal to e1.} 4. fxe4 e5 {Hit the centre.} 5. dxe5 {A natural mistake.} Qh4+ {The f-pawn is gone, so the king feels it.} 6. g3 Qxe4+ {Fork king and rook.} 7. Qe2 Qxh1 {A whole rook.} 8. Nf3 Bg4 {Pin the knight and give your queen a way out.} 9. Nbd2 Be7 {Develop. You are winning.}
+takeaway: Whenever White's f-pawn has moved, look at ...Qh4+.
+
+== trap: Pawn storm punished #king-hunt
+goal: Turn White's kingside pawns into weaknesses.
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. g4 {Aggressive.} Be4 {Provoke f3.} 5. f3 Bg6 {Now the diagonals around the white king are weak.} 6. h4 h5 {Stop the storm.} 7. e6 {It looks scary.} Qd6 {Ignore it. The threat is ...Qg3+.} 8. exf7+ Bxf7 {Recapture calmly.} 9. Kf2 hxg4 {White's king has no shelter.} 
+takeaway: Against f3 and g4, aim for g3 with the queen.
+
+== trap: Unguarded d4 #piece-trap
+goal: Collect a pawn when the bishop blocks the queen.
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Bd3 {It protects the knight and forgets the pawn.} Qxd4 {Take it.} 6. Nf3 Qd8 {Go home safely.} 7. Qe2 Bxe4 {Trade a piece to slow him down.} 8. Bxe4 Nf6 {Hit the bishop and develop.} 9. Bg5 Nbd7 {Solid. White has some activity, you have a pawn.}
+takeaway: A bishop on d3 cuts the queen off from d4.

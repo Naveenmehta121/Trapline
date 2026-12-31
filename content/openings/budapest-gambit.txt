@@ -1,0 +1,34 @@
+title: Budapest Gambit
+side: black
+eco: A51-A52
+level: Beginner
+soundness: Playable
+summary: A gambit against 1.d4 2.c4 that wins the pawn back. Active pieces, simple plans, and a smothered mate.
+idea: The knight goes to g4 and takes on e5.
+idea: Check on b4 pulls White's knight to d2, which blocks the king.
+idea: In the quiet line, swing the rook with ...a5 and ...Ra6.
+
+== trap: The Kieninger Trap #smothered-mate
+goal: Leave a bishop hanging and mate with a knight.
+1. d4 Nf6 2. c4 e5 {The Budapest.} 3. dxe5 Ng4 {Go after the pawn.} 4. Bf4 {Protect it.} Nc6 {Attack it again.} 5. Nf3 Bb4+ {Force a block.} 6. Nbd2 Qe7 {Third attacker, and the e-file is loaded.} 7. a3 {He asks the bishop. You do not answer.} Ngxe5 {Leave it hanging!} 8. axb4 Nd3# {The e-pawn is pinned. The king is smothered.}
+takeaway: Queen on e7 and knight on e5 mean ...Nd3 is a mate threat.
+
+== theory: Bishop f4 main line
+goal: Win the pawn back when White knows the trap.
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Bf4 Nc6 5. Nf3 Bb4+ 6. Nbd2 Qe7 7. e3 {The right move.} Ngxe5 {Material is level.} 8. Nxe5 Nxe5 9. Be2 O-O {Castle.} 10. O-O Bxd2 {Trade to avoid losing time.} 11. Qxd2 d6 {Solid and simple.}
+takeaway: Pawn back, castle, ...Bxd2, ...d6.
+
+== theory: Knight f3 and the rook lift
+goal: Learn the famous ...Ra6 attack.
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 {Hit f2.} 5. e3 Nc6 {White's bishop on c1 is shut in.} 6. Be2 Ncxe5 {Pawn back.} 7. O-O O-O 8. Nc3 Re8 {Rook to the open file.} 9. b3 a5 {Prepare the lift and hold b4.} 10. Bb2 Nxf3+ 11. Bxf3 Ne5 {Hit the bishop and clear the way.} 12. Be2 Ra6 {The rook goes to h6 or g6.} 13. Qd5 d6 {Protect everything. Now ...Rg6 or ...Rh6 follows.}
+takeaway: ...a5 and ...Ra6-h6 is a complete attacking plan.
+
+== trap: The h3 slip #king-hunt
+goal: Punish the natural kick.
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 5. h3 {He asks the knight.} Bxf2+ {Answer with a sacrifice.} 6. Kd2 {The only move.} Ne3 {Attack the queen. The king blocks his own pieces.} 7. Qb3 d6 {Open the bishop.} 8. Kc3 {The king goes for a walk.} Bf5 {Every piece joins the hunt.}
+takeaway: Bishop on c5 and knight on g4 means f2 is hot.
+
+== trap: The queen takes g7 #queen-trap
+goal: Win a rook when the queen gets greedy.
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Qd4 {It protects the pawn, but the queen is a target.} d6 {Open lines.} 5. exd6 Bxd6 {You lead in development. Note 6.Qe4+ Be6 is fine for you.} 6. Qxg7 {It hits the rook.} Be5 {The queen and b2 are both attacked.} 7. Qg5 {Offers a trade.} Qxg5 8. Bxg5 Bxb2 {The rook on a1 is trapped in the corner.} 9. Nd2 Bxa1 {A clean exchange and more.}
+takeaway: Gambits are about time. Punish every queen move.

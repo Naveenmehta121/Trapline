@@ -1,0 +1,44 @@
+title: Scotch Game & Gambit
+side: white
+eco: C44-C45
+level: Beginner
+soundness: Sound
+summary: Open the centre on move three and get your pieces out fast. Little theory, plenty of open lines.
+idea: d4 on move three opens the centre before Black is ready.
+idea: In the gambit version, Bc4 gives a pawn for speed and pressure on f7.
+idea: Queen to d5 with the bishop on c4 is the move to look for.
+
+== theory: Mieses Variation
+goal: Gain space with e5 and make Black's pieces awkward.
+1. e4 e5 2. Nf3 Nc6 3. d4 {Open the centre straight away.} exd4 4. Nxd4 {A strong central knight.} Nf6 5. Nxc6 {Trade to make e5 possible.} bxc6 6. e5 {Chase the knight.} Qe7 {Black pins the pawn.} 7. Qe2 {Unpin and defend. Both queens are misplaced, so it is even.} Nd5 8. c4 {Chase again.} Ba6 {Now the c-pawn is pinned.} 9. b3 {Support c4.} g6 10. f4 {Hold e5 firmly.} Bg7 11. Qf2 {Unpin c4, and the knight on d5 has to decide.} Nf6 12. Ba3 {Hit the queen. The pin on e5 has become your weapon.}
+takeaway: Your space on e5 against Black's bishop pair. Keep the e5 pawn protected.
+
+== theory: Classical 4...Bc5
+goal: Defend d4 properly and then expand.
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 {Attack the knight.} 5. Be3 {Defend and threaten Nxc6 with a hit on c5.} Qf6 {A second attacker.} 6. c3 {A second defender.} Nge7 7. Bc4 {Best square: it stops ...d5.} Ne5 8. Be2 {Step back. The knight on e5 will be hit by f4.} Qg6 9. O-O {Offer the e4 pawn.} d6 10. f3 {Or simply protect it.} O-O 11. Nd2 {Develop and get ready to push f4.}
+takeaway: Keep d4 protected, castle, then roll the f-pawn.
+
+== theory: Scotch Gambit main line
+goal: Get the e5 pawn wedge and easy play.
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 {Do not recapture. Develop and aim at f7.} Nf6 5. e5 {Push on.} d5 {The correct counter.} 6. Bb5 {Sidestep and pin the knight on c6.} Ne4 7. Nxd4 {Win the pawn back and threaten c6.} Bd7 8. Bxc6 {Remove the piece and damage the pawns.} bxc6 9. O-O {Castle. The plan is f3 and f4.} Bc5 10. f3 {Kick the knight out of the centre.} Ng5 11. Be3 {Protect d4. You have a safe space advantage.}
+takeaway: Bishop to b5 after ...d5 is the move to remember.
+
+== trap: The c3 bait #f7-strike
+goal: Win back the bishop with a check on d5.
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5 5. c3 {Offer another pawn.} dxc3 {Too greedy.} 6. Bxf7+ {Drag the king out.} Kxf7 7. Qd5+ {Fork the king and the loose bishop on c5.} Kf8 8. Qxc5+ {Material is level but the king has no home.} Qe7 9. Qxe7+ {A clean endgame edge.} Ngxe7 10. Nxc3 {Fully recovered. You are ahead in development and Black cannot castle.}
+takeaway: A loose bishop on c5 plus an open d5 square means Bxf7+ works.
+
+== trap: Hungarian squeeze #f7-strike
+goal: One queen move, and the defence collapses.
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Be7 {Modest, and it takes e7 from the queen.} 5. c3 {Offer the pawn.} dxc3 {Dangerous.} 6. Qd5 {Mate on f7 is threatened. Black has just one defence.} Nh6 7. Bxh6 {Remove the defender.} gxh6 {The natural recapture loses. Black had to castle, when 8.Bxg7 keeps you better.} 8. Qxf7# {Mate.}
+takeaway: Bishop on e7 and no knight on f6: look for Qd5.
+
+== trap: Steinitz pawn grab #king-hunt
+goal: Give the e4 pawn and win the corner.
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 {Black goes after e4 with the queen.} 5. Nc3 {Develop and let him have it.} Bb4 6. Be2 {Prepare to castle.} Qxe4 {Taken. Now the queen is far from home.} 7. Nb5 {Attack c7.} Ba5 {It guards c7 only once.} 8. Nxc7+ {Take anyway.} Kd8 {If 8...Bxc7 then 9.Nxe4 wins the queen.} 9. Nxa8 {The rook is yours.} Qxg2 10. Bf3 {Protect and attack.} Qh3 11. Be3 {You are ahead and Black's king is in the centre.}
+takeaway: The queen on e4 is guarded by nothing. That is why Nxc7+ works.
+
+== trap: Chasing the h4 queen #queen-trap
+goal: Hunt the early queen with a knight and two pawns.
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 5. Nc3 Nf6 {Develops, but the queen is short of squares.} 6. Nf5 {Attack the queen and g7.} Qg4 7. f3 {Push it away.} Qg6 8. g4 {The knight on f5 is protected again. Look at c7.} h6 9. Bf4 {Aim at c7.} d6 10. Nb5 {Two attackers on c7.} Kd8 11. Nxc7 {The rook on a8 is next.}
+takeaway: An early queen gives you free moves. Use each one to add an attacker.
