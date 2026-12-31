@@ -5,10 +5,11 @@ import QuickPuzzle from '../components/QuickPuzzle';
 import Finder from '../components/Finder';
 import { LogoSlot } from '../components/TopBar';
 import { MiniBoard } from '../components/Board';
-import { setUrl } from '../components/pieces';
+import { rankUrl } from '../components/pieces';
 import { Icon, Page, useTitle } from '../components/ui';
-import { allLines, chapters, courseBySlug, courses, lineKey, ordered, traps, type Course, type Line } from '../lib/content';
-import { RANKS, dayStreak, dueLines, levelOf, statusOf, useStore, type State } from '../lib/store';
+import { allLines, courseBySlug, courses, lineKey, ordered, traps, type Course, type Line } from '../lib/content';
+import { RANKS, dayStreak, dueLines, levelOf, statusOf, useStore } from '../lib/store';
+import { Segments } from './Openings';
 import hero from '../assets/hero.webp';
 
 /** Short, forcing traps make the best warm-up. The pick changes once a day. */
@@ -16,11 +17,6 @@ const daily = traps.filter((l) => l.mistake !== undefined && l.sans.length - l.m
 const FIRST = ['italian-game', 'london-system', 'fried-liver', 'caro-kann', 'queens-gambit-declined', 'survival-kit'];
 const CHIPS = ['italian-game', 'sicilian-defence', 'london-system', 'caro-kann'];
 
-/** One block per variation, filled as its lines are learned. */
-const Segments = ({ c, s }: { c: Course; s: State }) => {
-  const groups = chapters(c), n = c.lines.filter((l) => statusOf(s, l) !== 'new').length;
-  return <span className="segbar big" role="img" aria-label={`${n} of ${c.lines.length} lines learned`}>{groups.map((g) => <i key={g.name} style={{ flexGrow: g.lines.length, '--p': g.lines.filter((l) => statusOf(s, l) !== 'new').length / g.lines.length } as React.CSSProperties} />)}</span>;
-};
 const nTraps = (c: Course) => c.lines.filter((l) => l.kind === 'trap').length;
 const face = (c: Course) => ordered(c)[0].moves[Math.min(7, ordered(c)[0].moves.length - 1)].after;
 
@@ -43,7 +39,7 @@ export default function Home() {
   const topLine = resume[0]?.c === top ? resume[0].l : ordered(top)[0];
 
   return (
-    <Page className="v2 front">
+    <Page className="full front">
       <header className="stagelight">
         <motion.img className="hero-img" src={hero} alt="Ivory knights on d5 and e5 checkmate the black king" initial={{ opacity: 0, scale: 1.06, x: 30 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: 1.4, ease: [0.16, 0.8, 0.2, 1] }} />
         <div className="wrap hero-text">
@@ -110,7 +106,7 @@ export default function Home() {
           <ol>{RANKS.map(([name, at], i) => {
             const has = lvl.n >= at && learned > 0, now = learned > 0 && lvl.rank === name;
             return <motion.li key={name} className={`${has ? 'has' : ''}${now ? ' now' : ''}`} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: i * 0.07, type: 'spring', stiffness: 160, damping: 18 }}>
-              <img src={setUrl[`g${name === 'Knight' ? 'N' : name[0]}`]} alt="" /><b>{name}</b><small>{now ? 'You are here' : `Level ${at}`}</small></motion.li>;
+              <img src={rankUrl[name === 'Knight' ? 'N' : name[0]]} alt="" /><b>{name}</b><small>{now ? 'You are here' : `Level ${at}`}</small></motion.li>;
           })}</ol>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Icon } from './ui';
-import { setUrl } from './pieces';
+import { rankUrl } from './pieces';
 import { dayStreak, dueLines, levelOf, useStore } from '../lib/store';
 
 const NAV = [['/openings', 'Openings'], ['/traps', 'Traps'], ['/puzzles', 'Puzzles'], ['/sprint', 'Sprint'], ['/arena', 'Play'], ['/library', 'Library']] as const;
@@ -23,7 +23,7 @@ export default function TopBar() {
         <Link to="/progress" className="bar-me" aria-label={`Your progress. Level ${lvl.n}, ${lvl.rank}. ${streak} days in a row.`}>
           {streak > 0 && <span className="bar-streak"><Icon n="flame" size={18} />{streak}</span>}
           <span className="bar-lvl"><span>Level {lvl.n}</span><i><motion.b initial={false} animate={{ scaleX: Math.max(0.03, lvl.part) }} transition={{ type: 'spring', stiffness: 80, damping: 18 }} /></i></span>
-          <img src={setUrl[`g${lvl.rank === 'Knight' ? 'N' : lvl.rank[0]}`]} alt="" />
+          <img src={rankUrl[lvl.rank === 'Knight' ? 'N' : lvl.rank[0]]} alt="" />
         </Link>
       </header>
       <nav className="tabbar" aria-label="Main">{TABS.map(([to, i, label]) => <NavLink key={to} to={to} end={to === '/'}><Icon n={i} />{label}</NavLink>)}</nav>

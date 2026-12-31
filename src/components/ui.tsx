@@ -1,5 +1,4 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { pieceUrl } from './pieces';
 import { earned, levelOf, useStore } from '../lib/store';
 import { animate, motion, useReducedMotion } from 'motion/react';
 
@@ -31,8 +30,6 @@ const PATHS: Record<string, ReactNode> = {
 export const Icon = ({ n, size = 22 }: { n: keyof typeof PATHS | string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{PATHS[n]}</svg>
 );
-
-export const Logo = () => <span className="face mark" aria-hidden><img src={pieceUrl.wN} alt="" /></span>;
 
 /** Counts up when the number changes. */
 export function Count({ to }: { to: number }) {
@@ -76,13 +73,6 @@ export function Cheer() {
   );
 }
 
-/** The coach: a knight that speaks. */
-export const Coach = ({ children }: { children: ReactNode }) => (
-  <>
-    <span className="face" aria-hidden><img src={pieceUrl.wN} alt="" /></span>
-    <div className="bubble">{children}</div>
-  </>
-);
 export const Stars = ({ n }: { n: number }) => (
   <p className="stars" role="img" aria-label={`${n} of 3 stars`}>
     {[1, 2, 3].map((i) => <motion.span key={i} className={i <= n ? 'full' : ''} initial={{ scale: 0, rotate: -50 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 420, damping: 15, delay: 0.12 + i * 0.13 }}><Icon n="star" size={38} /></motion.span>)}

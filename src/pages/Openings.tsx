@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { MiniBoard } from '../components/Board';
 import { Icon, Meter, Page, useTitle } from '../components/ui';
 import { PATTERNS, chapters, count, courseBySlug, courses, moveNo, ordered, type Course, type Line } from '../lib/content';
-import { getState, lineRuns, progressOf, puzzleProgress, statusOf, useStore } from '../lib/store';
+import { getState, lineRuns, progressOf, puzzleProgress, statusOf, useStore, type State } from '../lib/store';
 
 /** The position that best shows the opening: the last move shared by most of its lines. */
 const facePly = (c: Course) => {
@@ -16,9 +16,14 @@ const facePly = (c: Course) => {
 const SOUND: Record<string, string> = { Sound: 'Sound', Playable: 'A little risky', Risky: 'Risky, best in blitz' };
 const Level = ({ c }: { c: Course }) => <><span className={`chip ${c.level === 'Beginner' ? 'beg' : 'int'}`}>{c.level}</span>{c.soundness !== 'Sound' && <span className="chip risk">{SOUND[c.soundness]}</span>}</>;
 
+/** One block per variation, filled as its lines are learned. */
+export const Segments = ({ c, s }: { c: Course; s: State }) => {
+  const groups = chapters(c), n = c.lines.filter((l) => statusOf(s, l) !== 'new').length;
+  return <span className="segbar big" role="img" aria-label={`${n} of ${c.lines.length} lines learned`}>{groups.map((g) => <i key={g.name} style={{ flexGrow: g.lines.length, '--p': g.lines.filter((l) => statusOf(s, l) !== 'new').length / g.lines.length } as React.CSSProperties} />)}</span>;
+};
+
 export function CourseCard({ c, i = 0 }: { c: Course; i?: number }) {
   const s = useStore((x) => x);
-  const p = progressOf(s, c);
   const nTraps = c.lines.filter((l) => l.kind === 'trap').length;
   const f = facePly(c);
   return (
@@ -29,7 +34,7 @@ export function CourseCard({ c, i = 0 }: { c: Course; i?: number }) {
           <h3>{c.title}</h3>
           <p>{c.summary}</p>
           <div className="chips"><Level c={c} /></div>
-          <div className="bot"><span><span>{c.lines.length} lines</span><span className="t-blaze">{count(nTraps, 'trap')}</span></span><Meter value={p.score} label={`${p.known} of ${p.total} lines known`} /></div>
+          <div className="bot"><span><span>{c.lines.length} lines</span><span className="t-blaze">{count(nTraps, 'trap')}</span></span><Segments c={c} s={s} /></div>
         </div>
       </Link>
     </motion.li>
@@ -83,7 +88,7 @@ export function Opening() {
   const p = progressOf(s, c), pz = puzzleProgress(getState(), c.slug);
   const f = peek ? lineAt(peek) : facePly(c);
   const modes = [
-    { to: next ? `/learn/${c.slug}/${next.id}` : `/review?course=${c.slug}`, icon: 'book', name: p.seen ? (next ? 'Continue learning' : 'All lines learned') : 'Start learning', sub: next ? next.name : 'Drill them all', c: 'var(--blaze)', v: p.seen / p.total },
+    { to: next ? `/learn/${c.slug}/${next.id}` : `/review?course=${c.slug}`, icon: 'book', name: p.seen ? (next ? 'Continue learning' : 'All lines learned') : 'Start learning', sub: next ? next.name : 'Drill them all', c: 'var(--brass)', v: p.seen / p.total },
     { to: `/review?course=${c.slug}`, icon: 'repeat', name: 'Practice', sub: p.seen ? `${p.known} of ${p.seen} known by heart` : 'Learn a line first', c: 'var(--teal)', v: p.known / p.total },
     { to: `/sprint?course=${c.slug}`, icon: 'bolt', name: 'Sprint', sub: 'Find moves against the clock', c: 'var(--violet)' },
     { to: `/puzzles?opening=${c.slug}`, icon: 'puzzle', name: 'Puzzles', sub: `${pz.done} of ${pz.total} solved`, c: 'var(--blue)', v: pz.done / pz.total },

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { MiniBoard } from '../components/Board';
 import { Count, Icon, Meter, Page, useTitle } from '../components/ui';
-import { pieceUrl } from '../components/pieces';
+import { rankUrl } from '../components/pieces';
 import { START, courses, lineByKey } from '../lib/content';
 import { dayStreak, exportData, importData, levelOf, progressOf, puzzleRating, resetData, saveSettings, today, useStore, type Settings, type State } from '../lib/store';
 import { play } from '../lib/sound';
@@ -20,7 +20,6 @@ const BADGES: [string, string, string, (s: State) => boolean][] = [
   ['bQ', 'Fast hands', 'Score 25 in a sprint', (s) => s.sprintBest >= 25],
   ['wK', 'Full repertoire', 'Finish a whole opening', (s) => courses.some((c) => progressOf(s, c).seen === c.lines.length)],
 ];
-const RANK: Record<string, string> = { Pawn: 'wP', Knight: 'wN', Bishop: 'wB', Rook: 'wR', Queen: 'wQ', King: 'wK' };
 export default function Progress() {
   useTitle('Progress');
   const s = useStore((x) => x);
@@ -52,7 +51,7 @@ export default function Progress() {
     <Page>
       <h1>Progress</h1>
       <section className="panel rank">
-        <img src={pieceUrl[RANK[lvl.rank]]} alt="" />
+        <img src={rankUrl[lvl.rank === 'Knight' ? 'N' : lvl.rank[0]]} alt="" />
         <h2>Level {lvl.n}, {lvl.rank}</h2>
         <Meter value={lvl.part} label={`${lvl.left} of ${lvl.need} points`} />
         <small>{lvl.need - lvl.left} XP to level {lvl.n + 1}</small>
@@ -65,7 +64,7 @@ export default function Progress() {
         <div className="tile"><b><Count to={puzzleRating(s)} /></b><span>puzzle rating</span></div>
       </section>
       <h2>Badges</h2>
-      <ul className="badges">{BADGES.map(([p, name, how, won]) => { const w = won(s); return <li key={name} className={`badge${w ? ' won' : ''}`}><img src={pieceUrl[p]} alt="" /><b>{name}{w && <span className="ok"><Icon n="check" size={16} /></span>}</b><small>{how}</small></li>; })}</ul>
+      <ul className="badges">{BADGES.map(([p, name, how, won]) => { const w = won(s); return <li key={name} className={`badge${w ? ' won' : ''}`}><img src={rankUrl[p[1]]} alt="" /><b>{name}{w && <span className="ok"><Icon n="check" size={16} /></span>}</b><small>{how}</small></li>; })}</ul>
       <h2>The last {WEEKS} weeks</h2>
       <div className="heat" role="img" aria-label={`Practised on ${cells.filter((c) => c.n).length} days in the last ${WEEKS} weeks`}>
         {cells.map((c, i) => <motion.i key={c.k} title={`${c.k}: ${c.n}`} className={c.future ? 'fut' : `h${c.n === 0 ? 0 : c.n < 4 ? 1 : c.n < 10 ? 2 : 3}`} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: Math.floor(i / 7) * 0.02, duration: 0.2 }} />)}
@@ -78,7 +77,7 @@ export default function Progress() {
       <div className="settings">
         <div>
           <Pick k="theme" label="Appearance" opts={[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match device']]} />
-          <Pick k="board" label="Board" opts={[['walnut', 'Walnut'], ['ebony', 'Ebony'], ['emerald', 'Emerald'], ['ocean', 'Ocean'], ['marble', 'Marble']]} />
+          <Pick k="board" label="Board" opts={[['green', 'Green'], ['brown', 'Brown'], ['blue', 'Blue'], ['grey', 'Grey']]} />
           <Pick k="pace" label="Piece speed" opts={[['calm', 'Calm'], ['normal', 'Normal'], ['quick', 'Quick']]} />
           <Pick k="sound" label="Sound" opts={[[true, 'On'], [false, 'Off']]} />
         </div>
@@ -94,7 +93,7 @@ export default function Progress() {
           : <button className="btn" onClick={() => setSure(true)}>Erase progress</button>}
       </div>
       {msg && <p role="status" className="verdict">{msg}</p>}
-      <p className="foot">Courses by TrapLine, checked with Stockfish. Opening names, game statistics and puzzles from the Lichess open database. Piece shapes by RhosGFX.</p>
+      <p className="foot">Courses by TrapLine, checked with Stockfish. Opening names, game statistics and puzzles from the Lichess open database.</p>
     </Page>
   );
 }

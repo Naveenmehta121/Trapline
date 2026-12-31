@@ -4,7 +4,7 @@ import { Chess } from 'chess.js';
 import { AnimatePresence, motion } from 'motion/react';
 import Board, { type Arrow, type Fx, type Move } from '../components/Board';
 import MoveList from '../components/MoveList';
-import { Coach, Icon, Page, useTitle } from '../components/ui';
+import { Icon, Page, useTitle } from '../components/ui';
 import { START, allLines, courseBySlug, courses, isMine, posKey, type Side } from '../lib/content';
 import { Engine, STRENGTHS, type Strength } from '../lib/engine';
 import { usePace } from '../lib/store';
@@ -116,7 +116,7 @@ export default function Arena() {
         </div>
         <section className="coach">
           <header className="lesson-head"><h1>{course ? `Play the ${course.title}` : opening.length ? 'Play on from here' : 'Play the computer'}</h1></header>
-          <div className="say" aria-live="polite"><Coach>
+          <div className="say" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={over ? 'o' : note?.text ?? (inBook ? 'b' : 'e')} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
                 {err ? <><p className="tip">{err}</p><button className="btn" onClick={() => { eng.current?.quit(); eng.current = null; setErr(''); setTry((n) => n + 1); }}>Try again</button></>
@@ -125,7 +125,7 @@ export default function Arena() {
                   : <p className="them">{inBook ? 'The computer answers with real lines from the course, including the mistakes. When the book ends, Stockfish takes over.' : 'You are out of the book. Stockfish is playing now.'}</p>}
               </motion.div>
             </AnimatePresence>
-          </Coach></div>
+          </div>
           <MoveList sans={sans} shown={sans.length} at={at} onPick={(p) => setView(p >= sans.length ? null : p)} />
           <div className="tools">
             <button className="btn" onClick={ask} disabled={!myTurn}><Icon n="bulb" />Hint</button>

@@ -1,10 +1,9 @@
 import { useCallback, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import LinePlayer from '../components/LinePlayer';
-import { Icon, Meter, Page, useTitle } from '../components/ui';
+import Lesson, { Reward } from '../components/Lesson';
+import { Icon, Page, useTitle } from '../components/ui';
 import { courseBySlug, courses, lineByKey, type Line } from '../lib/content';
 import { dueLines, getState, recordRun, statusOf, useStore } from '../lib/store';
-import { Result } from './Learn';
 
 const shuffle = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 
@@ -49,20 +48,22 @@ export default function Review() {
     );
   }
   return (
-    <Page className="play focus">
-      <LinePlayer key={i} line={line} mode="recall" onFinish={finish}
-        head={
-          <header className="lesson-head">
-            <span className="crumb">{course ? 'Drill' : 'Review'}: {i + 1} of {queue.length}</span>
-            <h1>{line.name}</h1>
-            <p className="sub">{courseBySlug.get(line.course)!.title}</p>
-            <Meter value={i / queue.length} />
-          </header>
+    <Page className="full">
+      <Lesson key={i} line={line} mode="recall" onFinish={finish} back={course ? { to: `/opening/${course.slug}`, label: `Back to the ${course.title}` } : { to: '/', label: 'Back home' }}
+        rail={
+          <aside className="rail">
+            <header>{course ? <Link to={`/opening/${course.slug}`}><Icon n="back" size={18} />{course.title}</Link> : <b>Review</b>}
+              <span className="segbar" role="img" aria-label={`Line ${i + 1} of ${queue.length}`}>{queue.map((_, n) => <i key={n} className={n < i ? 'on' : ''} />)}</span>
+              <small>Line {i + 1} of {queue.length}</small></header>
+            <div className="rail-list"><ul>{queue.map((l, n) => (
+              <li key={n}><span className="q" aria-current={n === i ? 'step' : undefined}><i className={`st ${n < i ? 'known' : ''}`}>{n < i && <Icon n="check" size={12} />}</i><span>{n <= i ? l.name : courseBySlug.get(l.course)!.title}</span></span></li>
+            ))}</ul></div>
+          </aside>
         }
         finished={(m) => (
-          <Result line={line} mode="recall" mistakes={m} due={due}>
-            <button className="btn go" autoFocus onClick={() => { setDue(null); setI(i + 1); }}>{i + 1 < queue.length ? 'Next line' : 'Finish'}<Icon n="next" /></button>
-          </Result>
+          <Reward line={line} mode="recall" mistakes={m} due={due}>
+            <button className="b2 main" autoFocus onClick={() => { setDue(null); setI(i + 1); }}>{i + 1 < queue.length ? 'Next line' : 'Finish'}</button>
+          </Reward>
         )} />
     </Page>
   );

@@ -1,19 +1,35 @@
-import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Board from './Board';
 import { Cheer, Count, Icon, Stars } from './ui';
-import { setUrl } from './pieces';
+import { rankUrl } from './pieces';
 import { PATTERNS, chapters, evalText, isMine, moveNo, type Course, type Line } from '../lib/content';
 import { useLine, type Mode } from '../lib/useLine';
-import { RANKS, earned, levelOf, lineRuns, statusOf, useStore } from '../lib/store';
-import { playOnUrl, whenText } from '../pages/Learn';
+import { RANKS, earned, levelOf, statusOf, useStore } from '../lib/store';
 
-type Props = { course: Course; line: Line; mode: Mode; due: Date | null; next?: Line; onFinish: (m: number) => void; onMode: (m: Mode) => void; onAgain: () => void; onNext: () => void };
+type Props = {
+  line: Line; mode: Mode; onFinish: (mistakes: number) => void;
+  /** The list on the left, when there is one. */
+  rail?: ReactNode;
+  /** Where the back arrow on phones goes. */
+  back: { to: string; label: string };
+  onMode?: (m: Mode) => void; known?: boolean;
+  finished: (mistakes: number, restart: () => void) => ReactNode;
+};
+/** When a line comes back, in plain words. */
+function whenText(d: Date) {
+  const h = (d.getTime() - Date.now()) / 36e5;
+  if (h < 1) return 'in a few minutes';
+  if (h < 20) return 'later today';
+  const n = Math.round(h / 24);
+  return n <= 1 ? 'tomorrow' : `in ${n} days`;
+}
+export const playOnUrl = (l: Line) => `/arena?side=${l.side}&line=${l.sans.join('_').replaceAll('#', '').replaceAll('+', '')}`;
 const words = (l: Line) => PATTERNS[l.pattern!]?.name ?? 'Trap';
 
 /** Every line of the opening, so you always see where you are. */
-function Rail({ course, line }: { course: Course; line: Line }) {
+export function Rail({ course, line }: { course: Course; line: Line }) {
   const s = useStore((x) => x);
   const groups = useMemo(() => chapters(course), [course]);
   const box = useRef<HTMLDivElement>(null);
@@ -71,7 +87,7 @@ function Sheet({ line, shown, at, onPick }: { line: Line; shown: number; at: num
   );
 }
 
-function Reward({ mode, mistakes, line, due, children }: { mode: Mode; mistakes: number; line: Line; due: Date | null; children: React.ReactNode }) {
+export function Reward({ mode, mistakes, line, due, scored = true, children }: { mode: Mode; mistakes: number; line: Line; due?: Date | null; scored?: boolean; children: ReactNode }) {
   const xp = useStore((s) => s.xp), l = levelOf(xp), was = levelOf(Math.max(0, xp - earned)), still = useReducedMotion();
   const clean = mistakes === 0, up = l.n > was.n;
   const nextRank = RANKS.find(([, at]) => at > l.n);
@@ -80,37 +96,36 @@ function Reward({ mode, mistakes, line, due, children }: { mode: Mode; mistakes:
       <div className="reward-top">
         {(clean || mode === 'learn') && <Cheer />}
         <motion.span className="medal" initial={still ? false : { y: 46, scale: 0.4, rotate: -16, opacity: 0 }} animate={{ y: 0, scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 210, damping: 13, delay: 0.08 }}>
-          <img src={setUrl[`g${l.rank === 'Knight' ? 'N' : l.rank[0]}`]} alt="" />
+          <img src={rankUrl[l.rank === 'Knight' ? 'N' : l.rank[0]]} alt="" />
         </motion.span>
         <div>
           <Stars n={mode === 'learn' ? 1 : clean ? 3 : mistakes <= 2 ? 2 : 1} />
           <h2>{mode === 'learn' ? 'Line learned' : clean ? 'Perfect recall' : mistakes === 1 ? 'One slip' : `${mistakes} slips`}</h2>
-          <p className="gain">+<Count to={earned} /> XP</p>
+          {scored && <p className="gain">+<Count to={earned} /> XP</p>}
         </div>
       </div>
-      <div className="xpline">
+      {scored && <div className="xpline">
         <span><motion.i initial={{ scaleX: up || still ? 0 : was.part }} animate={{ scaleX: l.part }} transition={{ type: 'spring', stiffness: 60, damping: 16, delay: 0.45 }} /></span>
         <p><b>{up ? `Level ${l.n} reached` : `Level ${l.n}, ${l.rank}`}</b><small>{nextRank ? `${nextRank[0]} at level ${nextRank[1]}` : 'Highest rank'}</small></p>
-      </div>
+      </div>}
       {line.takeaway && <p className="take">{line.takeaway}</p>}
-      <p className="soft">{evalText(line)}.{due && mode === 'recall' ? ` You will see this line again ${whenText(due)}.` : ''}</p>
+      {line.adv.length > 0 && <p className="soft">{evalText(line)}.{due && mode === 'recall' ? ` You will see this line again ${whenText(due)}.` : ''}</p>}
       <div className="acts">{children}</div>
     </div>
   );
 }
 
-export default function Lesson({ course, line, mode, due, next, onFinish, onMode, onAgain, onNext }: Props) {
+export default function Lesson({ line, mode, rail, back, onFinish, onMode, known, finished }: Props) {
   const g = useLine(line, mode, onFinish);
   const { ply, at, view, setView, done, mine, auto, guide, them, lastTheirs, lastMine, sprung, tip, missHere } = g;
-  const s = useStore((x) => x);
   const total = line.moves.length, flipped = g.board.side !== line.side;
   const shown = view !== null && at > 0 ? line.moves[at - 1] : null;
   const state = done && view === null ? 'done' : view !== null ? `v${at}` : mine || auto ? `m${ply}` : 'wait';
   return (
-    <div className={`lesson${done && view === null && !auto ? ' over' : ''}`}>
-      <Rail course={course} line={line} />
+    <div className={`lesson${rail ? '' : ' bare'}${done && view === null && !auto ? ' over' : ''}`}>
+      {rail}
       <div className="table-top">
-        <Advantage line={line} at={at} flip={g.board.side === 'black'} />
+        {line.adv.length > 0 && <Advantage line={line} at={at} flip={g.board.side === 'black'} />}
         <div className="table-board"><Board {...g.board} /></div>
         <div className="steps" role="img" aria-label={`Move ${Math.min(ply + 1, total)} of ${total}`}>
           {line.moves.map((_, i) => <i key={i} className={`${i < ply ? 'on' : ''}${i === line.mistake ? ' tr' : ''}${isMine(line.side, i) ? '' : ' op'}`} />)}
@@ -118,31 +133,24 @@ export default function Lesson({ course, line, mode, due, next, onFinish, onMode
       </div>
       <section className="side">
         <header className="side-head">
-          <Link className="only-phone" to={`/opening/${course.slug}`} aria-label={`Back to the ${course.title}`}><Icon n="back" /></Link>
-          <p className="kind">{line.kind === 'trap' ? <><Icon n="trap" size={17} />{words(line)}</> : <><Icon n="book" size={17} />Theory</>}<span>{line.chapter}</span></p>
+          <Link className="only-phone" to={back.to} aria-label={back.label}><Icon n="back" /></Link>
+          <p className="kind">{line.kind === 'trap' ? <><Icon n="trap" size={17} />{words(line)}</> : <><Icon n="book" size={17} />{line.course ? 'Theory' : 'Your line'}</>}{line.chapter && <span>{line.chapter}</span>}</p>
           <h1>{line.name}</h1>
-          <div className="switch" role="group" aria-label="Mode">
+          {onMode && <div className="switch" role="group" aria-label="Mode">
             <button aria-pressed={mode === 'learn'} onClick={() => onMode('learn')}>Learn it</button>
-            <button aria-pressed={mode === 'recall'} onClick={() => onMode('recall')}>From memory{lineRuns(s, line) > 0 && statusOf(s, line) === 'known' && <Icon n="check" size={15} />}</button>
-          </div>
+            <button aria-pressed={mode === 'recall'} onClick={() => onMode('recall')}>From memory{known && <Icon n="check" size={15} />}</button>
+          </div>}
         </header>
         <div className="talk" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={state} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
               {done && view === null && !auto ? (
-                <Reward mode={mode} mistakes={g.mistakes} line={line} due={due}>
-                  {mode === 'learn' ? <button className="b2 main" onClick={() => onMode('recall')}>Now play it from memory</button>
-                    : g.mistakes > 0 ? <button className="b2 main" onClick={onAgain}>Try again</button>
-                    : next ? <button className="b2 main" onClick={onNext}>Next: {next.name}</button>
-                    : <Link className="b2 main" to={`/opening/${course.slug}`}>Back to the {course.title}</Link>}
-                  <button className="b2" onClick={g.restart}><Icon n="repeat" size={18} />Again</button>
-                  {!line.sans.at(-1)!.includes('#') && <Link className="b2" to={playOnUrl(line)}><Icon n="swords" size={18} />Play on</Link>}
-                </Reward>
+                finished(g.mistakes, g.restart)
               ) : view !== null ? (
                 <><p className="move">{shown ? <><small>{moveNo(at - 1)}</small>{shown.san}</> : 'Starting position'}</p>{shown?.note && <p>{shown.note}</p>}<button className="b2" onClick={() => setView(null)}>Back to the current move</button></>
               ) : mine || auto ? (
                 <>
-                  {ply === 0 && <p className="goal">{line.goal}</p>}
+                  {ply === 0 && line.goal && <p className="goal">{line.goal}</p>}
                   {lastMine?.note && <p className="soft"><b>{lastMine.san}</b> {lastMine.note}</p>}
                   {lastTheirs && (
                     <div className={`theirs${sprung ? ' slip' : ''}`}>

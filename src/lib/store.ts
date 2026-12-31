@@ -5,7 +5,7 @@ import { lineByKey, lineKey, type Course, type Line } from './content';
 const KEY = 'trapline.v1';
 export type LineRecord = { card: Card; clean: number; runs: number };
 export type Settings = {
-  theme: 'system' | 'light' | 'dark'; board: 'walnut' | 'ebony' | 'emerald' | 'ocean' | 'marble'; sound: boolean; pace: 'calm' | 'normal' | 'quick';
+  theme: 'system' | 'light' | 'dark'; board: 'green' | 'brown' | 'blue' | 'grey'; sound: boolean; pace: 'calm' | 'normal' | 'quick';
 };
 export type State = {
   lines: Record<string, LineRecord>;
@@ -17,13 +17,13 @@ export type State = {
 };
 const fresh = (): State => ({
   lines: {}, puzzles: { solved: {}, streak: 0, best: 0 }, sprintBest: 0, xp: 0, days: {},
-  settings: { theme: 'dark', board: 'walnut', sound: true, pace: 'normal' },
+  settings: { theme: 'dark', board: 'green', sound: true, pace: 'normal' },
 });
 
-export const BOARDS = ['walnut', 'ebony', 'emerald', 'ocean', 'marble'] as const;
+export const BOARDS = ['green', 'brown', 'blue', 'grey'] as const;
 function merge(data: Partial<State>): State {
   const f = fresh();
-  if (data.settings && !BOARDS.includes(data.settings.board)) data.settings.board = 'walnut';
+  if (data.settings && !BOARDS.includes(data.settings.board)) data.settings.board = 'green';
   return { ...f, ...data, puzzles: { ...f.puzzles, ...data.puzzles }, settings: { ...f.settings, ...data.settings } };
 }
 function load(): State {
