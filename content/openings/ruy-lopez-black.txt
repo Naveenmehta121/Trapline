@@ -85,7 +85,7 @@ takeaway: You give the pawn back and get easy development.
 
 == theory: Berlin: the modern main line
 goal: Trade on e5 and use d4.
-1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 {Block and stay calm.} 7. Bf1 Nxe5 {Trade the active knight.} 8. Rxe5 O-O {King safe.} 9. Nc3 Bf6 {Hit the rook.} 10. Re1 Re8 {Offer the open file.} 11. d4 Rxe1 {Trade. The d4 pawn loses a defender.} 12. Qxe1 Bxd4 {Take it.} 13. Bf4 Ne8 {Protect c7. You are a pawn up.}
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 {Block and stay calm.} 7. Bf1 Nxe5 {Trade the active knight.} 8. Rxe5 O-O {King safe.} 9. Nc3 Bf6 {Hit the rook.} 10. Re1 Re8 {Offer the open file.} 11. d4 Rxe1 {Trade. The d4 pawn loses a defender.} 12. Qxe1 Bxd4 {Take it.} 13. Bf4 Ne8 {Protect c7. You are a pawn up, but White is active. Develop with care.}
 takeaway: The most solid defence in chess. Know the first ten moves and you will not lose quickly.
 
 == trap: Berlin: the wrong knight move #discovered-attack

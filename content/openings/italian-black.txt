@@ -25,7 +25,7 @@ takeaway: White's bishop on c4 and knight on c3: check ...Nxe4 and ...d5.
 
 == theory: Greco line, the right way
 goal: Beat the attack that crushed players for 300 years.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 {Attack e4 while White prepares.} 5. d4 exd4 6. cxd4 Bb4+ {Never retreat to b6 here.} 7. Nc3 Nxe4 8. O-O Bxc3 {Take with the bishop, not the knight.} 9. d5 {The Møller Attack.} Bf6 {The key move.} 10. Re1 Ne7 11. Rxe4 d6 {Solid.} 12. Bg5 Bxg5 13. Nxg5 h6 {Best. You are at least equal.} 14. Qe2 hxg5 15. Re1 Be6 {Give one back to finish development.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 {Attack e4 while White prepares.} 5. d4 exd4 6. cxd4 Bb4+ {Never retreat to b6 here.} 7. Nc3 Nxe4 8. O-O Bxc3 {Take with the bishop, not the knight.} 9. d5 {The Møller Attack.} Bf6 {The key move.} 10. Re1 Ne7 11. Rxe4 d6 {Solid.} 12. Bg5 Bxg5 13. Nxg5 h6 {Best. The game is roughly equal.} 14. Qe2 hxg5 15. Re1 Be6 {Give one back to finish development.}
 takeaway: 8...Bxc3 and 9...Bf6. Two moves, no more fear.
 
 == trap: Blackburne Shilling Gambit #smothered-mate
@@ -81,7 +81,7 @@ takeaway: A pinned defender does not defend. The queen on e2 faces your queen.
 
 == theory: Blackburne: a simple trade
 goal: Build a solid centre with ...c6 and ...d6.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxd4 exd4 5. d3 c6 {Prepare ...d5.} 6. O-O Nf6 {Develop.} 7. Re1 d6 {Stop e5.} 8. Nd2 Bg4 {Attack the queen.} 9. Nf3 Nd7 {Protect d4 later with ...c5 and head for e5.} 10. h3 Bxf3 {Trade.} 11. Qxf3 Ne5 {A strong square for the knight.} 12. Qg3 h5 {Start a small attack.} 13. c3 h4 {Gain space and keep the king flexible.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxd4 exd4 5. d3 c6 {Prepare ...d5.} 6. O-O Nf6 {Develop.} 7. Re1 d6 {Stop e5.} 8. Nd2 Bg4 {Attack the queen.} 9. Nf3 Nd7 {Protect d4 later with ...c5 and head for e5.} 10. h3 Bxf3 {Trade.} 11. Qxf3 Ne5 {A strong square for the knight.} 12. Qg3 h5 {Start a small attack.} 13. c3 h4 {Gain space. White is a little better, but you have a real attack to play for.}
 takeaway: After the trade on d4 your pawn there takes space from White's knight.
 
 == trap: Blackburne: the queen looks at g7 #pawn-kick

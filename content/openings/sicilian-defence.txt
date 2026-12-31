@@ -77,12 +77,12 @@ takeaway: If ...b5 is not possible, ...d5 is. The bishop on c4 loses time either
 
 == theory: Closed play with Nc3 and Bc4
 goal: Lock the centre and use the king side.
-1. e4 c5 2. Nc3 Nc6 {Flexible.} 3. Nf3 e5 {Fix the centre: d4 is yours.} 4. Bc4 Be7 {Develop.} 5. d3 d6 {Solid.} 6. Nd2 Nf6 {Develop.} 7. Nf1 Bg4 {Stop the knight from reaching e3 in comfort.} 8. f3 Be6 {Step back to the best diagonal.} 9. Ne3 Nh5 {Head for f4.} 10. g3 O-O {King safe.} 11. O-O Bg5 {Trade the bad bishop or keep it active.} 12. f4 exf4 {Take.} 13. Ned5 g6 {Cover the h5 knight.} 14. gxf4 Bh6 {Hold f4 under pressure. You have the easier play.}
+1. e4 c5 2. Nc3 Nc6 {Flexible.} 3. Nf3 e5 {Fix the centre: d4 is yours.} 4. Bc4 Be7 {Develop.} 5. d3 d6 {Solid.} 6. Nd2 Nf6 {Develop.} 7. Nf1 Bg4 {Stop the knight from reaching e3 in comfort.} 8. f3 Be6 {Step back to the best diagonal.} 9. Ne3 Nh5 {Head for f4.} 10. g3 O-O {King safe.} 11. O-O Bg5 {Trade the bad bishop or keep it active.} 12. f4 exf4 {Take.} 13. Ned5 g6 {Cover the h5 knight.} 14. gxf4 Bh6 {Hold f4 under pressure. The game is sharp and about level.}
 takeaway: If White locks the centre, you may attack first.
 
 == theory: Rossolimo: the sharpest line
 goal: Give pawns for the light squares and the g-file.
-1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 {Prepare ...Bg7.} 4. Bxc6 dxc6 {Open the lines for your bishop.} 5. d3 f6 {Prepare ...e5 and keep the knight out of e5.} 6. e5 c4 {Break the centre apart.} 7. O-O cxd3 {Take.} 8. Re1 fxe5 {Take again.} 9. Nxe5 dxc2 {And again. You are ahead in pawns.} 10. Qxc2 Nf6 {Develop.} 11. Nxg6 Rg8 {The rook gets an open file.} 12. Nxf8 Bh3 {The point: mate threats on g2.} 13. Nxh7 Rxg2+ {Crash in. White's king has no defender. You are better, even with less material.}
+1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 {Prepare ...Bg7.} 4. Bxc6 dxc6 {Open the lines for your bishop.} 5. d3 f6 {Prepare ...e5 and keep the knight out of e5.} 6. e5 c4 {Break the centre apart.} 7. O-O cxd3 {Take.} 8. Re1 fxe5 {Take again.} 9. Nxe5 dxc2 {And again. You are ahead in pawns.} 10. Qxc2 Nf6 {Develop.} 11. Nxg6 Rg8 {The rook gets an open file.} 12. Nxf8 Bh3 {The point: mate threats on g2.} 13. Nxh7 Rxg2+ {Crash in. White has the extra material, you have a dangerous attack. One slow move by White is enough.}
 takeaway: Without the light-squared bishop, White's king side has holes on every light square.
 
 == theory: The Bowdler with knights out

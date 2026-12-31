@@ -56,7 +56,7 @@ takeaway: A knight that runs to a5 without a c-pawn has no way home.
 
 == theory: Black declines with ...Nc6 and ...d5
 goal: Meet the pin with a queen trick.
-1. e4 c5 2. d4 cxd4 3. c3 Nc6 4. cxd4 d5 5. exd5 Qxd5 6. Nf3 {Develop and offer nothing.} Bg4 7. Nc3 {Hit the queen.} Bxf3 {Black takes first.} 8. Nxd5 {You take her too.} Bxd1 9. Nc7+ {Here is the check.} Kd8 10. Nxa8 {Take the rook. The knight in the corner may be lost.} Bh5 11. Bc4 {Develop.} e6 12. Bf4 {Protect the c7 square.} Kd7 13. d5 {Open the centre against the king.} exd5 14. Bxd5 {Take back. You have a rook for a bishop, and the a8 knight for some time.}
+1. e4 c5 2. d4 cxd4 3. c3 Nc6 4. cxd4 d5 5. exd5 Qxd5 6. Nf3 {Develop and offer nothing.} Bg4 7. Nc3 {Hit the queen.} Bxf3 {Black takes first.} 8. Nxd5 {You take her too.} Bxd1 9. Nc7+ {Here is the check.} Kd8 10. Nxa8 {Take the rook. The knight in the corner may be lost.} Bh5 11. Bc4 {Develop.} e6 12. Bf4 {Protect the c7 square.} Kd7 13. d5 {Open the centre against the king.} exd5 14. Bxd5 {Take back. Black will win the knight in the corner, so stay active with your bishops. Black is slightly better if they know this.}
 takeaway: When both queens hang, a knight check in between can win a rook.
 
 == trap: Black declines with ...Nc6: the queen steps to d7 #pawn-kick

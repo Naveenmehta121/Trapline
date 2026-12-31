@@ -59,7 +59,7 @@ takeaway: Meet a direct threat on f7 with a developing move.
 
 == trap: White plays Bc4 and castles: d5 is not free #fork
 goal: Take on b3 and then on a1.
-1. e4 e5 2. Nf3 Nf6 3. Bc4 Nxe4 4. O-O d5 {Take the centre.} 5. Bb3 Nc6 {Develop.} 6. Nc3 Be6 {Protect d5.} 7. d4 exd4 {Take.} 8. Nxd4 Nxd4 {Trade.} 9. Nxd5 {White takes a pawn and hits c7.} Nxb3 {Take the bishop. The queen on d1 and the rook on a1 are both near.} 10. c4 Nxa1 {Take the rook.} 11. Bf4 Rc8 {Protect c7. You are a rook and a piece up.}
+1. e4 e5 2. Nf3 Nf6 3. Bc4 Nxe4 4. O-O d5 {Take the centre.} 5. Bb3 Nc6 {Develop.} 6. Nc3 Be6 {Protect d5.} 7. d4 exd4 {Take.} 8. Nxd4 Nxd4 {Trade.} 9. Nxd5 {White takes a pawn and hits c7.} Nxb3 {Take the bishop. The queen on d1 and the rook on a1 are both near.} 10. c4 Nxa1 {Take the rook.} 11. Bf4 Rc8 {Protect c7. You are far ahead.}
 takeaway: When two knights stand face to face, take the one that attacks more.
 
 == theory: White plays Bc4 and castles
@@ -79,7 +79,7 @@ takeaway: A bishop on d5 hits the queen on e4 and the rook on h1 behind her.
 
 == theory: Four Knights with Bc4: the check on f7
 goal: Take back twice and build a huge centre.
-1. e4 e5 2. Nf3 Nf6 3. Nc3 Nc6 4. Bc4 Nxe4 {The centre fork idea.} 5. Bxf7+ Kxf7 {Take. The king is fine here.} 6. Nxe4 d5 {Hit the knight.} 7. Neg5+ Kg8 {Step back.} 8. d3 h6 {Kick the knight.} 9. Nh3 Qf6 {Hold e5 and develop.} 10. O-O g5 {Gain space.} 11. d4 g4 {Hit the knight on f3.} 12. dxe5 Qf7 {Step aside.} 13. Nf4 gxf3 {Take. You are a piece up.}
+1. e4 e5 2. Nf3 Nf6 3. Nc3 Nc6 4. Bc4 Nxe4 {The centre fork idea.} 5. Bxf7+ Kxf7 {Take. The king is fine here.} 6. Nxe4 d5 {Hit the knight.} 7. Neg5+ Kg8 {Step back.} 8. d3 h6 {Kick the knight.} 9. Nh3 Qf6 {Hold e5 and develop.} 10. O-O g5 {Gain space.} 11. d4 g4 {Hit the knight on f3.} 12. dxe5 Qf7 {Step aside.} 13. Nf4 gxf3 {Take. You have a piece for two pawns.}
 takeaway: White's check costs a bishop and gives you the centre.
 
 == theory: Four Knights with Bc4: the main line

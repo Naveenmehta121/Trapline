@@ -66,7 +66,7 @@ takeaway: In symmetrical positions, solid development is enough for Black.
 
 == theory: Two Knights with ...d4
 goal: Give the d-pawn to disturb White's development.
-1. e4 e6 2. Nf3 d5 3. Nc3 d4 {Gain space with tempo.} 4. Ne2 c5 {Support the pawn.} 5. c3 Nc6 {Develop and hold d4.} 6. cxd4 cxd4 {Take back.} 7. Qa4 d3 {Push past. The pawn blocks the bishop on f1.} 8. Ned4 Bd7 {Break the pin.} 9. Bxd3 Nge7 {Develop.} 10. Be2 e5 {Take the centre.} 11. Nxc6 Nxc6 {Take back and develop.} 12. Qd1 Bc5 {Aim at f2.} 13. Bc4 Bg4 {Pin. You have fine play for the pawn.}
+1. e4 e6 2. Nf3 d5 3. Nc3 d4 {Gain space with tempo.} 4. Ne2 c5 {Support the pawn.} 5. c3 Nc6 {Develop and hold d4.} 6. cxd4 cxd4 {Take back.} 7. Qa4 d3 {Push past. The pawn blocks the bishop on f1.} 8. Ned4 Bd7 {Break the pin.} 9. Bxd3 Nge7 {Develop.} 10. Be2 e5 {Take the centre.} 11. Nxc6 Nxc6 {Take back and develop.} 12. Qd1 Bc5 {Aim at f2.} 13. Bc4 Bg4 {Pin. You have active pieces for the pawn.}
 takeaway: A pawn on d3 is worth a lot even if it falls: White's pieces must run around it.
 
 == trap: The knight on the wrong side #fork

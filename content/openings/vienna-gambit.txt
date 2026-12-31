@@ -152,7 +152,7 @@ takeaway: If your knight on d5 and bishop on g5 both hit f6, Black needs ...Be7 
 
 == trap: Black plays ...d6: a trick that fails #legal-mate
 goal: Take the queen and save your own.
-1. e4 e5 2. Nc3 d6 3. d4 exd4 {Black opens the centre.} 4. Qxd4 {Take back.} Nc6 5. Qd3 {Step back to a safe square.} Nf6 6. Bg5 {Pin.} Nxe4 {Black tries a famous idea, but nothing follows.} 7. Bxd8 {Take the queen.} Nc5 8. Qg3 {Step aside.} Kxd8 9. O-O-O {Castle long. You are a queen up for two small pieces.}
+1. e4 e5 2. Nc3 d6 3. d4 exd4 {Black opens the centre.} 4. Qxd4 {Take back.} Nc6 5. Qd3 {Step back to a safe square.} Nf6 6. Bg5 {Pin.} Nxe4 {Black tries a famous idea, but nothing follows.} 7. Bxd8 {Take the queen.} Nc5 8. Qg3 {Step aside.} Kxd8 9. O-O-O {Castle long. You have a queen for a bishop and a pawn.}
 takeaway: A discovered attack only works if your own queen is not hanging first.
 
 == theory: Black plays ...d6: the centre and long castling

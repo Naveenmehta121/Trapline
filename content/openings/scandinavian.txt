@@ -65,7 +65,7 @@ takeaway: An improved French: your light-squared bishop is free on the long diag
 
 == theory: Modern: the bishop on c4
 goal: Chase the bishop and develop with tempo.
-1. e4 d5 2. exd5 Nf6 {The Modern Scandinavian. You take back with the knight.} 3. Nc3 Nxd5 {Take back.} 4. Bc4 Nb6 {Hit the bishop.} 5. Bb3 Nc6 {Develop.} 6. Nf3 Bf5 {Develop outside the pawn chain.} 7. a4 Na5 {Go after the bishop.} 8. Ba2 e6 {Solid.} 9. d4 Bb4 {Pin.} 10. O-O Nc6 {Back to the centre. The b4 square is yours.} 11. Ne2 O-O {King safe.} 12. c3 Bd6 {Step back.} 13. Ng3 Bg6 {Keep the bishop. White's bishop on a2 is out of play. You are better.}
+1. e4 d5 2. exd5 Nf6 {The Modern Scandinavian. You take back with the knight.} 3. Nc3 Nxd5 {Take back.} 4. Bc4 Nb6 {Hit the bishop.} 5. Bb3 Nc6 {Develop.} 6. Nf3 Bf5 {Develop outside the pawn chain.} 7. a4 Na5 {Go after the bishop.} 8. Ba2 e6 {Solid.} 9. d4 Bb4 {Pin.} 10. O-O Nc6 {Back to the centre. The b4 square is yours.} 11. Ne2 O-O {King safe.} 12. c3 Bd6 {Step back.} 13. Ng3 Bg6 {Keep the bishop. White's bishop on a2 is out of play and your game is easy, even if White has a little more space.}
 takeaway: Every move against the bishop is a free developing move.
 
 == trap: Modern: the knight attacks c7 #loose-piece
@@ -90,7 +90,7 @@ takeaway: A pin must be broken with Be2 or h3. Leaving the pin the wrong way ope
 
 == theory: Modern: White castles quickly
 goal: Strike with ...c5 and break the white pawns.
-1. e4 d5 2. exd5 Nf6 3. Nf3 Nxd5 4. Bc4 Bg4 5. O-O e6 6. d4 c5 {Hit d4 at once.} 7. Bb5+ Nd7 {Block.} 8. c4 Nc7 {Step back and hit b5.} 9. Ba4 cxd4 {Take.} 10. Qxd4 Bxf3 {Break the pawns.} 11. gxf3 Na6 {Head for c5.} 12. Nc3 Nc5 {There. The a4 bishop is attacked.} 13. Bc2 Nf6 {Bring the last knight. White's king is open. You are better.}
+1. e4 d5 2. exd5 Nf6 3. Nf3 Nxd5 4. Bc4 Bg4 5. O-O e6 6. d4 c5 {Hit d4 at once.} 7. Bb5+ Nd7 {Block.} 8. c4 Nc7 {Step back and hit b5.} 9. Ba4 cxd4 {Take.} 10. Qxd4 Bxf3 {Break the pawns.} 11. gxf3 Na6 {Head for c5.} 12. Nc3 Nc5 {There. The a4 bishop is attacked.} 13. Bc2 Nf6 {Bring the last knight. White has two bishops, you have the open white king to play against.}
 takeaway: The pin on f3 is your best friend in the Modern Scandinavian.
 
 == trap: Icelandic: the check on a4 #pin-break
@@ -114,9 +114,9 @@ goal: Use e5 for the queen and castle long.
 takeaway: If White plays d3 instead of d4, you can take the centre yourself.
 
 == theory: Main line: ...Ne5 against the bishop
-goal: Trade pieces and win c2.
-1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. Nf3 Nf6 {Develop.} 5. Bc4 Nc6 {A less common and active way.} 6. h3 Ne5 {Trade the bishop or the knight.} 7. Bb3 Bf5 {Develop.} 8. d4 Nxf3+ {Take with check.} 9. Qxf3 Be4 {Hit the queen.} 10. Qg3 Bd5 {Block the diagonal.} 11. Bf4 Nh5 {Hit the queen again.} 12. Bxc7 Nxg3 {Take her.} 13. Bxa5 Bxb3 {Take the bishop.} 14. fxg3 Bxc2 {And one more pawn. You are better in the endgame.}
-takeaway: A queenless position with an extra pawn: exactly what you want.
+goal: Survive a long exchange and win the c2 pawn.
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. Nf3 Nf6 {Develop.} 5. Bc4 Nc6 {A less common and active way.} 6. h3 Ne5 {Trade the bishop or the knight.} 7. Bb3 Bf5 {Develop.} 8. d4 Nxf3+ {Take with check.} 9. Qxf3 Be4 {Hit the queen.} 10. Qg3 Bd5 {Block the diagonal.} 11. Bf4 Nh5 {Hit the queen again.} 12. Bxc7 Nxg3 {Take her.} 13. Bxa5 Bxb3 {Take the bishop.} 14. fxg3 Bxc2 {Win the pawn back. Material is level. White is a little ahead in development, so bring your pieces out fast.}
+takeaway: In a long exchange, count to the last capture before you start.
 
 == trap: Main line: a clever knight move #loose-piece
 goal: Take the bishop on c4.

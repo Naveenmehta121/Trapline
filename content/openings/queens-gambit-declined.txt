@@ -85,7 +85,7 @@ takeaway: Before you open the e-file, count who stands on it.
 
 == theory: Exchange: White gives up the bishop pair
 goal: Take on f6 with the bishop and secure the queen side.
-1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Nf3 c6 6. Bg5 Be7 7. e3 h6 {Ask the bishop.} 8. Bxf6 Bxf6 {Take back.} 9. Bd3 O-O {King safe.} 10. O-O a5 {Stop b4 for a while.} 11. h3 Re8 {Take the open file.} 12. Qc2 Na6 {Head for c7 and e6.} 13. a3 g6 {Shut the d3 bishop out. You are fully equal.}
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Nf3 c6 6. Bg5 Be7 7. e3 h6 {Ask the bishop.} 8. Bxf6 Bxf6 {Take back.} 9. Bd3 O-O {King safe.} 10. O-O a5 {Stop b4 for a while.} 11. h3 Re8 {Take the open file.} 12. Qc2 Na6 {Head for c7 and e6.} 13. a3 g6 {Shut the d3 bishop out. You are solid everywhere.}
 takeaway: Two bishops and no weaknesses: Black has nothing to fear.
 
 == trap: Vienna: the check on a4 #discovered-attack
@@ -115,7 +115,7 @@ takeaway: After ...Qe8 the knight must leave with a check on e7. Anything else l
 
 == theory: Exchange with an early Bf4
 goal: Develop the light-squared bishop first.
-1. d4 d5 2. c4 e6 3. cxd5 exd5 {Take back. The c8 bishop is free.} 4. Nc3 c6 {Solid.} 5. Bf4 Nf6 {Develop.} 6. e3 Bf5 {Out before ...e6 could ever block it.} 7. h3 Bg6 {Keep it.} 8. Nf3 Bd6 {Offer the bishops.} 9. Ne5 O-O {King safe.} 10. Be2 Qe7 {Protect b7 and look at e5.} 11. Qb3 b5 {Gain space.} 12. O-O Bxe5 {Trade the strong knight.} 13. dxe5 Nfd7 {Hit e5. The game is level.}
+1. d4 d5 2. c4 e6 3. cxd5 exd5 {Take back. The c8 bishop is free.} 4. Nc3 c6 {Solid.} 5. Bf4 Nf6 {Develop.} 6. e3 Bf5 {Out before ...e6 could ever block it.} 7. h3 Bg6 {Keep it.} 8. Nf3 Bd6 {Offer the bishops.} 9. Ne5 O-O {King safe.} 10. Be2 Qe7 {Protect b7 and look at e5.} 11. Qb3 b5 {Gain space.} 12. O-O Bxe5 {Trade the strong knight.} 13. dxe5 Nfd7 {Hit e5. White has a small plus, nothing more.}
 takeaway: In the Exchange, a bishop on f5 or g6 solves all your problems.
 
 == trap: Exchange: the knight takes a walk #discovered-attack

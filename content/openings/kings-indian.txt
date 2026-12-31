@@ -51,7 +51,7 @@ takeaway: A knight on h3 is a target as soon as your d-pawn has moved.
 
 == theory: The early Bg5
 goal: Gain a tempo and play like in the Benko Gambit.
-1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Bg5 h6 5. Bd2 d6 6. e4 c5 7. d5 O-O {King safe.} 8. Qc1 Kh7 {Protect h6.} 9. Nge2 b5 {The break. White is not ready for it.} 10. cxb5 Nbd7 {Develop and leave the pawn for later.} 11. Qc2 e6 {Open the centre too.} 12. dxe6 fxe6 {Take back. The f-file opens.} 13. Nf4 Ne5 {A perfect square. You have full play for the pawn.}
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Bg5 h6 5. Bd2 d6 6. e4 c5 7. d5 O-O {King safe.} 8. Qc1 Kh7 {Protect h6.} 9. Nge2 b5 {The break. White is not ready for it.} 10. cxb5 Nbd7 {Develop and leave the pawn for later.} 11. Qc2 e6 {Open the centre too.} 12. dxe6 fxe6 {Take back. The f-file opens.} 13. Nf4 Ne5 {A perfect square. White is a little better, but your pieces are active.}
 takeaway: A pawn for open files on the queen side is a good deal when White is behind in development.
 
 == theory: Knight f3: switch to ...d5
@@ -76,7 +76,7 @@ takeaway: Two bishops and quick development balance White's centre.
 
 == theory: The Grünfeld centre
 goal: Trade on d4 and queens, then press the queen side.
-1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d5 5. cxd5 Nxd5 {Take back.} 6. e4 Nxc3 {Trade and give White the big centre.} 7. bxc3 c5 {Attack it at once.} 8. Be3 Qa5 {Pin c3.} 9. Qd2 Nc6 {More pressure on d4.} 10. Rb1 a6 {Stop Rb5.} 11. Rc1 cxd4 {Open the c-file.} 12. cxd4 O-O {King safe.} 13. d5 Qxd2+ {Trade queens.} 14. Nxd2 Nb4 {The knight attacks a2 and d5. Your position is easier to play.}
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d5 5. cxd5 Nxd5 {Take back.} 6. e4 Nxc3 {Trade and give White the big centre.} 7. bxc3 c5 {Attack it at once.} 8. Be3 Qa5 {Pin c3.} 9. Qd2 Nc6 {More pressure on d4.} 10. Rb1 a6 {Stop Rb5.} 11. Rc1 cxd4 {Open the c-file.} 12. cxd4 O-O {King safe.} 13. d5 Qxd2+ {Trade queens.} 14. Nxd2 Nb4 {The knight attacks a2 and d5. White has the centre, you have targets.}
 takeaway: A big centre is a target. Trade pieces and it gets weaker.
 
 == trap: White takes on c5 #fork
@@ -91,7 +91,7 @@ takeaway: Before you put a bishop on f4, look at the e5 pawn.
 
 == theory: White develops the bishop to d3
 goal: Use the d4 square, then play against c4.
-1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Bd3 Nc6 6. d5 Nd4 7. Nge2 e5 8. dxe6 Nxe6 {Take back with the knight.} 9. h3 b6 {Prepare ...Bb7 or ...Ba6.} 10. Be3 O-O {King safe.} 11. O-O Re8 {Look at e4.} 12. f3 Ba6 {Hit c4.} 13. b3 c6 {Keep the knight out of d5. You are at least equal.}
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Bd3 Nc6 6. d5 Nd4 7. Nge2 e5 8. dxe6 Nxe6 {Take back with the knight.} 9. h3 b6 {Prepare ...Bb7 or ...Ba6.} 10. Be3 O-O {King safe.} 11. O-O Re8 {Look at e4.} 12. f3 Ba6 {Hit c4.} 13. b3 c6 {Keep the knight out of d5. You have a comfortable game.}
 takeaway: A bishop on d3 blocks the queen from d4. Attack that square.
 
 == theory: Classical with the bishop on d3

@@ -102,7 +102,7 @@ takeaway: A bishop on c5 and a knight on g4 have one common target.
 
 == theory: Main line with Nc3
 goal: Win the pawn back and equalise with ...b6 and ...Bb7.
-1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 5. e3 Nc6 6. Nc3 Ngxe5 {The pawn on e5 is attacked twice and falls.} 7. Nxe5 Nxe5 {Pawn regained.} 8. f4 Ng6 {Step back and look at f4.} 9. Bd3 O-O {King safe.} 10. O-O b6 {Open the long diagonal.} 11. Qh5 Bb7 {Aim at g2.} 12. f5 Qh4 {Offer a queen trade to stop the attack.} 13. Qxh4 Nxh4 {Level game with good pieces.}
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Nf3 Bc5 5. e3 Nc6 6. Nc3 Ngxe5 {The pawn on e5 is attacked twice and falls.} 7. Nxe5 Nxe5 {Pawn regained.} 8. f4 Ng6 {Step back and look at f4.} 9. Bd3 O-O {King safe.} 10. O-O b6 {Open the long diagonal.} 11. Qh5 Bb7 {Aim at g2.} 12. f5 Qh4 {Offer a queen trade to stop the attack.} 13. Qxh4 Nxh4 {White is a touch better, but your pieces are good.}
 takeaway: Two knights that go to e5 always win the pawn back.
 
 == trap: A central queen with no friends #queen-trap
