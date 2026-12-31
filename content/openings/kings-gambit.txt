@@ -39,7 +39,7 @@ takeaway: King on e7 or f7 with the light squares open means keep checking.
 
 == trap: Muzio Gambit #f7-strike
 goal: Give a whole knight for the open f-file.
-1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Bc4 {Allow the knight to be hit.} g4 5. O-O {The Muzio. Castle and leave the knight.} gxf3 6. Qxf3 {Queen, rook and bishop all look at f7.} Bh6 {It protects f4 but the king has no cover.} 7. d4 {Open the last bishop and hit f4 again.} Nc6 8. Bxf7+ {Open the king first.} Kxf7 9. Bxf4 {Crash through on the f-file.} Bxf4 10. Qxf4+ {Three open lines, one lonely king.} Nf6 11. Nc3 {Bring the last piece. e5 is coming.} d6 12. Rad1 {Two pieces down on paper, better on the board.}
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Bc4 {Allow the knight to be hit.} g4 5. O-O {The Muzio. Castle and leave the knight.} gxf3 6. Qxf3 {Queen, rook and bishop all look at f7.} Bh6 {It protects f4 but the king has no cover.} 7. d4 {Open the last bishop and hit f4 again.} Nc6 8. Bxf7+ {Open the king first.} Kxf7 9. Bxf4 {Crash through on the f-file.} Bxf4 10. Qxf4+ {Three open lines, one lonely king.} Nf6 11. Nc3 {Bring the last piece. e5 is coming.} d6 12. Rad1 {Two pieces down, yet the engine calls it level, and Black must find every move.}
 takeaway: A piece or two for total control of the f-file. Never slow down.
 
 == trap: Propping up g5 with ...f6 #king-hunt

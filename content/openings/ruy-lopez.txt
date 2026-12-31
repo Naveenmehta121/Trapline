@@ -45,7 +45,7 @@ takeaway: In the Steinitz, Black has to give up the centre with ...exd4 in time.
 
 == trap: Classical: the knight on a5 #pawn-kick
 goal: Fork the pieces with b4.
-1. e4 e5 2. Nf3 Nc6 3. Bb5 {The Ruy Lopez.} Bc5 4. c3 {Prepare d4.} Na5 {The knight attacks nothing and b4 is open.} 5. b4 {Fork.} c6 6. Be2 {Step back. One of the two still falls.} d5 7. d4 {Hold the centre and hit the bishop.} dxe4 8. Nxe5 {Take.} Bd6 9. bxa5 {Now take the knight.} Bxe5 10. dxe5 {Trade.} Qxa5 11. Nd2 {Protect c3 and hit e4. You are a piece up.}
+1. e4 e5 2. Nf3 Nc6 3. Bb5 {The Ruy Lopez.} Bc5 4. c3 {Prepare d4.} Na5 {The knight attacks nothing and b4 is open.} 5. b4 {Fork.} c6 6. Be2 {Step back. One of the two still falls.} d5 7. d4 {Hold the centre and hit the bishop.} dxe4 8. Nxe5 {Take.} Bd6 9. bxa5 {Now take the knight.} Bxe5 10. dxe5 {Trade.} Qxa5 11. Nd2 {Protect c3 and hit e4. You have a piece for two pawns.}
 takeaway: A bishop on c5 and a knight on a5 are one pawn push away from disaster.
 
 == trap: Classical: the bishop steps back #pin
@@ -75,7 +75,7 @@ takeaway: The fork trick works for White too: give a knight, get a bishop back.
 
 == trap: Berlin: the slow ...d6 #discovered-attack
 goal: Take on c6 three times and win a rook.
-1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Bc5 5. Nxe5 d6 {Black wants the knight to go back.} 6. Nxc6 {Take instead.} bxc6 7. Bxc6+ {Check and fork.} Bd7 8. Bxa8 {Take the rook.} Qxa8 9. d4 {Take the centre. You are a rook and two pawns up.}
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Bc5 5. Nxe5 d6 {Black wants the knight to go back.} 6. Nxc6 {Take instead.} bxc6 7. Bxc6+ {Check and fork.} Bd7 8. Bxa8 {Take the rook.} Qxa8 9. d4 {Take the centre. You are the exchange and two pawns up.}
 takeaway: The diagonal from b5 runs over c6 to a8. Every capture there wins more.
 
 == trap: Berlin: holding e4 with ...d5 #pin

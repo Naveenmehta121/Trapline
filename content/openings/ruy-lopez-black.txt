@@ -65,7 +65,7 @@ takeaway: A zwischenzug, a check in between, often saves the second piece.
 
 == trap: Four Knights: the block on e3 #discovered-attack
 goal: Attack the queen with ...Bg4.
-1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bb4 {Pin the knight.} 5. Bxc6 dxc6 {Take back.} 6. Nxe5 Qe7 {Hit the knight and the e4 pawn behind it.} 7. Nd3 Bxc3 {Trade.} 8. dxc3 Qxe4+ {Take with check.} 9. Be3 {White blocks with the wrong piece.} Bg4 {The queen on d1 has no safe square that also protects everything.} 10. O-O Bxd1 {Take her.} 11. Raxd1 Qf5 {Step back. You have a queen for a rook and a minor piece.}
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bb4 {Pin the knight.} 5. Bxc6 dxc6 {Take back.} 6. Nxe5 Qe7 {Hit the knight and the e4 pawn behind it.} 7. Nd3 Bxc3 {Trade.} 8. dxc3 Qxe4+ {Take with check.} 9. Be3 {White blocks with the wrong piece.} Bg4 {The queen on d1 has no safe square that also protects everything.} 10. O-O Bxd1 {Take her.} 11. Raxd1 Qf5 {Step back. You have a queen for a bishop.}
 takeaway: After ...Qxe4+, only the queen on e2 is a good block. A bishop on e3 leaves d1 open.
 
 == theory: Four Knights in the Berlin

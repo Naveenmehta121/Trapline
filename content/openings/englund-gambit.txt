@@ -69,7 +69,7 @@ takeaway: A tempo on the queen makes up for the space.
 
 == trap: The bishop to d3 #fork
 goal: Fork bishop and knight with ...e4.
-1. d4 e5 2. d5 Bc5 {Develop to the open diagonal.} 3. c4 d6 {Fix the centre.} 4. Nc3 f5 {Take space on the king side.} 5. e3 a5 {Stop b4.} 6. Qc2 Bd7 {Develop.} 7. a3 Na6 {The knight heads for c5.} 8. Be2 Nf6 {Develop.} 9. Nf3 Qe7 {Prepare ...e4.} 10. Bd2 O-O {King safe.} 11. Bd3 {White wants to attack f5.} e4 {The fork.} 12. Be2 exf3 {Take the knight.} 13. gxf3 f4 {Open the bishop's pawn cover. You are a piece up.}
+1. d4 e5 2. d5 Bc5 {Develop to the open diagonal.} 3. c4 d6 {Fix the centre.} 4. Nc3 f5 {Take space on the king side.} 5. e3 a5 {Stop b4.} 6. Qc2 Bd7 {Develop.} 7. a3 Na6 {The knight heads for c5.} 8. Be2 Nf6 {Develop.} 9. Nf3 Qe7 {Prepare ...e4.} 10. Bd2 O-O {King safe.} 11. Bd3 {White wants to attack f5.} e4 {The fork.} 12. Be2 exf3 {Take the knight.} 13. gxf3 f4 {Break open the king side. You have a piece for two pawns.}
 takeaway: Pieces on d3 and f3 are a target for the e-pawn.
 
 == theory: White pushes d5

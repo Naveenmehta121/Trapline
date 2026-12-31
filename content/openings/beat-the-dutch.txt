@@ -49,7 +49,7 @@ takeaway: Against a stonewall, trade the dark-squared bishops or make sure your 
 
 == trap: The knight that guarded d5 #loose-piece
 goal: Win two pawns when the f6 knight jumps to e4.
-1. d4 f5 2. Bg5 d5 3. e3 Nf6 4. c4 e6 5. Nc3 Be7 6. h4 O-O 7. Nf3 Nbd7 8. cxd5 exd5 9. Qc2 Ne4 {A typical Dutch jump, but the knight was the guard of d5.} 10. Bxe7 {Trade first, so the queen lands on a loose square.} Qxe7 11. Nxd5 {Take the pawn with an attack on the queen and on c7.} Qd6 12. Qxc7 {Two pawns up, and the queens are about to come off.}
+1. d4 f5 2. Bg5 d5 3. e3 Nf6 4. c4 e6 5. Nc3 Be7 6. h4 O-O 7. Nf3 Nbd7 8. cxd5 exd5 9. Qc2 Ne4 {A typical Dutch jump, but the knight was the guard of d5.} 10. Bxe7 {Trade first, so the queen lands on a loose square.} Qxe7 11. Nxd5 {Take the pawn with an attack on the queen and on c7.} Qd6 12. Qxc7 {Two pawns up. If Black takes the knight on d5, Bc4 pins and wins the queen.}
 takeaway: Every time a piece moves, ask what it was protecting.
 
 == theory: Hopton: ...d6 and the bishop chase

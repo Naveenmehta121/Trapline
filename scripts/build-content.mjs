@@ -45,7 +45,7 @@ for (const c of courses) {
       const gain = (clamp(cps[i + 1]) - clamp(cps[i])) * s;
       if (gain > best && best < 120) { best = gain; mistake = i; }
     });
-    if (l.kind === 'trap' && best >= 50) l.mistake = mistake;
+    if (l.kind === 'trap' && best >= 40) l.mistake = mistake;
     const end = cps.at(-1);
     l.eval = Math.abs(end) > 90000 ? (end > 0 ? '#' : '-#') : +(end / 100).toFixed(1);
   }
