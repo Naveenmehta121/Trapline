@@ -16,6 +16,8 @@ const START = new Chess().fen();
 const fens = new Set([START]);
 for (const c of courses) for (const l of c.lines) for (const m of l.moves) fens.add(m.fen);
 const todo = [...fens].filter((f) => !cache[f]);
+const save = () => writeFileSync(FILE, JSON.stringify(cache, null, 0).replaceAll('},"', '},\n"') + '\n');
+const timer = setInterval(save, 10_000); // an interrupted run keeps what it has
 await pool(todo, async (e, fen) => {
   const g = new Chess(fen);
   if (g.isCheckmate()) { cache[fen] = { cp: g.turn() === 'w' ? -100000 : 100000, best: '' }; return; }
@@ -27,7 +29,8 @@ await pool(todo, async (e, fen) => {
   }
   cache[fen] = { cp: r.cp, best: pv.join(' ') };
 });
-writeFileSync(FILE, JSON.stringify(cache, null, 0).replaceAll('},"', '},\n"') + '\n');
+clearInterval(timer);
+save();
 
 const show = (cp) => Math.abs(cp) > 90000 ? `${cp < 0 ? '-' : ''}M${100000 - Math.abs(cp)}` : (cp / 100).toFixed(1);
 const clamp = (v) => Math.max(-1000, Math.min(1000, v));

@@ -39,3 +39,114 @@ takeaway: If Black's queen goes to b2, c7 has lost its guard. Jump at it.
 goal: Fork king and rook from c7.
 1. d4 d5 2. Nc3 {The Jobava London. The knight eyes b5.} Nf6 3. Bf4 Nbd7 {Looks solid. It takes away the king's and queen's squares.} 4. Nb5 {Straight at c7.} Nb6 {Too slow. Black had to try 4...e5.} 5. Nxc7+ {The bishop protects the knight. King and rook are forked.} Kd7 6. Nxa8 {Take the rook.} Nxa8 7. e3 {The exchange and a pawn up, and the black king is stuck on d7.}
 takeaway: Bishop on f4 and knight on c3 mean one thing: Nb5.
+# grown
+
+== theory: Benoni style: 2...c5
+goal: Push d5 and play on both wings.
+1. d4 Nf6 2. Bf4 {The London bishop.} c5 3. d5 {Gain space.} d6 4. Nc3 {Prepare e4.} e5 5. Bg5 {Stay active: trade the knight that fights for d5 and e4.} h6 6. Bxf6 {Trade it.} Qxf6 7. Nf3 {Develop.} Be7 8. Nd2 {Free the f-pawn and look at c4.} Qg6 9. h4 {Gain space against the queen.} f5 10. e4 {Take the centre.} O-O 11. h5 {Kick the queen.} Qf6 12. a4 {Hold b5.} Nd7 13. a5 {Fix the queen side. Your knight gets c4 for good.}
+takeaway: When Black hits d4 early, step past. The space stays with you.
+
+== trap: Benoni style: the queen goes hunting #queen-trap
+goal: Lure the queen to the corner and take her.
+1. d4 Nf6 2. Bf4 c5 3. d5 d6 4. Nc3 e5 5. Bg5 h6 6. Bxf6 Qxf6 7. Nf3 Be7 8. Nd2 Qg6 9. h4 f5 10. e4 Qg4 {Black attacks g2 and the queen.} 11. Be2 {Hit the queen and offer g2.} Qxg2 12. Bf3 {Now she has one square, and it costs a rook.} Qxh1+ 13. Bxh1 {Take her. A queen for a rook and a pawn.}
+takeaway: A rook in the corner is good bait when a bishop can cover the way out.
+
+== theory: King's Indian set-up, the sharp way
+goal: Castle long and open the h-file.
+1. d4 Nf6 2. Bf4 d6 3. Nc3 {Prepare e4.} g6 4. e4 {Take the centre.} Bg7 5. Qd2 {Aim at h6.} O-O 6. O-O-O {Castle long. Now both sides attack.} Nbd7 7. Bh6 {Trade the best defender.} e5 8. dxe5 {Open the d-file.} dxe5 9. h4 {Start.} c6 10. h5 {Give a pawn for the h-file.} Nxh5 11. Be2 {Hit the knight.} Nf4 12. Bxg7 {Trade the bishops.} Kxg7 13. g3 {Ask the knight.} Nxe2+ 14. Ncxe2 {Take back. f4 and a rook move to the h-file are next. You have a strong attack for the pawn.}
+takeaway: Against ...g6 the plan is as old as chess: Bh6, h4, h5.
+
+== trap: King's Indian set-up: the wrong capture #mating-net
+goal: Threaten mate on g7 and win the queen.
+1. d4 Nf6 2. Bf4 d6 3. Nc3 g6 4. e4 Bg7 5. Qd2 O-O 6. O-O-O Nbd7 7. Bh6 e5 8. dxe5 dxe5 9. h4 c6 10. h5 gxh5 {Black takes with the wrong piece.} 11. Qg5 {Threaten mate on g7. The queen on d8 is also in the line of the rook.} Ne8 12. Qxd8 {Take the queen that nobody protects now.} Bxh6+ 13. Kb1 {Step aside. You have a queen for a bishop.}
+takeaway: After ...gxh5 the g-file is open, and your queen gets there first.
+
+== theory: Black trades on d4
+goal: Take back with the e-pawn and use the open e-file.
+1. d4 Nf6 2. Bf4 e6 3. e3 {The pyramid begins.} c5 4. Nf3 {Develop.} cxd4 5. exd4 {Open the e-file and the c1 to h6 diagonal stays yours.} Nc6 6. c3 {Hold d4.} d5 7. Nbd2 {Develop.} Bd6 8. Bg3 {Let Black take if they like. The h-file would open.} O-O 9. Bd3 {Aim at h7.} Nh5 10. Bxd6 {Trade.} Qxd6 11. g3 {Keep pieces out of f4.} Nf6 12. O-O {King safe.} e5 13. dxe5 {Take. Now d5 is isolated.} Nxe5 14. Nxe5 {Trade.} Qxe5 15. Re1 {Hit the queen and take the open file. You have a small, lasting edge.}
+takeaway: The structure is a Caro-Kann Exchange with your good bishop already outside.
+
+== theory: Black trades bishops on f4
+goal: Take back with the pawn and rule e5.
+1. d4 Nf6 2. Bf4 e6 3. e3 d5 4. Nf3 Bd6 5. Bd3 {Develop. If Black takes on f4, you like it.} Bxf4 6. exf4 {Take back. e5 is yours.} O-O 7. Qe2 {Look at e5 and stop ...Ba6.} b6 8. c3 {Hold d4.} c5 9. O-O {King safe.} a5 10. h4 {Gain space on the king side.} Ba6 11. Bxa6 {Trade the bishop.} Nxa6 12. Ne5 {The dream square.} Nc7 13. g3 {Protect f4. Your knight on e5 cannot be moved easily.}
+takeaway: After exf4 you own the e5 square and the open e-file. Doubled pawns are a fair price.
+
+== trap: Black plays the freeing ...e5 #fork
+goal: Take and hit two pieces with one pawn.
+1. d4 Nf6 2. Bf4 e6 3. e3 d5 4. Nf3 Bd6 5. Bd3 e5 {It attacks d4 and f4, but it is one move too early.} 6. dxe5 {Fork the bishop and the knight.} Nh5 7. exd6 {Take one of them.} Nxf4 8. exf4 {Take back.} Qxd6 9. Nc3 {Develop. You are a piece up for nothing.}
+takeaway: A central break only works if the pawn on e5 is counted twice.
+
+== trap: Black copies with ...Bf5 #queen-trap
+goal: Push c5 and answer the capture with a bigger one.
+1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. c4 {Attack the centre. The bishop on f5 has left b7.} c6 5. Qb3 {Hit b7.} Qb6 6. c5 {Attack the queen. Black should trade.} Bxb1 {Black takes a knight first.} 7. cxb6 {Take the queen.} a5 8. Rxb1 {Take back.} Nd7 9. a3 {Stop ...Bb4+. You are a queen up.}
+takeaway: When queens face each other on the b-file, c5 forces Black to react at once.
+
+== theory: Black copies with ...Bf5 and trades
+goal: Use the open a-file and push the queen-side pawns.
+1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. c4 c6 5. Qb3 Qb6 6. c5 Qxb3 7. axb3 {Take towards the centre and open the a-file.} Nd7 8. b4 {Prepare b5.} Bxb1 9. Rxb1 {Take back.} a6 10. g4 {Gain space on the other side too.} Be7 11. Nf3 {Develop.} h6 12. h4 {Go on.} h5 13. g5 {You have space everywhere and the bishop pair.}
+takeaway: After axb3 your doubled pawns are a strength: b4 to b5 comes with force.
+
+== theory: The knight on c6
+goal: Play c4 and c5 to gain space.
+1. d4 d5 2. Bf4 Nc6 {Active, but it blocks the c-pawn.} 3. e3 Bf5 4. c4 {Hit d5.} e6 5. Nc3 {Develop.} Nf6 6. c5 {Gain space and threaten b4 and b5.} a6 7. Nf3 {Develop.} h6 8. h3 {Make a home for the bishop.} g5 9. Bh2 {Step back.} Bg7 10. Bd3 {Trade the active bishop.} Bxd3 11. Qxd3 {Take back.} Nd7 12. a3 {Prepare b4.} Nf8 13. Ne2 {Bring the knight to the king side.}
+takeaway: With the c7 pawn blocked, Black has no easy break. That is why c4 is so strong.
+
+== trap: The knight on the edge #piece-trap
+goal: Push g4 and take the h5 knight.
+1. d4 d5 2. Bf4 Nc6 3. e3 Bf5 4. c4 e6 5. Nc3 Nf6 6. c5 a6 7. Nf3 h6 8. h3 g5 9. Bh2 Nh5 {Black wants to trade the bishop and does not see g4.} 10. g4 {Hit the bishop, and the knight is stuck too.} Bg6 11. Qb3 {First threaten b7.} Rb8 12. gxh5 {Take the knight.} Bxh5 13. Be2 {Develop. The knight is worth more than the pawn.}
+takeaway: If a knight on h5 has no square on f4, g4 wins it.
+
+== theory: The knight on c6 with ...Bg4
+goal: Trade the dark-squared bishops and gain space.
+1. d4 d5 2. Bf4 Nc6 3. e3 Nf6 4. Nf3 {Develop.} Bg4 5. Nbd2 {Protect f3 so that the queen is free.} e6 6. c4 {Hit the centre.} Ne4 7. a3 {Keep the bishop from b4.} Bd6 8. Bxd6 {Trade.} Nxd6 9. c5 {Gain space with tempo.} Ne4 10. Qb3 {Hit b7.} Nxd2 11. Nxd2 {Take back.} Qc8 12. Qc3 {Protect b2 and c5.} a6 13. b4 {Your chain stands. Play on the queen side.}
+takeaway: c5 and b4 form a chain that Black cannot attack.
+
+== trap: The knight on c6: the queen comes to f6 #poisoned-pawn
+goal: Take b7 and then c6.
+1. d4 d5 2. Bf4 Nc6 3. e3 Nf6 4. Nf3 Bg4 5. Nbd2 e6 6. c4 Ne4 7. a3 Bd6 8. Bxd6 Nxd6 9. c5 Ne4 10. Qb3 Qf6 {Black attacks f3 and lets b7 go.} 11. Qxb7 {Take. The knight on c6 is attacked.} O-O 12. Qxc6 {Take it.} Bf5 13. Qxc7 {And one more pawn. You are far ahead.}
+takeaway: An early threat on f2 is no threat if your knight on f3 is well protected.
+
+== theory: Bishop f5 and a solid ...b6
+goal: Trade on d6 and d5, then attack with the a-pawn.
+1. d4 d5 2. Bf4 Nf6 3. e3 Bf5 4. c4 {Hit d5. The bishop on f5 no longer helps the queen side.} e6 5. Qb3 {Hit b7.} b6 6. Nf3 {Develop.} Bd6 7. Bxd6 {Trade the good bishop.} Qxd6 8. Be2 {Develop.} O-O 9. Nc3 {Press d5.} h6 10. O-O {King safe.} c6 11. cxd5 {Fix the target.} exd5 12. a4 {Start the plan.} Nbd7 13. a5 {Open the a-file. Black is only defending.}
+takeaway: The pawn on b6 is a hook. Your a-pawn opens the file.
+
+== trap: Bishop f5: the break that fails #fork
+goal: Fork queen and knight with dxe5.
+1. d4 d5 2. Bf4 Nf6 3. e3 Bf5 4. c4 e6 5. Qb3 b6 6. Nf3 Bd6 7. Bxd6 Qxd6 8. Be2 O-O 9. Nc3 h6 10. O-O e5 {It hits d4 but allows a fork.} 11. dxe5 {The pawn attacks the queen and the knight.} dxc4 12. Qxc4 {Take back and keep the threat.} Qe7 13. exf6 {Take the knight.} Qxf6 14. Nd5 {Hit the queen and c7. A piece and more.}
+takeaway: Before a central break, check which pieces stand on d6 and f6.
+
+== trap: Main line: the ...e5 break without support #fork
+goal: Win a piece on e5.
+1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 {Hold d4.} Nc6 5. Nd2 {Protect c4 and e4.} e6 6. Ngf3 {Develop.} Bd6 7. Bg3 {Step back and invite a trade.} e5 {Black wants to be free at once.} 8. dxe5 {Fork.} Nxe5 9. Nxe5 {Take the knight and look at d6.} O-O 10. Nef3 {Step back safely.} Bxg3 11. hxg3 {Take back. You are a piece up.}
+takeaway: Count attackers and defenders on e5. In this line you have one more.
+
+== trap: Main line: Black attacks the h-pawn #discovered-attack
+goal: Sacrifice on h7 and open the h-file.
+1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 5. Bd3 O-O 6. Nbd2 c5 7. c3 {Hold d4.} Nc6 8. Ne5 {The best London square.} Nxe5 9. dxe5 {Take towards the king. The f6 knight must go.} Nd7 10. h4 {Prepare the sacrifice on h7 and stop ...Bg5.} Bg5 {Black tries it anyway.} 11. Bxh7+ {Give the bishop with check.} Kh8 12. hxg5 {Take back with a deadly open file.} g6 13. Bxg6+ {Discovered check from the rook. The king cannot hide.}
+takeaway: The h4 pawn protects g5 and opens the h-file when it is taken. That makes the attack work.
+
+== trap: Main line with ...Qb6: the poor block #pin-break
+goal: Take on c5 and use the a-file.
+1. d4 d5 2. Bf4 c5 3. e3 Nc6 4. c3 {Hold d4.} Qb6 5. Qb3 {Offer the trade.} Be6 {It protects d5 but not c5.} 6. dxc5 {Take. The queen is attacked.} Qxb3 7. axb3 {Take back. The a-file is open.} Bd7 8. b4 {Hold the pawn.} f6 9. b5 {Chase the knight.} Nd8 10. Bc7 {Cover the way back.} e5 11. b4 {Hold everything.} Ne6 12. Bb6 {Attack a7.} Ne7 13. Rxa7 {Win a second pawn. The rook on a8 is in trouble.}
+takeaway: After the queen trade on b3 your rook on a1 is already developed.
+
+== trap: The queen on c6 #pin
+goal: Pin the queen with Bb5.
+1. d4 d5 2. Bf4 c5 3. e3 Qb6 4. Nc3 {Ignore b2. Taking it would run into Nxd5.} Qc6 {She steps into a pin.} 5. Bb5 {Pin.} Nd7 6. Bxc6 {Take the queen.} bxc6 7. Nge2 {Develop. You are a queen up for a bishop.}
+takeaway: The queen on c6 and the king on e8 share a diagonal.
+
+== trap: The early bishop trade #loose-piece
+goal: Hit g7 with the queen.
+1. d4 d5 2. Bf4 e6 3. e3 Bd6 4. Bxd6 {Trade.} Qxd6 5. Qg4 {Attack g7 at once.} Qd7 {Black lets it go and hopes to trap the queen.} 6. Qxg7 {Take.} Ke7 7. Qxh8 {Take the rook.} Nf6 8. Nf3 {Develop. The queen comes out in time.}
+takeaway: When the dark-squared bishops leave, g7 loses its guard.
+
+== trap: Early c4: the knight on the rim #fork
+goal: Jump to b5 and c7.
+1. d4 d5 2. Bf4 e6 3. e3 c5 4. Nf3 Nc6 5. c4 {Hit d5.} Nf6 6. Nc3 {Develop.} Na5 {Black attacks c4 and gives up c7.} 7. Nb5 {Threaten Nc7+.} Nc6 8. Nc7+ {Check. The rook on a8 is in danger too.} Kd7 9. Qa4 {Bring the queen with a pin.} g5 10. Bg3 {Keep the bishop on the diagonal.} Qxc7 11. Bxc7 {Win the queen.} Kxc7 12. cxd5 {Open lines against the king.} exd5 13. Bb5 {Develop. You have a queen for two minor pieces.}
+takeaway: When the c7 square is guarded only by the queen, Nb5 is always a threat.
+
+== theory: Early c4 and an isolated pawn
+goal: Develop fast and use e5.
+1. d4 d5 2. Bf4 e6 3. e3 c5 4. Nf3 Nc6 5. c4 Nf6 6. Nc3 cxd4 7. exd4 {Take back.} dxc4 8. Bxc4 {Take the pawn.} Bd6 9. Ne5 {Centralise.} O-O 10. Nxc6 {Break Black's pawns.} bxc6 11. Be5 {Centralise the bishop.} Rb8 12. Qe2 {Protect the bishop and look at e6.} c5 13. Rd1 {Bring the rook to the centre. Your pieces are more active.}
+takeaway: An isolated pawn gives you squares on e5 and c5 and quick piece play.

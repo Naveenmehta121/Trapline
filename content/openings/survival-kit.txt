@@ -27,7 +27,7 @@ takeaway: Do not try to trap the queen. Just develop and hit it.
 == trap: Fool's Mate #mating-net
 goal: The shortest checkmate in chess.
 1. f3 {A weakening move.} e5 {Take the centre and open the queen.} 2. g4 {A disaster.} Qh4# {Nothing can block.}
-takeaway: Do not touch the f- and g-pawns early. If he does, look at h4.
+takeaway: Do not touch the f- and g-pawns early. If White does, look at h4.
 
 == trap: Early queen gets caught #queen-trap
 goal: Win time, then the queen.

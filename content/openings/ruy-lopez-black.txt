@@ -41,3 +41,109 @@ takeaway: King to e8, pawn to h5, bishops stay home. Very hard to beat.
 goal: Give a pawn for a long kingside attack.
 1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O {Hide your plan.} 8. c3 d5 {The Marshall.} 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 c6 {Support the knight. You have time instead of a pawn.} 12. d4 Bd6 {Gain a tempo.} 13. Re1 Qh4 {And another.} 14. g3 Qh3 {Next: ...Bg4, ...Rae8.} 15. Be3 Bg4 {All pieces attack.} 16. Qd3 Rae8
 takeaway: ...c6, ...Bd6, ...Qh4-h3, ...Bg4, ...Rae8.
+# grown
+
+== trap: The e5 knight has no way back #fork
+goal: Fork with the queen and take the knight.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 {The Berlin move. It develops and attacks e4.} 4. Bxc6 dxc6 {Take back and open the queen's file.} 5. Nxe5 {It looks like a free pawn.} Qd4 {Two targets: e5 and e4.} 6. Na3 {White develops and forgets that only one knight can be saved.} Qxe5 {Take it.} 7. Qf3 Be6 {Develop. The e-file is yours.} 8. O-O Qxe4 {And the pawn as well.} 9. Qxe4 Nxe4 {Trade queens. You are a piece up.}
+takeaway: When White takes on e5, look at ...Qd4 before anything else.
+
+== theory: Berlin: White wins and returns the pawn
+goal: Trade queens and play with two bishops.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Bxc6 dxc6 5. Nxe5 Qd4 {Hit e4 again, so the pawn comes back.} 6. Nf3 Qxe4+ {Check and take.} 7. Qe2 Qxe2+ {Trade queens. White loses the right to castle.} 8. Kxe2 Nd5 {Centralise.} 9. d3 Bd7 {Develop.} 10. Re1 O-O-O {Castle and take the d-file.} 11. a3 c5 {Gain space.} 12. Kf1 f6 {Keep pieces out of e5 and g5.} 13. Bd2 Ne7 {Bring the knight to f5 or c6. The game is level.}
+takeaway: In the endgame your bishop pair and better development outweigh a small structure problem.
+
+== theory: Berlin: the quiet exchange
+goal: Use the bishop pair and gain space on the queen side.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Bxc6 dxc6 5. d3 Bd6 {Protect e5.} 6. Bg5 h6 {Ask at once.} 7. Be3 Qe7 {Protect the bishop and prepare to castle.} 8. Qe2 a5 {Gain space.} 9. Nbd2 a4 {Go on.} 10. h3 c5 {Stop d4.} 11. Nc4 b5 {Gain space with tempo.} 12. Nxd6+ cxd6 {Take towards the centre.} 13. O-O O-O {King safe. You hold more space on the queen side.}
+takeaway: With two bishops, keep the position flexible and push the side pawns.
+
+== trap: Berlin: White ignores the h-pawn #pawn-kick
+goal: Take the bishop and save your own with check.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Bxc6 dxc6 5. d3 Bd6 6. Bg5 h6 {Ask the bishop.} 7. d4 {White attacks e5 instead of answering.} hxg5 {Take the bishop.} 8. dxe5 {Now two black pieces are attacked.} Bb4+ {Save the first with check.} 9. Ke2 Nd7 {Save the second. You are a piece up.}
+takeaway: A zwischenzug, a check in between, often saves the second piece.
+
+== trap: Four Knights: the block on e3 #discovered-attack
+goal: Attack the queen with ...Bg4.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bb4 {Pin the knight.} 5. Bxc6 dxc6 {Take back.} 6. Nxe5 Qe7 {Hit the knight and the e4 pawn behind it.} 7. Nd3 Bxc3 {Trade.} 8. dxc3 Qxe4+ {Take with check.} 9. Be3 {White blocks with the wrong piece.} Bg4 {The queen on d1 has no safe square that also protects everything.} 10. O-O Bxd1 {Take her.} 11. Raxd1 Qf5 {Step back. You have a queen for a rook and a minor piece.}
+takeaway: After ...Qxe4+, only the queen on e2 is a good block. A bishop on e3 leaves d1 open.
+
+== theory: Four Knights in the Berlin
+goal: Win the pawn back and castle long.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bb4 5. Bxc6 dxc6 6. Nxe5 Qe7 7. Nd3 Bxc3 8. dxc3 Qxe4+ 9. Qe2 Bf5 {Develop.} 10. f3 Qxe2+ {Trade.} 11. Kxe2 O-O-O {Castle and take the d-file.} 12. Bg5 Rhe8+ {Check on the open file.} 13. Kd2 c5 {Gain space. You are fully equal.}
+takeaway: Simple moves, open lines and no weaknesses.
+
+== theory: Four Knights with d3
+goal: Jump to d4 and win the bishop pair.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bb4 5. d3 Nd4 {Hit the b5 bishop.} 6. Ba4 b5 {Chase it.} 7. Bb3 d6 {Protect e5.} 8. a3 Bxc3+ {Trade and double the pawns.} 9. bxc3 Nxb3 {Take the bishop.} 10. cxb3 a5 {Stop b4 and open lines for the bishops.} 11. O-O O-O {King safe.} 12. Re1 h6 {Keep pieces out of g5.} 13. h3 Re8 {Put the rook behind e5. The game is balanced.}
+takeaway: A knight on d4 is annoying. White usually has to give a bishop for peace.
+
+== theory: Berlin: the rook to e1 and a trade
+goal: Castle, chase the knight and win the dark squares.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 {Take. White has to work to get it back.} 5. Re1 Nd6 {Step back and attack the bishop.} 6. Bxc6 dxc6 {Take back. White gets the pawn, you get the bishops.} 7. Nxe5 Be7 {Block the e-file.} 8. h3 O-O {King safe.} 9. d3 f6 {Ask the knight.} 10. Ng4 Nf5 {Look at d4 and h4.} 11. a4 Nh4 {Trade the defender of the white king.} 12. Bf4 Bd6 {Offer the bishops.} 13. Bxd6 cxd6 {Take back. You are solid everywhere.}
+takeaway: You give the pawn back and get easy development.
+
+== theory: Berlin: the modern main line
+goal: Trade on e5 and use d4.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 {Block and stay calm.} 7. Bf1 Nxe5 {Trade the active knight.} 8. Rxe5 O-O {King safe.} 9. Nc3 Bf6 {Hit the rook.} 10. Re1 Re8 {Offer the open file.} 11. d4 Rxe1 {Trade. The d4 pawn loses a defender.} 12. Qxe1 Bxd4 {Take it.} 13. Bf4 Ne8 {Protect c7. You are a pawn up.}
+takeaway: The most solid defence in chess. Know the first ten moves and you will not lose quickly.
+
+== trap: Berlin: the wrong knight move #discovered-attack
+goal: Take on b5. No discovered check works.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Nc4 {White expects a deadly discovery on the e-file.} Nxb5 {But e7 is covered. Take the bishop.} 8. Ne3 d5 {Take the centre.} 9. a4 Nbd4 {Centralise. You are a piece up.}
+takeaway: With your bishop on e7, a knight move from e5 is not check. Then the bishop on b5 hangs.
+
+== trap: Marshall: White takes the wrong piece #king-hunt
+goal: Sacrifice on f3 and hunt the king.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 d5 {The Marshall Attack.} 9. exd5 Nxd5 {Take back and leave e5.} 10. Nxe5 Nxe5 {Trade.} 11. Bxd5 {Greedy. The light squares are now yours alone.} Qxd5 {Take back. The long diagonal opens.} 12. Qb3 {White wants a queen trade.} Nf3+ {The surprise: check first.} 13. gxf3 Qg5+ {Check.} 14. Kf1 Bh3+ {Check again.} 15. Ke2 Rae8 {Bring the last rook. There is no hurry.} 16. Kd1 Bd6 {And the last bishop.} 17. Re3 Qg1+ {Check on the back rank.} 18. Kc2 Bf5+ {Every black piece takes part. White's position falls apart.}
+takeaway: In the Marshall your pieces come faster than White can develop.
+
+== theory: The quiet d3
+goal: Develop the bishop to c5 and expand.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. d3 Bc5 {Develop actively.} 6. O-O d6 {Protect e5.} 7. c3 b5 {Gain space.} 8. Bc2 Bb6 {Step back before d4.} 9. a4 Bd7 {Protect b5.} 10. Bg5 Rb8 {Hold b5.} 11. Na3 Ne7 {Prepare ...Ng6.} 12. d4 Ng6 {Look at f4.} 13. dxe5 dxe5 {Take back. A healthy, balanced position.}
+takeaway: Without d4 White does not threaten anything. Take your time.
+
+== trap: The quiet d3: the bishop stays #pawn-kick
+goal: Take the bishop.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. d3 Bc5 6. O-O d6 7. c3 b5 {Attack the bishop.} 8. c4 {White attacks b5 in return.} bxa4 {But a bishop is worth more than a pawn.} 9. Qxa4 Bd7 {Block with tempo.} 10. Nc3 O-O {King safe, a clean piece up.}
+takeaway: When your b-pawn hits a4, a counterattack with c4 costs a piece.
+
+== trap: Steinitz Deferred: the attack on g7 #fork
+goal: Take the rook on a1.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 d6 {The Steinitz Deferred.} 5. O-O b5 {Chase the bishop.} 6. Bb3 Na5 {And chase it again.} 7. d4 exd4 {Open the centre.} 8. Qxd4 Ne7 {Develop and cover c6.} 9. Qc3 Nxb3 {Take the bishop.} 10. Bh6 {White attacks g7 and forgets that the knight on b3 also bites.} Nxa1 {Take the rook. Even after Qxg7 you are far ahead.}
+takeaway: Before you follow an attack, count what falls behind you.
+
+== theory: Steinitz Deferred: hunt the bishop
+goal: Win the bishop pair and gain space.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 d6 5. O-O b5 6. Bb3 Na5 7. d4 exd4 8. Qxd4 Ne7 9. Qc3 Nxb3 10. cxb3 c5 {Gain space with an eye on d4.} 11. Rd1 b4 {Kick the queen.} 12. Qd3 Ng6 {Finish development.} 13. Nbd2 Ra7 {A nice detail: the rook will swing to d7 or e7.}
+takeaway: When White castles before c3, the light-squared bishop has no home.
+
+== trap: Steinitz Deferred: the bishop on b5 #discovered-attack
+goal: Develop with an attack on the queen.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 d6 5. c3 f5 {A bold strike.} 6. d4 fxe4 {Take.} 7. Nxe5 dxe5 {Take the knight.} 8. Qh5+ Ke7 {Not ...g6, which loses e5.} 9. Bb5 {White wants to keep the bishop.} Nf6 {Hit the queen.} 10. Bg5 axb5 {Take the bishop too.} 11. Nd2 Qe8 {Offer the queens. You are two pieces up.}
+takeaway: The king on e7 looks shaky, but White has only one good move: taking on c6.
+
+== theory: Steinitz Deferred with ...f5
+goal: Accept the piece and walk to d8.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 d6 5. c3 f5 6. d4 fxe4 7. Nxe5 dxe5 8. Qh5+ Ke7 9. Bxc6 bxc6 {Take back.} 10. Qg5+ Nf6 {Block.} 11. dxe5 Qd3 {The key move. It protects f5 and e4 and stops White from castling.} 12. exf6+ gxf6 {Take back.} 13. Qc5+ Kd8 {The king is safe enough on d8. The game is double-edged.}
+takeaway: A sharp line. Remember three moves: ...Ke7, ...Nf6 and ...Qd3.
+
+== theory: Exchange Variation: White takes on e5
+goal: Win the pawn back and trade queens.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 {The most popular reply: ask the bishop.} 4. Bxc6 dxc6 {Take towards the centre and open the c8 bishop.} 5. Nxe5 Qd4 {Hit e4 again, so the pawn comes back.} 6. Nf3 Qxe4+ {Take.} 7. Qe2 Qxe2+ {Trade.} 8. Kxe2 Bf5 {Develop and hit c2.} 9. d3 f6 {Keep the knight out of e5 and g5.} 10. Re1 c5 {Gain space.} 11. Kf1+ Ne7 {Block.} 12. b3 O-O-O {Castle long.} 13. Bb2 Rg8 {Protect g7. You have the two bishops in an open game.}
+takeaway: In the Exchange, e5 is not really hanging.
+
+== trap: Exchange Variation: the leap to f7 #piece-trap
+goal: Trade queens with check and take the knight.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. Nxe5 Qd4 6. Nxf7 {It attacks h8 and the king side.} Qxe4+ {Take with check. White has no time for the rook.} 7. Kf1 Qc4+ {Check again.} 8. Qe2+ Qxe2+ {Trade queens.} 9. Kxe2 Kxf7 {Now take the knight. You are a piece up.}
+takeaway: A knight that takes on f7 is lost when queens leave the board.
+
+== trap: Exchange Variation: the poisoned bishop #mating-net
+goal: Leave the bishop and open the h-file.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. O-O Bg4 {Pin.} 6. h3 h5 {Do not move. Offer the bishop.} 7. hxg4 {White takes the bait.} hxg4 {The h-file opens, and the knight on f3 is hit.} 8. Nd4 {It saves the knight and leaves h4 open.} Qh4 {Threaten mate on h1 and h2.} 9. f4 g3 {Now the king cannot run to f2.} 10. Qh5 {White gives the queen to stop mate.} Qxh5 {Take her. Mate is still coming.}
+takeaway: If White takes the bishop on g4, the h-file and a queen on h4 decide.
+
+== theory: Exchange Variation with d4
+goal: Trade queens and use two bishops.
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. d4 exd4 {Take.} 6. Qxd4 Qxd4 {Trade queens.} 7. Nxd4 Bd7 {Develop and prepare to castle long.} 8. Nc3 Ne7 {Develop.} 9. h4 O-O-O {King safe and the rook takes the d-file.} 10. h5 f5 {Break the e4 chain.} 11. e5 c5 {Hit the knight.} 12. Nf3 Re8 {Attack e5.} 13. Bg5 h6 {Ask the bishop.} 14. Bxe7 Bxe7 {Take back. The two bishops give you full equality.}
+takeaway: White hopes for a pawn endgame. You play with pieces and stay active.
