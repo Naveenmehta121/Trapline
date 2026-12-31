@@ -1,4 +1,4 @@
-# Builds TrapLine and publishes it to GitHub Pages on every push to main.
+# Builds Trapline and publishes it to GitHub Pages on every push to main.
 # Turn it on once: repository Settings > Pages > Source: GitHub Actions.
 name: Deploy
 on:

@@ -167,7 +167,7 @@ export function saveSettings(p: Partial<Settings>) {
 export const exportData = () => JSON.stringify(state, null, 1);
 export function importData(text: string) {
   const d = JSON.parse(text);
-  if (!d || typeof d !== 'object' || typeof d.lines !== 'object' || !d.settings) throw new Error('not a TrapLine backup');
+  if (!d || typeof d !== 'object' || typeof d.lines !== 'object' || !d.settings) throw new Error('not a Trapline backup');
   for (const [k, r] of Object.entries(d.lines as Record<string, LineRecord>)) if (!r?.card?.due) delete d.lines[k];
   set(merge(d));
 }

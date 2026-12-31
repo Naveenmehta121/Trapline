@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { earned, levelOf, useStore } from '../lib/store';
+import { metaOf } from '../lib/seo';
+import { SITE } from '../lib/site';
 import { animate, motion, useReducedMotion } from 'motion/react';
 
 const PATHS: Record<string, ReactNode> = {
@@ -56,8 +58,22 @@ export const Page = ({ children, className = '' }: { children: ReactNode; classN
     transition={{ duration: 0.24, ease: [0.2, 0.7, 0.2, 1] }}>{children}</motion.main>
 );
 
+const head = (sel: string, tag: string, at: Record<string, string>) => {
+  const el = document.head.querySelector(sel) ?? document.head.appendChild(document.createElement(tag));
+  for (const k in at) el.setAttribute(k, at[k]);
+};
+/** Names the tab. Public pages use the same title, description and address that search engines get. */
 export function useTitle(t: string) {
-  useEffect(() => { document.title = t ? `${t} · TrapLine` : 'TrapLine: learn chess openings and traps for free'; }, [t]);
+  useEffect(() => {
+    const base = import.meta.env.BASE_URL, path = base === './' ? location.hash.slice(1).split('?')[0] || '/' : `/${location.pathname.slice(base.length)}`;
+    const m = metaOf(path);
+    document.title = m && !location.search ? m.title : `${t || 'Learn chess openings'} | Trapline`;
+    if (base === './') return;
+    head('meta[name=robots]', 'meta', { name: 'robots', content: m ? 'index, follow' : 'noindex' });
+    if (!m) { document.head.querySelector('link[rel=canonical]')?.remove(); return; }
+    head('meta[name=description]', 'meta', { name: 'description', content: m.description });
+    head('link[rel=canonical]', 'link', { rel: 'canonical', href: SITE + path.slice(1) });
+  }, [t]);
 }
 /** A sound-synced confetti of small squares for finished lines. */
 export function Cheer() {

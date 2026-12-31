@@ -3,8 +3,18 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import type { Mode } from '../lib/useLine';
 import Lesson, { Rail, Reward, playOnUrl } from '../components/Lesson';
 import { Icon, Page, useTitle } from '../components/ui';
-import { courseBySlug, courses, expand, isMine, ordered, traps, type Line, type Side } from '../lib/content';
+import { allLines, courseBySlug, courses, expand, isMine, ordered, traps, type Line, type Side } from '../lib/content';
 import { recordRun, statusOf, useStore } from '../lib/store';
+import { canLogIn, useUser } from '../lib/account';
+import { FREE_LINES } from '../lib/site';
+import Login from './Login';
+
+/** What is left for a guest, shown when a line ends. */
+function GuestNote() {
+  const user = useUser(), used = useStore((s) => Object.keys(s.lines).length), left = FREE_LINES - used;
+  if (user || !canLogIn) return null;
+  return <p className="guest"><span>{left > 0 ? `${left} ${left === 1 ? 'line' : 'lines'} left as a guest.` : 'That was your last line as a guest.'} A free account opens all {allLines.length}.</span><Link className="b2" to="/signup">Sign up free</Link></p>;
+}
 
 export default function Learn() {
   const { slug = '', id = '' } = useParams();
@@ -16,6 +26,9 @@ export default function Learn() {
   const [due, setDue] = useState<Date | null>(null);
   const [round, setRound] = useState(0);
   const known = useStore((x) => !!line && statusOf(x, line) === 'known');
+  const user = useUser();
+  // Lines you have started stay open. Only a new line asks for the account.
+  const locked = useStore((x) => canLogIn && !user && !!line && statusOf(x, line) === 'new' && Object.keys(x.lines).length >= FREE_LINES);
   useTitle(line?.name ?? '');
   // From the traps page, "next" stays in the pattern. Otherwise it follows the course, then the next course.
   const set = q.get('set') ?? '';
@@ -30,6 +43,7 @@ export default function Learn() {
   const goNext = () => { if (next) nav(`/learn/${next.course}/${next.id}${set ? `?set=${set}` : ''}`); };
   const finish = useCallback((m: number) => { if (line) setDue(recordRun(line, m, mode === 'learn')); }, [line, mode]);
   if (!course || !line) return <Navigate to="/openings" replace />;
+  if (locked) return <Login gate />;
   return (
     <Page className="full">
       <Lesson key={line.id + mode + round} line={line} mode={mode} onFinish={finish} known={known} back={set ? { to: `/traps?p=${set}`, label: 'Back to the traps' } : { to: `/opening/${course.slug}`, label: `Back to the ${course.title}` }}
@@ -41,6 +55,7 @@ export default function Learn() {
               : <button className="b2 main" onClick={goNext}>Next: {next!.name}</button>}
             {(mode === 'learn' || m === 0) && <button className="b2" onClick={restart}><Icon n="repeat" size={18} />Again</button>}
             {!line.sans.at(-1)!.includes('#') && <Link className="b2" to={playOnUrl(line)}><Icon n="swords" size={18} />Play on</Link>}
+            <GuestNote />
           </Reward>
         )} />
     </Page>

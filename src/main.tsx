@@ -1,10 +1,11 @@
 import { Component, StrictMode, useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import '@fontsource-variable/onest/wght.css';
 import './styles.css';
 import './look.css';
+import './coach.css';
 import TopBar from './components/TopBar';
 import { Page } from './components/ui';
 import Home from './pages/Home';
@@ -19,6 +20,10 @@ import Library from './pages/Library';
 import Progress from './pages/Progress';
 import Login from './pages/Login';
 import Privacy from './pages/Privacy';
+
+const BASE = import.meta.env.BASE_URL;
+// Links from the first days had a # in the address.
+if (BASE !== './' && location.hash.startsWith('#/')) history.replaceState(null, '', BASE + location.hash.slice(2));
 
 // After an update, a page that was open before may ask for a file that is gone. Load the new version, once.
 window.addEventListener('vite:preloadError', (e) => {
@@ -37,7 +42,7 @@ class Safe extends Component<{ children: ReactNode }, { broken: boolean }> {
   static getDerivedStateFromError = () => ({ broken: true });
   render() {
     if (!this.state.broken) return this.props.children;
-    return <main className="page center"><h1>Something went wrong</h1><p className="lead">Your progress is safe.</p><button className="b2 main" onClick={() => { location.hash = '#/'; location.reload(); }}>Back to the start</button></main>;
+    return <main className="page center"><h1>Something went wrong</h1><p className="lead">Your progress is safe.</p><button className="b2 main" onClick={() => { if (BASE === './') { location.hash = '#/'; location.reload(); } else location.href = BASE; }}>Back to the start</button></main>;
   }
 }
 
@@ -72,6 +77,6 @@ function Shell() {
 }
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MotionConfig reducedMotion="user"><Safe><HashRouter><Shell /></HashRouter></Safe></MotionConfig>
+    <MotionConfig reducedMotion="user"><Safe>{BASE === './' ? <HashRouter><Shell /></HashRouter> : <BrowserRouter basename={BASE.replace(/\/$/, '')}><Shell /></BrowserRouter>}</Safe></MotionConfig>
   </StrictMode>,
 );

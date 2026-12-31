@@ -43,7 +43,7 @@ export default function Progress() {
   };
   const load = async (f?: File) => {
     if (!f) return;
-    try { importData(await f.text()); setMsg('Progress restored.'); play('win'); } catch { setMsg('That file is not a TrapLine backup.'); }
+    try { importData(await f.text()); setMsg('Progress restored.'); play('win'); } catch { setMsg('That file is not a Trapline backup.'); }
     file.current!.value = '';
   };
   const Pick = <K extends keyof Settings>({ k, label, opts }: { k: K; label: string; opts: [Settings[K], string][] }) => (
@@ -102,7 +102,7 @@ export default function Progress() {
           : <button className="btn" onClick={() => setLeave(true)}>Delete my account</button>}
       </div>}
       {msg && <p role="status" className="verdict">{msg}</p>}
-      <p className="foot">Courses by TrapLine, checked with Stockfish. Opening names, game statistics and puzzles from the Lichess open database. <Link to="/privacy">Privacy</Link></p>
+      <p className="foot">Courses by Trapline, checked with Stockfish. Opening names, game statistics and puzzles from the Lichess open database. <Link to="/privacy">Privacy</Link></p>
     </Page>
   );
 }

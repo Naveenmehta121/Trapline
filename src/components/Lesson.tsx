@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import Board from './Board';
 import { Cheer, Count, Icon, Stars } from './ui';
 import { Dock, WrongCard } from './Dock';
 import { StreakLine } from './Streak';
+import Teacher from './Teacher';
+import type { Mood } from './Knight';
 import { rankUrl } from './pieces';
 import { PATTERNS, chapters, evalText, isMine, moveNo, type Course, type Line } from '../lib/content';
 import { useLine, type Mode } from '../lib/useLine';
@@ -108,14 +110,13 @@ export function Reward({ mode, mistakes, line, due, scored = true, children }: {
           {scored && <p className="gain">+<Count to={earned} /> XP</p>}
         </div>
       </div>
+      <div className="acts">{children}</div>
       {scored && <div className="xpline">
         <span><motion.i initial={{ scaleX: up || still ? 0 : was.part }} animate={{ scaleX: l.part }} transition={{ type: 'spring', stiffness: 60, damping: 16, delay: 0.45 }} /></span>
         <p><b>{up ? `Level ${l.n} reached` : `Level ${l.n}, ${l.rank}`}</b><small>{nextRank ? `${nextRank[0]} at level ${nextRank[1]}` : 'Highest rank'}</small></p>
       </div>}
-      {line.takeaway && <p className="take">{line.takeaway}</p>}
       {scored && <StreakLine />}
       {line.adv.length > 0 && <p className="soft">{evalText(line)}.{due && mode === 'recall' ? ` You will see this line again ${whenText(due)}.` : ''}</p>}
-      <div className="acts">{children}</div>
     </div>
   );
 }
@@ -125,11 +126,45 @@ export default function Lesson({ line, mode, rail, back, onFinish, onMode, known
   const { ply, at, view, setView, done, mine, auto, guide, them, lastTheirs, lastMine, sprung, tip, wrong } = g;
   const total = line.moves.length, flipped = g.board.side !== line.side;
   const shown = view !== null && at > 0 ? line.moves[at - 1] : null;
-  const state = wrong && view === null ? `w${wrong.uci}` : done && view === null ? 'done' : view !== null ? `v${at}` : mine || auto ? `m${ply}` : 'wait';
+  const over = done && view === null && !auto;
+  const pct = !!lastTheirs?.pct && lastTheirs.pct < 97 && <span className="pct"> {lastTheirs.pct}% of players choose this.</span>;
+
+  // What the teacher says. While the other side moves, the last words stay in the bubble.
+  let id: string, mood: Mood = 'idle', say: ReactNode;
+  const last = useRef<{ id: string; mood: Mood; say: ReactNode } | null>(null);
+  const waiting = !wrong && !over && view === null && !mine && !auto;
+  if (wrong && view === null) {
+    id = `w${wrong.uci}`; mood = 'oops';
+    say = <WrongCard san={wrong.san} why={wrong.why} onRestart={g.restart} />;
+  } else if (over) {
+    id = 'done'; mood = 'happy';
+    say = <><p className="lead">{line.takeaway || 'That is the whole line. Well played.'}</p></>;
+  } else if (view !== null) {
+    id = `v${at}`;
+    say = <div className="split"><p className="now">{shown ? <><b>{moveNo(at - 1)} {shown.san}</b> {shown.note}</> : 'This is the starting position.'}</p><button className="b2" onClick={() => setView(null)}>Back to my move</button></div>;
+  } else if (tip) {
+    id = `t${ply}${tip}`; mood = 'think';
+    say = <p className="now">{tip}</p>;
+  } else {
+    id = `m${ply}`; mood = sprung ? 'happy' : !guide && mine ? 'think' : 'idle';
+    say = (
+      <>
+        {ply === 0 && <p className={mine ? '' : 'lead'}>{line.goal}</p>}
+        {sprung && <p className="snap"><Icon n="trap" size={17} />{them} stepped into the trap</p>}
+        {lastMine?.note && <p className="theirs"><b>{lastMine.san}.</b> {lastMine.note}</p>}
+        {lastTheirs && <p className="theirs"><b>{them} played {lastTheirs.san}.</b> {lastTheirs.note}{pct}</p>}
+        {auto ? ply === 0 ? null : !lastTheirs && <p className="now"><b>{line.moves[ply - 1].san}</b> {line.moves[ply - 1].note}</p>
+          : mine && <p className="now">{guide ? <><b>Play {g.next.san}.</b> {g.next.note}</> : <b>{sprung ? 'Now punish it.' : 'Your move.'}</b>}</p>}
+      </>
+    );
+  }
+  if (waiting && ply > 0 && last.current) { id = last.current.id; mood = 'idle'; say = <div className="old">{last.current.say}</div>; }
+  useEffect(() => { if (!waiting) last.current = { id, mood, say }; });
   return (
-    <div className={`lesson${rail ? '' : ' bare'}${done && view === null && !auto ? ' over' : ''}`}>
+    <div className={`lesson${rail ? '' : ' bare'}${over ? ' over' : ''}`}>
       {rail}
       <div className="table-top">
+        <Teacher id={id} mood={mood} quiet={waiting}>{say}</Teacher>
         {line.adv.length > 0 && <Advantage line={line} at={at} flip={g.board.side === 'black'} />}
         <div className="table-board"><Board {...g.board} /></div>
         <div className="steps" role="img" aria-label={`Move ${Math.min(ply + 1, total)} of ${total}`}>
@@ -146,40 +181,12 @@ export default function Lesson({ line, mode, rail, back, onFinish, onMode, known
             <button aria-pressed={mode === 'recall'} onClick={() => onMode('recall')}>From memory{known && <Icon n="check" size={15} />}</button>
           </div>}
         </header>
-        <div className="talk" aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={state} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
-              {wrong && view === null ? (
-                <WrongCard san={wrong.san} why={wrong.why} onRestart={g.restart} />
-              ) : done && view === null && !auto ? (
-                finished(g.mistakes, g.restart)
-              ) : view !== null ? (
-                <><p className="move">{shown ? <><small>{moveNo(at - 1)}</small>{shown.san}</> : 'Starting position'}</p>{shown?.note && <p>{shown.note}</p>}<button className="b2" onClick={() => setView(null)}>Back to the current move</button></>
-              ) : mine || auto ? (
-                <>
-                  {ply === 0 && line.goal && <p className="goal">{line.goal}</p>}
-                  {lastMine?.note && <p className="soft"><b>{lastMine.san}</b> {lastMine.note}</p>}
-                  {lastTheirs && (
-                    <div className={`theirs${sprung ? ' slip' : ''}`}>
-                      {sprung && <p className="snap"><Icon n="trap" size={18} />{them} stepped into it</p>}
-                      <p><b>{them} played {lastTheirs.san}.</b> {lastTheirs.note}</p>
-                      {!!lastTheirs.pct && lastTheirs.pct < 97 && <p className="often" style={{ '--v': `${lastTheirs.pct}%` } as CSSProperties}><i />{lastTheirs.pct}% of players choose this</p>}
-                    </div>
-                  )}
-                  {auto ? <p className="soft">Watching the line. It starts again when it ends.</p> : guide ? (
-                    <div className="yours"><p className="move"><small>Play</small>{g.next.san}</p>{g.next.note && <p>{g.next.note}</p>}</div>
-                  ) : <p className="move">{sprung ? 'Now punish it' : 'Your move'}</p>}
-                </>
-              ) : ply === 0 ? <p className="goal">{line.goal}</p> : <p className="soft waiting"><i /><i /><i /><span className="sr">{them} is thinking</span></p>}
-            </motion.div>
-          </AnimatePresence>
-          <AnimatePresence>{tip && !done && <motion.p className="nudge" key={tip} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>{tip}</motion.p>}</AnimatePresence>
-        </div>
+        {over ? <div className="talk">{finished(g.mistakes, g.restart)}</div> : line.goal && ply > 0 && <p className="aim"><b>Goal</b>{line.goal}</p>}
         <Sheet line={line} shown={ply} at={at} onPick={(p) => setView(p >= ply ? null : p)} />
         <footer className="side-foot">
           <Dock items={[
             { icon: 'repeat', label: 'Restart', on: g.restart, off: ply === 0 && !wrong, key: 'r' },
-            auto ? { icon: 'close', label: 'Stop', on: g.restart } : guide ? { icon: 'play', label: 'Show me', on: () => { g.restart(); g.setAuto(true); } }
+            auto ? { icon: 'close', label: 'Stop', on: g.restart } : guide ? { icon: 'play', label: 'Watch', on: () => { g.restart(); g.setAuto(true); } }
               : { icon: 'bulb', label: g.hint ? 'Show it' : 'Hint', on: g.askHint, off: !mine || !!wrong || g.hint >= 2, key: 'h' },
             { icon: 'back', label: 'Back', on: () => setView(Math.max(0, at - 1)), off: at === 0 },
             { icon: 'next', label: 'Forward', on: () => setView(at + 1 >= ply ? null : at + 1), off: view === null },

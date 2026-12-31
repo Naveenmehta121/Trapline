@@ -2,7 +2,7 @@
   "name": "trapline",
   "private": true,
   "version": "1.0.0",
-  "description": "TrapLine: a free chess opening and trap trainer",
+  "description": "Trapline: a free chess opening and trap trainer",
   "type": "module",
   "scripts": {
     "content": "node scripts/build-content.mjs",

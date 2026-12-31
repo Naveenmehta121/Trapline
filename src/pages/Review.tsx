@@ -42,7 +42,7 @@ export default function Review() {
         <h1>{did ? 'Session finished' : upcoming ? 'Nothing is due right now' : 'Your reviews will show up here'}</h1>
         <p>{did ? `You played ${played} ${played === 1 ? 'line' : 'lines'}, ${clean} without a slip.`
           : upcoming ? `The next line is due ${new Date(upcoming).toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' })}. Learn something new in the meantime.`
-          : 'Learn a line and TrapLine brings it back just before you would forget it.'}</p>
+          : 'Learn a line and Trapline brings it back just before you would forget it.'}</p>
         <div className="row mid">
           <Link className="btn go" to={course ? `/opening/${course.slug}` : upcoming ? '/openings' : `/learn/${first.slug}/${first.lines[0].id}`}>{course ? 'Back to the course' : upcoming ? 'Choose an opening' : 'Learn your first line'}</Link>
           <Link className="btn" to="/puzzles">Solve puzzles</Link>

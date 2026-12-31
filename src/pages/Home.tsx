@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import QuickPuzzle from '../components/QuickPuzzle';
 import Finder from '../components/Finder';
-import { LogoSlot } from '../components/TopBar';
+import { Logo } from '../components/Logo';
 import { MiniBoard } from '../components/Board';
 import { rankUrl } from '../components/pieces';
 import { Icon, Page, useTitle } from '../components/ui';
 import { allLines, courseBySlug, courses, lineKey, ordered, traps, type Course, type Line } from '../lib/content';
 import { RANKS, dayStreak, dueLines, levelOf, statusOf, useStore } from '../lib/store';
 import { Segments } from './Openings';
+import { FAQ } from '../lib/seo';
 import hero from '../assets/hero.webp';
 
 /** Short, forcing traps make the best warm-up. The pick changes once a day. */
@@ -46,7 +47,7 @@ export default function Home() {
           <motion.h1 {...rise(0)}>{learned ? (due ? `${due} ${due === 1 ? 'line is' : 'lines are'} ready to review` : 'What will you spring today?') : 'Learn openings. Spring traps.'}</motion.h1>
           <motion.p {...rise(1)}>{learned
             ? streak > 1 ? `You have trained ${streak} days in a row. Keep it going.` : 'A few minutes a day is enough to make a line stick.'
-            : 'Play every move on the board, see why it works, and know what to do when your opponent slips. Free, with no account.'}</motion.p>
+            : 'Play every move on the board, see why it works, and know what to do when your opponent slips. Completely free.'}</motion.p>
           <motion.div {...rise(2)} className="hero-acts">
             {due > 0 && <Link className="b2 main xl" to="/review"><Icon n="repeat" size={20} />Review now</Link>}
             {learned > 0 && resume[0] ? <Link className={`b2 xl ${due ? 'glass' : 'main'}`} to={`/learn/${resume[0].c.slug}/${resume[0].l.id}`}><Icon n="play" size={20} />Continue the {resume[0].c.title}</Link>
@@ -110,7 +111,8 @@ export default function Home() {
           })}</ol>
         </div>
       </section>
-      <footer className="end"><div className="wrap"><span className="bar-brand"><LogoSlot />TrapLine</span><nav aria-label="Footer"><Link to="/openings">Openings</Link><Link to="/traps">Traps</Link><Link to="/puzzles">Puzzles</Link><Link to="/library">Library</Link><Link to="/progress">Progress and settings</Link></nav><p>Free for everyone. Your progress stays in this browser.</p></div></footer>
+      <section className="wrap faq"><h2>Completely free, for everyone</h2><div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}<Icon n="next" size={18} /></summary><p>{a}</p></details>)}</div></section>
+      <footer className="end"><div className="wrap"><span className="bar-brand"><Logo /></span><nav aria-label="Footer"><Link to="/openings">Openings</Link><Link to="/traps">Traps</Link><Link to="/puzzles">Puzzles</Link><Link to="/library">Library</Link><Link to="/progress">Progress and settings</Link></nav><p>Completely free. No paid plan, no ads.</p></div></footer>
     </Page>
   );
 }

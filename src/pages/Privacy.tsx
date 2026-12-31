@@ -6,9 +6,9 @@ export default function Privacy() {
   return (
     <Page className="prose">
       <h1>Privacy</h1>
-      <p className="lead">TrapLine works without an account, and it has no ads and no tracking.</p>
-      <h2>Without an account</h2>
-      <p>Your progress, streak and settings are stored only in your browser. They are never sent to us.</p>
+      <p className="lead">Trapline has no ads and no tracking. You can learn your first five lines without an account.</p>
+      <h2>Your progress</h2>
+      <p>Your progress, streak and settings are stored only in your browser. They are never sent to us, even when you are logged in.</p>
       <h2>With an account</h2>
       <p>We keep your name and your email address so that you can log in. Google Firebase stores them for us and handles your password, which we never see. Firebase also notes the internet address and the time of your logins to keep accounts safe.</p>
       <h2>Delete your data</h2>
