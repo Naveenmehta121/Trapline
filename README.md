@@ -1,57 +1,102 @@
 # TrapLine
 
-A free chess opening and trap trainer. You learn every line by playing it on the board: 28 courses, 765 lines, 405 traps, plus 4480 puzzles, spaced review, a sprint and a computer opponent.
+**Learn chess openings and their traps by playing them on the board. Free, in the browser, no account needed.**
 
-## Run it
+### [Play now: naveenmehta121.github.io/Trapline](https://naveenmehta121.github.io/Trapline/)
 
-    npm install
-    npm run dev
+![The TrapLine home page](docs/images/home.jpg)
 
-## Host it
+| 28 openings | 765 lines | 405 traps | 4,480 puzzles |
+|---|---|---|---|
 
-`npm run build` creates `dist/`, a plain static site that works on any host and in any sub-folder.
+## What you can do
 
-- **GitHub Pages**: Settings > Pages > Source: GitHub Actions. Every push to `main` then deploys.
-- **Netlify, Vercel, Cloudflare Pages**: build command `npm run build`, output folder `dist`.
+- **Learn lines by playing them.** You make every move yourself, and short notes say why it is played.
+- **Spring traps.** Each trap shows the mistake people make and how to punish it.
+- **See why a move is wrong.** Arrows show your move and the reply that beats it. Then you start again from move one.
+- **Remember what you learned.** Lines come back for review just before you would forget them.
+- **Solve puzzles** from real games, sorted by opening and matched to your rating.
+- **Race the clock** in a 90-second sprint, or **play the computer** in the opening you are learning.
+- **Keep a streak.** One line or puzzle a day keeps the flame burning. XP, levels and badges mark your progress.
+- **Use it offline.** After the first visit it works without a connection and can be installed like an app.
 
-There is no server of our own. Progress is stored in each visitor's browser; the Progress page can back it up and restore it. Accounts are optional, see below.
+| A wrong move, explained | An opening course |
+|---|---|
+| ![Arrows show why a move is wrong](docs/images/wrong-move.jpg) | ![The Jobava London course](docs/images/opening.jpg) |
 
-## Add or change lines
+New here? Read the [player guide](docs/GUIDE.md).
 
-Courses are text files in `content/openings`. Copy a `== trap:` block, write the moves with `{notes}`, then:
+## The openings
 
-    npm run content        # checks that every move is legal
-    npm run check:engine   # checks the lines with Stockfish (needs a native stockfish)
-    npm test
+<details open>
+<summary><b>For White (15)</b></summary>
 
-`chapter: Name | e4 e5 Nf3` at the top of a course groups the lines that start with those moves.
+| Opening | Level | Lines | Traps |
+|---|---|---|---|
+| Beat the Caro-Kann | Beginner | 28 | 16 |
+| Beat the Dutch | Beginner | 25 | 13 |
+| Danish Gambit | Beginner | 27 | 15 |
+| Fried Liver & Two Knights | Beginner | 26 | 14 |
+| Italian Game | Beginner | 28 | 17 |
+| Jobava London | Beginner | 33 | 14 |
+| London System | Beginner | 27 | 15 |
+| Queen's Gambit | Beginner | 28 | 15 |
+| Scotch Game & Gambit | Beginner | 27 | 15 |
+| Smith-Morra Gambit | Beginner | 27 | 16 |
+| Vienna Game & Gambit | Beginner | 29 | 16 |
+| Beat the French | Intermediate | 26 | 13 |
+| Evans Gambit | Intermediate | 26 | 13 |
+| King's Gambit | Intermediate | 28 | 15 |
+| Ruy Lopez | Intermediate | 29 | 16 |
 
-## Rebuild the data (optional)
+</details>
 
-These use the free Lichess database (https://database.lichess.org) and are only needed to refresh the content.
+<details>
+<summary><b>For Black (13)</b></summary>
 
-    npm run puzzles -- puzzles.csv                      # picks the puzzles for each opening
-    BOOK=book.tsv node scripts/grow-lines.mjs drafts     # proposes new variations and traps as drafts
-    BOOK=book.tsv node scripts/popularity.mjs            # how often each reply is played
+| Opening | Level | Lines | Traps |
+|---|---|---|---|
+| Budapest Gambit | Beginner | 26 | 13 |
+| Caro-Kann Defence | Beginner | 26 | 12 |
+| Englund Gambit | Beginner | 28 | 15 |
+| Italian for Black | Beginner | 29 | 16 |
+| Queen's Gambit Declined | Beginner | 27 | 14 |
+| Scandinavian Defence | Beginner | 26 | 14 |
+| Stafford Gambit | Beginner | 28 | 15 |
+| Survival Kit for Black | Beginner | 28 | 15 |
+| Albin Countergambit | Intermediate | 25 | 12 |
+| French Defence | Intermediate | 27 | 14 |
+| King's Indian Defence | Intermediate | 27 | 14 |
+| Sicilian Defence | Intermediate | 27 | 14 |
+| Spanish for Black | Intermediate | 27 | 14 |
 
-`book.tsv` has one row per position: the first four FEN fields, a tab, then `move:whiteWins:draws:blackWins` separated by commas.
+</details>
 
-## Mobile app
+The replies you meet are the ones club players choose most, counted from Lichess games. Stockfish has checked every line. Where an opening is risky with best play, the course says so.
 
-The site already installs to a phone's home screen. For the app stores, wrap `dist/` with [Capacitor](https://capacitorjs.com).
+## Run it on your computer
 
-See [CREDITS.md](CREDITS.md) for the work this builds on.
+You need [Node.js](https://nodejs.org) 22 or newer.
 
-## Turn on accounts (optional)
+```bash
+git clone https://github.com/Naveenmehta121/Trapline.git
+cd Trapline
+npm install
+npm run dev
+```
 
-Sign-in uses Firebase Authentication, which is free for a site like this. The site works without it.
+`npm test` runs the checks and `npm run build` creates the finished site in `dist/`.
 
-1. Go to <https://console.firebase.google.com> and create a project. Google Analytics is not needed.
-2. Open **Authentication**, press **Get started**, and switch on **Google** and **Email/Password**.
-3. Under **Authentication > Settings > Authorized domains**, add the address of your site, for example `your-name.github.io`.
-4. Under **Project settings > General > Your apps**, add a web app and copy `apiKey`, `authDomain`, `projectId` and `appId` into `src/firebase-config.ts`. These values are meant to be public.
-5. Remove `localhost` from the authorized domains once the site is live, and set the minimum password length to 8 under **Settings > Password policy**.
+To add lines, host your own copy or switch on accounts, read the [developer guide](docs/DEVELOPMENT.md).
 
-Stay on the plain Firebase Authentication. The optional upgrade to Identity Platform lowers the free allowance to 3,000 users a day.
+## Privacy
 
-Progress still lives in the browser; accounts do not move it between devices yet.
+There are no ads and no tracking. Progress stays in your browser. An account is optional and stores only a name and an email address, through Google Firebase. An account does not carry progress to another device yet.
+
+## Built with
+
+React, TypeScript and Vite. chess.js knows the rules, Stockfish finds the best replies and ts-fsrs plans the reviews. The puzzles, opening names and game statistics come from the open databases of Lichess. See [CREDITS.md](CREDITS.md) for sources and licences.
+
+## Feedback
+
+Found a mistake in a line, or miss an opening? [Open an issue](https://github.com/Naveenmehta121/Trapline/issues) and name the opening and the move.
