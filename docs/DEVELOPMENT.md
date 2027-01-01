@@ -20,7 +20,7 @@ Trapline is a static site. There is no server of our own: lines, puzzles and Sto
 | `content/openings` | The courses, one text file each |
 | `content/evals.json`, `content/popularity.json` | Engine scores and how often each reply is played |
 | `src/pages` | One file per page |
-| `src/components` | The board, the lesson, the puzzle, the teacher (`Knight.tsx`, `Teacher.tsx`), the streak and the controls |
+| `src/components` | The board, the lesson, the puzzle, the coach (`Coach.tsx`, `Teacher.tsx`; his faces are in `src/lib/coach.js`), the streak and the controls |
 | `src/lib` | Progress (`store.ts`), a line in play (`useLine.ts`), Stockfish (`engine.ts`), the reasons after a wrong move (`why.ts`), accounts (`account.ts`) |
 | `public/data` | Puzzles and opening names |
 | `public/engine` | Stockfish for the browser |

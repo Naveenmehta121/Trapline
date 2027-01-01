@@ -13,7 +13,7 @@
 
 ## What you can do
 
-- **Learn lines by playing them.** You make every move yourself, and the teacher above the board says why it is played.
+- **Learn lines by playing them.** You make every move yourself, and the coach above the board says why it is played.
 - **Spring traps.** Each trap shows the mistake people make and how to punish it.
 - **See why a move is wrong.** Arrows show your move and the reply that beats it. Then you start again from move one.
 - **Remember what you learned.** Lines come back for review just before you would forget them.

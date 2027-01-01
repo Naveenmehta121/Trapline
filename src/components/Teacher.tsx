@@ -1,20 +1,27 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { Knight, type Mood } from './Knight';
+import Coach from './Coach';
+import type { Face } from '../lib/coach';
 
-/** The teacher and the speech bubble above the board. A new `id` means something new is said. */
-export default function Teacher({ id, mood, quiet, children }: { id: string; mood: Mood; quiet?: boolean; children: ReactNode }) {
-  const [talking, setTalking] = useState(false);
+/** The coach and the speech bubble above the board. A new `id` means something new is said. */
+export default function Teacher({ id, face, quiet, children }: { id: string; face: Face; quiet?: boolean; children: ReactNode }) {
+  const [said, setSaid] = useState('');
+  const talking = !quiet && said !== id;
   useEffect(() => {
-    if (quiet) { setTalking(false); return; }
-    setTalking(true);
-    const t = setTimeout(() => setTalking(false), 1500);
+    if (quiet) return;
+    const t = setTimeout(() => setSaid(id), 1700);
     return () => clearTimeout(t);
   }, [id, quiet]);
+  // The board must not move, so the bubble keeps its height and long comments get smaller letters.
+  const bubble = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const b = bubble.current!, text = b.firstElementChild as HTMLElement;
+    for (const size of ['', 'small', 'tiny']) { b.dataset.size = size; if (text.offsetHeight <= b.clientHeight - 12) break; }
+  });
   return (
     <div className="coach-row">
-      <Knight key={mood === 'happy' || mood === 'oops' ? id : 'calm'} mood={mood} talking={talking} />
-      <div className="bubble" aria-live="polite">
+      <Coach face={face === 'explain' && !talking ? 'ready' : face} talking={talking} />
+      <div className="bubble" ref={bubble} aria-live="polite">
         <motion.div key={id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{children}</motion.div>
       </div>
     </div>

@@ -6,11 +6,11 @@ import { Cheer, Count, Icon, Stars } from './ui';
 import { Dock, WrongCard } from './Dock';
 import { StreakLine } from './Streak';
 import Teacher from './Teacher';
-import type { Mood } from './Knight';
+import type { Face } from '../lib/coach';
 import { rankUrl } from './pieces';
 import { PATTERNS, chapters, evalText, isMine, moveNo, type Course, type Line } from '../lib/content';
 import { useLine, type Mode } from '../lib/useLine';
-import { RANKS, earned, levelOf, statusOf, useStore } from '../lib/store';
+import { RANKS, earned, getState, levelOf, statusOf, useStore } from '../lib/store';
 
 type Props = {
   line: Line; mode: Mode; onFinish: (mistakes: number) => void;
@@ -130,23 +130,25 @@ export default function Lesson({ line, mode, rail, back, onFinish, onMode, known
   const pct = !!lastTheirs?.pct && lastTheirs.pct < 97 && <span className="pct"> {lastTheirs.pct}% of players choose this.</span>;
 
   // What the teacher says. While the other side moves, the last words stay in the bubble.
-  let id: string, mood: Mood = 'idle', say: ReactNode;
-  const last = useRef<{ id: string; mood: Mood; say: ReactNode } | null>(null);
+  let id: string, face: Face = 'explain', say: ReactNode;
+  const level = useStore((s) => levelOf(s.xp).n), levelBefore = useRef(level);
+  useEffect(() => { if (ply === 0) levelBefore.current = levelOf(getState().xp).n; }, [ply]);
+  const last = useRef<{ id: string; say: ReactNode } | null>(null);
   const waiting = !wrong && !over && view === null && !mine && !auto;
   if (wrong && view === null) {
-    id = `w${wrong.uci}`; mood = 'oops';
+    id = `w${wrong.uci}`; face = 'again';
     say = <WrongCard san={wrong.san} why={wrong.why} onRestart={g.restart} />;
   } else if (over) {
-    id = 'done'; mood = 'happy';
+    id = 'done'; face = level > levelBefore.current ? 'levelup' : mode === 'learn' ? 'learned' : g.mistakes === 0 ? 'recall' : 'slip';
     say = <><p className="lead">{line.takeaway || 'That is the whole line. Well played.'}</p></>;
   } else if (view !== null) {
     id = `v${at}`;
     say = <div className="split"><p className="now">{shown ? <><b>{moveNo(at - 1)} {shown.san}</b> {shown.note}</> : 'This is the starting position.'}</p><button className="b2" onClick={() => setView(null)}>Back to my move</button></div>;
   } else if (tip) {
-    id = `t${ply}${tip}`; mood = 'think';
+    id = `t${ply}${tip}`; face = 'hint';
     say = <p className="now">{tip}</p>;
   } else {
-    id = `m${ply}`; mood = sprung ? 'happy' : !guide && mine ? 'think' : 'idle';
+    id = `m${ply}`; face = sprung ? 'trap' : g.hint ? 'hint' : ply < 2 && mine && !auto ? 'hello' : !guide && mine ? 'yourmove' : 'explain';
     say = (
       <>
         {ply === 0 && <p className={mine ? '' : 'lead'}>{line.goal}</p>}
@@ -158,13 +160,13 @@ export default function Lesson({ line, mode, rail, back, onFinish, onMode, known
       </>
     );
   }
-  if (waiting && ply > 0 && last.current) { id = last.current.id; mood = 'idle'; say = <div className="old">{last.current.say}</div>; }
-  useEffect(() => { if (!waiting) last.current = { id, mood, say }; });
+  if (waiting && ply > 0 && last.current) { id = last.current.id; face = 'good'; say = <div className="old">{last.current.say}</div>; }
+  useEffect(() => { if (!waiting) last.current = { id, say }; });
   return (
     <div className={`lesson${rail ? '' : ' bare'}${over ? ' over' : ''}`}>
       {rail}
       <div className="table-top">
-        <Teacher id={id} mood={mood} quiet={waiting}>{say}</Teacher>
+        <Teacher id={id} face={face} quiet={waiting}>{say}</Teacher>
         {line.adv.length > 0 && <Advantage line={line} at={at} flip={g.board.side === 'black'} />}
         <div className="table-board"><Board {...g.board} /></div>
         <div className="steps" role="img" aria-label={`Move ${Math.min(ply + 1, total)} of ${total}`}>

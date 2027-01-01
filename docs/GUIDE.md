@@ -33,7 +33,7 @@ Every opening has two kinds of lines:
 
 There are two ways to play a line:
 
-- **Learn it** shows an arrow for your next move, and the teacher above the board explains it.
+- **Learn it** shows an arrow for your next move, and the coach above the board explains it.
 - **From memory** hides the help. Ask for a **Hint** if you are stuck.
 
 A line counts as **known** after two runs in a row from memory without a mistake.

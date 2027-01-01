@@ -1,34 +1,23 @@
-/* The teacher above the board and the speech bubble. */
-.coach-row { grid-column: 1 / -1; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: end; height: var(--talk); }
-.knight { width: 100%; max-height: 100%; overflow: visible; display: block; }
+/* The coach above the board and the speech bubble. */
+.coach-row { grid-column: 1 / -1; display: grid; grid-template-columns: var(--talk) minmax(0, 1fr); gap: 18px; grid-template-rows: 100%; align-items: end; height: var(--talk); }
+.coach-face { aspect-ratio: 1; width: 100%; overflow: hidden; border-radius: 22px; background: radial-gradient(75% 75% at 50% 38%, rgb(255 255 255 / 0.1), transparent) var(--tile, #2c363d); transition: background-color 0.35s; }
+.coach-face svg { display: block; width: 100%; height: 100%; animation: coach-in 0.25s; } @keyframes coach-in { from { opacity: 0; } }
+.coach-face.tone-good { --tile: #1c4a49; } .coach-face.tone-bad { --tile: #55302f; } .coach-face.tone-result { --tile: #55452a; }
 .bubble { position: relative; align-self: stretch; display: grid; align-content: center; padding: 10px 22px; border-radius: 22px; background: #f6f2e8; color: #1b2030; font-size: 17px; line-height: 1.4; box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.7); }
 .bubble::before { content: ''; position: absolute; left: -13px; bottom: 30px; width: 24px; height: 22px; background: inherit; clip-path: polygon(100% 0, 100% 100%, 0 78%); }
 :root[data-theme='light'] .bubble { background: #1f2638; color: #f6f4ee; box-shadow: none; }
 .bubble p { margin: 0; text-wrap: pretty; } .bubble p + p { margin-top: 5px; } .bubble .theirs { color: inherit; } .bubble b { font-weight: 700; color: inherit; }
 .bubble .lead { color: inherit; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.32; } .bubble .now { font-size: 19px; font-weight: 520; letter-spacing: -0.01em; line-height: 1.34; } .bubble .now b { color: #c4002f; } :root[data-theme='light'] .bubble .now b { color: #ff8096; }
-.bubble .snap { color: #c4002f; font-size: 15.5px; } :root[data-theme='light'] .bubble .snap { color: #ff8096; } .bubble .pct { font-size: 14.5px; font-weight: 520; color: inherit; background: none; }
+.bubble .snap { color: #c4002f; font-size: 15.5px; } :root[data-theme='light'] .bubble .snap { color: #ff8096; } .bubble .pct { display: inline; font-size: 14.5px; font-weight: 520; color: inherit; }
 .bubble .old { opacity: 0.45; transition: opacity 0.3s 0.25s; }
 .bubble .wrong { grid-template-columns: 1fr auto; gap: 3px 20px; justify-items: stretch; align-items: center; } .bubble .wrong > * { grid-column: 1; } .bubble .wrong h2 { font-size: 21px; gap: 9px; } .bubble .wrong h2 i { width: 24px; height: 24px; } .bubble .wrong h2 svg { width: 14px; height: 14px; }
 .bubble .wrong p { font-size: 17px; line-height: 1.36; } .bubble .wrong .soft { color: inherit; opacity: 0.7; } .bubble .wrong .key { color: inherit; font-size: 13.5px; opacity: 0.85; } .bubble .b2 { min-height: 46px; width: auto; margin: 0; background: #1f2638; color: #f6f4ee; } .bubble .b2:hover:not(:disabled) { background: #323b55; } :root[data-theme='light'] .bubble .b2 { background: #f6f2e8; color: #1b2030; } .bubble .wrong .b2 { grid-column: 2; grid-row: 1 / 5; }
 .bubble .split { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
 
-.kn-edge path, .kn-edge rect, path.kn-edge { fill: #f6f2e8; stroke: #f6f2e8; stroke-width: 7; stroke-linejoin: round; } .kn-shadow { fill: rgb(0 0 0 / 0.28); }
-.kn-mane path { fill: #e4003a; stroke: #f6f2e8; stroke-width: 3; stroke-linejoin: round; } .kn-smile, .kn-joy, .kn-brow { fill: none; stroke: #f6f2e8; stroke-width: 4; stroke-linecap: round; } .kn-smile { stroke-width: 3; stroke: #0f1424; } .kn-joy { stroke-width: 6; opacity: 0; } .kn-cheek { fill: #ff4d6d; opacity: 0; transition: opacity 0.2s; }
-.knight g, .knight path { transform-box: view-box; } .kn-body { transform-origin: 98px 170px; transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); } .kn-head { transform-origin: 92px 104px; transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); } .kn-jaw { transform-origin: 124px 110px; fill: #1a2033; stroke: #f6f2e8; stroke-width: 7; stroke-linejoin: round; paint-order: stroke; } .kn-ear { transform-origin: 80px 56px; } .kn-crown { transform-origin: 104px 40px; } .kn-eye { transform-origin: 121px 76px; } .kn-brow { transform-origin: 118px 54px; transition: transform 0.2s; } .kn-pupil { transition: transform 0.25s; } .kn-all { transform-origin: 98px 212px; }
-.kn-body { animation: kn-breathe 3.4s ease-in-out infinite; } .kn-eye { animation: kn-blink 4.6s infinite; } .kn-ear { animation: kn-ear 5.300s infinite; }
-.talking .kn-jaw { animation: kn-talk 0.24s ease-in-out infinite alternate; } .talking .kn-body { animation: kn-nod 0.9s ease-in-out infinite; }
-.happy .kn-eye { opacity: 0; } .happy .kn-joy, .happy .kn-cheek { opacity: 1; } .happy .kn-all { animation: kn-hop 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) 2; } .happy .kn-crown { animation: kn-toss 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) 2; } .happy .kn-jaw { transform: rotate(7deg); }
-.oops .kn-head { transform: translateY(2px); } .oops .kn-brow { transform: rotate(-16deg) translateY(-4px); } .oops .kn-body { animation: kn-shake 0.42s ease-in-out 2; } .oops .kn-ear { animation: none; transform: rotate(-26deg); } .oops .kn-crown { transform: rotate(9deg) translate(2px, 1px); }
-.think .kn-pupil { transform: translate(1px, -6px); } .think .kn-body { animation: none; transform: rotate(-4deg); } .think .kn-brow { transform: translateY(-5px); }
-@keyframes kn-breathe { 50% { transform: scale(1.012, 0.985) rotate(0.8deg); } }
-@keyframes kn-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.06); } }
-@keyframes kn-ear { 0%, 86%, 100% { transform: none; } 90% { transform: rotate(-14deg); } 94% { transform: rotate(6deg); } }
-@keyframes kn-talk { from { transform: rotate(0); } to { transform: rotate(11deg) translateY(2px); } }
-@keyframes kn-nod { 30% { transform: rotate(-2.5deg); } 70% { transform: rotate(2deg); } }
-@keyframes kn-hop { 0%, 100% { transform: scale(1.05, 0.94); } 45% { transform: translateY(-20px) scale(0.97, 1.05); } 80% { transform: none; } }
-@keyframes kn-toss { 0%, 25%, 100% { transform: none; } 60% { transform: translateY(-12px) rotate(8deg); } }
-@keyframes kn-shake { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
-@media (prefers-reduced-motion: reduce) { .knight * { animation: none !important; transition: none !important; } }
-@media (max-width: 860px) { .coach-row { grid-template-columns: 66px minmax(0, 1fr); gap: 14px; } .bubble { padding: 8px 14px; font-size: 15px; line-height: 1.32; border-radius: 18px; } .bubble .lead, .bubble .now { font-size: 16px; line-height: 1.3; } .bubble .wrong p { font-size: 15px; } .bubble .wrong { gap: 2px 10px; } .bubble .wrong h2 { font-size: 18px; } .bubble .wrong .key { display: none; } .bubble .b2 { padding-inline: 14px; font-size: 14.5px; } .bubble .pct { font-size: 14.5px; font-weight: 520; color: inherit; background: none; } }
+@media (max-width: 860px) { .coach-row { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; } .bubble { padding: 8px 14px; font-size: 15px; line-height: 1.32; border-radius: 18px; } .bubble .lead, .bubble .now { font-size: 16px; line-height: 1.3; } .bubble .wrong p { font-size: 15px; } .bubble .wrong { gap: 2px 10px; } .bubble .wrong h2 { font-size: 18px; } .bubble .wrong .key { display: none; } .bubble .b2 { padding-inline: 14px; font-size: 14.5px; } .bubble .pct { display: none; } }
 @media (max-width: 860px) { .coach-row { width: calc(100vw - 24px); justify-self: center; } }
-@media (max-width: 380px) { .coach-row { grid-template-columns: 54px minmax(0, 1fr); } .bubble { padding: 6px 12px; } .bubble, .bubble .now, .bubble .lead, .bubble .wrong p { font-size: 14px; line-height: 1.27; } }
+@media (max-width: 380px) { .coach-row { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; } .bubble { padding: 6px 12px; } .bubble, .bubble .now, .bubble .lead, .bubble .wrong p { font-size: 14px; line-height: 1.27; } }
+.bubble[data-size='small'], .bubble[data-size='small'] :is(p, .pct) { font-size: 15.5px; line-height: 1.28; } .bubble[data-size='tiny'], .bubble[data-size='tiny'] :is(p, .pct) { font-size: 14px; line-height: 1.22; } .bubble:is([data-size='small'], [data-size='tiny']) p + p { margin-top: 2px; }
+@media (max-width: 860px) { .bubble[data-size='small'], .bubble[data-size='small'] :is(p, .pct) { font-size: 13.5px; line-height: 1.24; } .bubble[data-size='tiny'], .bubble[data-size='tiny'] :is(p, .pct) { font-size: 12.5px; line-height: 1.18; } }
+@media (max-width: 860px) { .bubble .wrong { grid-template-columns: 1fr auto; gap: 5px 8px; } .bubble .wrong p { grid-column: 1 / -1; } .bubble .wrong .b2 { grid-row: 1; min-height: 38px; padding-inline: 12px; } .bubble .wrong h2 { white-space: nowrap; font-size: 17px; gap: 7px; } .bubble .wrong h2 i { width: 20px; height: 20px; } }
+@media (max-width: 860px) { .bubble .wrong .b2 { font-size: 13.5px; } .bubble .wrong .b2 svg { display: none; } }

@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { Icon, Page, useTitle } from '../components/ui';
-import { Knight } from '../components/Knight';
+import Coach from '../components/Coach';
 import { allLines, traps } from '../lib/content';
 import { FREE_LINES } from '../lib/site';
 import hero from '../assets/hero.webp';
@@ -33,7 +33,7 @@ export default function Login({ fresh = false, gate = false }: { fresh?: boolean
   const go = (m: typeof mode) => { setMode(m); setErr(''); setSent(false); };
   return (
     <Page className="full login">
-      {gate ? <aside className="gate"><p>You learned {FREE_LINES} lines. Keep going.</p><Knight mood="happy" talking={false} /></aside> : <aside><img src={hero} alt="" /><p>Play every line. Spring every trap.</p></aside>}
+      {gate ? <aside className="gate"><p>You learned {FREE_LINES} lines. Keep going.</p><Coach face="won" /></aside> : <aside><img src={hero} alt="" /><p>Play every line. Spring every trap.</p></aside>}
       <section>
         <h1>{mode === 'in' ? 'Welcome back' : mode === 'up' ? 'Create your free account' : 'Reset your password'}</h1>
         {mode === 'up' && <ul className="perks"><li><Icon n="check" size={18} />All {allLines.length} lines and {traps.length} traps</li><li><Icon n="check" size={18} />Completely free. No card, no paid plan</li>{gate && <li><Icon n="check" size={18} />The progress you made here stays</li>}</ul>}
