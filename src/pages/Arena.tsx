@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Chess } from 'chess.js';
-import { AnimatePresence, motion } from 'motion/react';
 import Board, { type Arrow, type Fx, type Move } from '../components/Board';
+import Teacher from '../components/Teacher';
+import { Dock } from '../components/Dock';
+import type { Face } from '../lib/coach';
 import MoveList from '../components/MoveList';
-import { Icon, Page, useTitle } from '../components/ui';
+import { Page, useTitle } from '../components/ui';
 import { START, allLines, courseBySlug, courses, isMine, posKey, type Side } from '../lib/content';
 import { Engine, STRENGTHS, type Strength } from '../lib/engine';
 import { usePace } from '../lib/store';
@@ -106,31 +108,26 @@ export default function Arena() {
   const fen = at === sans.length ? game.fen() : at ? hist[at - 1].after : START;
   const lm = at ? { from: hist[at - 1].from, to: hist[at - 1].to } : null;
   const result = !over ? '' : game.isCheckmate() ? (game.turn() === me ? 'Checkmated. Take it back and try again.' : 'Checkmate. You won.') : 'Draw.';
+  const fresh = sans.length === opening.length;
+  const face: Face = err ? 'again' : over ? (!game.isCheckmate() ? 'draw' : game.turn() === me ? 'lost' : 'won') : hint ? 'hint'
+    : note?.tone === 'off' && myTurn ? 'careful' : !myTurn && !inBook ? 'thinking' : fresh ? 'hello' : inBook ? 'book' : 'ready';
+  const says = err ? err : over ? result : hint ? 'Follow the arrow.' : note ? note.text
+    : fresh && inBook ? 'The computer answers with real lines from the course, including the mistakes. When the book ends, Stockfish takes over.'
+    : inBook ? 'You are still in the book.' : 'You are out of the book. Stockfish is playing now.';
   return (
-    <Page className="play">
+    <Page className="play arena">
       <div className="stage">
         <div className="stage-board">
+          <Teacher id={says} face={face} quiet={!myTurn && !over && !err}>
+            {err ? <div className="split"><p>{err}</p><button className="b2" onClick={() => { eng.current?.quit(); eng.current = null; setErr(''); setTry((n) => n + 1); }}>Try again</button></div>
+              : <p className={over ? 'lead' : 'now'}>{says}</p>}
+          </Teacher>
           <Board fen={fen} side={side} movable={myTurn && view === null ? me : null} onMove={onMove} lastMove={lm} fx={fx} pace={pace} arrows={hint && view === null ? [hint] : []}
             mated={game.isCheckmate() && view === null ? game.findPiece({ type: 'k', color: game.turn() })[0] : null} />
         </div>
         <section className="coach">
           <header className="lesson-head"><h1>{course ? `Play the ${course.title}` : opening.length ? 'Play on from here' : 'Play the computer'}</h1></header>
-          <div className="say" aria-live="polite">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={over ? 'o' : note?.text ?? (inBook ? 'b' : 'e')} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
-                {err ? <><p className="tip">{err}</p><button className="btn" onClick={() => { eng.current?.quit(); eng.current = null; setErr(''); setTry((n) => n + 1); }}>Try again</button></>
-                  : over ? <p className="ask">{result}</p>
-                  : note ? <p className={note.tone === 'off' ? 'tip' : 'ask'}>{note.text}</p>
-                  : <p className="them">{inBook ? 'The computer answers with real lines from the course, including the mistakes. When the book ends, Stockfish takes over.' : 'You are out of the book. Stockfish is playing now.'}</p>}
-              </motion.div>
-            </AnimatePresence>
-          </div>
           <MoveList sans={sans} shown={sans.length} at={at} onPick={(p) => setView(p >= sans.length ? null : p)} />
-          <div className="tools">
-            <button className="btn" onClick={ask} disabled={!myTurn}><Icon n="bulb" />Hint</button>
-            <button className="btn" onClick={undo} disabled={!canUndo}><Icon n="back" />Take back</button>
-            <button className="btn" onClick={reset}><Icon n="repeat" />New game</button>
-          </div>
           <div className="pz-filters">
             <label>Opening
               <select id="ar-course" value={slug} onChange={(e) => setQ(e.target.value ? { course: e.target.value } : { side }, { replace: true })}>
@@ -147,6 +144,11 @@ export default function Arena() {
               <select id="ar-side" value={side} onChange={(e) => setQ({ side: e.target.value, ...(from ? { line: from } : {}) }, { replace: true })}><option value="white">White</option><option value="black">Black</option></select>
             </label>}
           </div>
+          <Dock items={[
+            { icon: 'bulb', label: 'Hint', on: () => void ask(), off: !myTurn, key: 'h' },
+            { icon: 'back', label: 'Take back', on: undo, off: !canUndo },
+            { icon: 'repeat', label: 'New game', on: reset },
+          ]} />
         </section>
       </div>
     </Page>

@@ -13,9 +13,13 @@ export default function Teacher({ id, face, quiet, children }: { id: string; fac
     return () => clearTimeout(t);
   }, [id, quiet]);
   // The board must not move, so the bubble keeps its height and long comments get smaller letters.
-  const bubble = useRef<HTMLDivElement>(null);
+  const bubble = useRef<HTMLDivElement>(null), fitted = useRef('');
+  const [screen, setScreen] = useState(0);
+  useEffect(() => { const on = () => setScreen((n) => n + 1); addEventListener('resize', on); return () => removeEventListener('resize', on); }, []);
   useLayoutEffect(() => {
-    const b = bubble.current!, text = b.firstElementChild as HTMLElement;
+    const b = bubble.current!, text = b.firstElementChild as HTMLElement, now = screen + text.textContent!;
+    if (fitted.current === now) return;
+    fitted.current = now;
     for (const size of ['', 'small', 'tiny']) { b.dataset.size = size; if (text.offsetHeight <= b.clientHeight - 12) break; }
   });
   return (

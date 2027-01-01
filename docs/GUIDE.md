@@ -68,6 +68,8 @@ Some openings and traps are risky if your opponent knows the answer. The course 
 - **Puzzles** come from real games. Choose an opening and a level, or leave the level on **For you** to get puzzles near your rating.
 - **Sprint** gives you 90 seconds and three chances. Positions appear one after another and you play the book move.
 - **Play** is a game against the computer in the opening you choose. It follows the book first, then Stockfish takes over. There are five strengths, from Beginner to Merciless.
+
+The coach is there too. He gives you the task, helps with hints, says what went wrong, and reacts when the time runs low or the game ends.
 - **Library** lets you look up openings by name.
 
 ## Streak, XP and badges

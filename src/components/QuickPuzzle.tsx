@@ -7,15 +7,19 @@ import { Dock, WrongCard } from './Dock';
 import type { Side } from '../lib/content';
 import { usePace } from '../lib/store';
 import { moveSound, play } from '../lib/sound';
+import Teacher from './Teacher';
+import type { Face } from '../lib/coach';
 import { ownArrow, whyWrong, type Why } from '../lib/why';
 
 type Props = {
   fen: string; moves: string[]; side: Side; intro: (solved: boolean) => ReactNode; after: ReactNode;
   onSolved?: (clean: boolean) => void; extra?: ReactNode; onNext: () => void; nextLabel?: string;
+  /** Puts the coach above the board. He says the task, and `done` at the end. */
+  coach?: { task: ReactNode; done: ReactNode };
 };
 let id = 1e6;
 /** Plays moves[0] for the opponent, then asks for moves[1], moves[3], ... */
-export default function QuickPuzzle({ fen, moves, side, intro, after, onSolved, extra, onNext, nextLabel = 'Next puzzle' }: Props) {
+export default function QuickPuzzle({ fen, moves, side, intro, after, onSolved, extra, onNext, nextLabel = 'Next puzzle', coach }: Props) {
   const pace = usePace();
   const steps = useMemo(() => {
     const g = new Chess(fen);
@@ -65,16 +69,24 @@ export default function QuickPuzzle({ fen, moves, side, intro, after, onSolved, 
   const arrow = (u: string): Arrow => ({ from: u.slice(0, 2), to: u.slice(2, 4), tone: 'hint' });
   const cur = n ? steps[n - 1].fen : fen;
   const view: Side = flip ? (side === 'white' ? 'black' : 'white') : side;
+  const face: Face = wrong ? 'again' : solved ? (miss ? 'good' : 'solved') : !mine ? (n > 1 ? 'good' : 'ready') : here ? 'hint' : 'yourmove';
   return (
     <div className="stage quick">
       <div className="stage-board">
+        {coach && <Teacher id={wrong ? `w${wrong.uci}` : solved ? 'done' : `${n > 2}${here}`} face={face} quiet={!mine && !solved}>
+          {wrong ? <WrongCard san={wrong.san} why={wrong.why} onRestart={restart} />
+            : solved ? <p className="lead">{coach.done}</p>
+            : here && mine ? <p className="now"><b>{here === 1 ? 'Look at the piece that glows.' : 'Follow the arrow.'}</b></p>
+            : n > 2 ? <p className="now"><b>Good.</b> Now find the next move.</p>
+            : <p className="now">{coach.task}</p>}
+        </Teacher>}
         <Board fen={cur} side={view} movable={mine && !wrong ? (side === 'white' ? 'w' : 'b') : null} onMove={tryMove} fx={fx} pace={pace}
           lastMove={n ? { from: moves[n - 1].slice(0, 2), to: moves[n - 1].slice(2, 4) } : null}
           arrows={wrong ? wrong.why?.arrows ?? [ownArrow(wrong.uci)] : mine && here >= 2 ? [arrow(moves[n])] : []}
           glow={mine && here === 1 && !wrong ? moves[n].slice(0, 2) : null} mated={solved && steps[n - 1].san.includes('#') ? king(steps[n - 1].fen) : null} />
       </div>
       <section className="coach">
-        {wrong ? <div className="say"><WrongCard san={wrong.san} why={wrong.why} onRestart={restart} /></div> : (
+        {wrong && !coach ? <div className="say"><WrongCard san={wrong.san} why={wrong.why} onRestart={restart} /></div> : (
           <motion.div key={String(solved)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="say">
             {solved && miss === 0 && <Cheer />}
             {intro(solved)}

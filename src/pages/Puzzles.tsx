@@ -63,12 +63,12 @@ export default function Puzzles() {
   const them = c.side === 'white' ? 'Black' : 'White';
   return (
     <Page className="play">
-      <QuickPuzzle key={cur.id + turn} fen={cur.fen} moves={cur.m} side={c.side} onSolved={solved} onNext={next}
+      <QuickPuzzle coach={{ task: <><b>{cur.mate ? `Mate in ${cur.mate}.` : `Punish ${them}’s mistake.`}</b> You play {c.side === 'white' ? 'White' : 'Black'}. Find the best move.</>, done: cur.mate ? 'Checkmate. Well played.' : 'Well found. That is the best move.' }}
+        key={cur.id + turn} fen={cur.fen} moves={cur.m} side={c.side} onSolved={solved} onNext={next}
         intro={(ok) => (
           <>
-            <p className="chips"><span className="chip risk">Rated {cur.r}</span><span className="chip">{c.title}</span>{ok && THEME[cur.t] && <span className="chip trap">{THEME[cur.t]}</span>}</p>
-            <h1>{ok ? 'Solved' : cur.mate ? `Mate in ${cur.mate}` : `Punish ${them}’s mistake`}</h1>
-            <p className="lead">{ok ? (cur.mate ? 'Checkmate.' : 'Well found.') : `You play ${c.side === 'white' ? 'White' : 'Black'}. Find the best move.`}</p>
+            <p className="chips"><span className="chip risk">Rated {cur.r}</span>{ok && <span className="chip">{c.title}</span>}{ok && THEME[cur.t] && <span className="chip trap">{THEME[cur.t]}</span>}</p>
+            <h1>{ok ? 'Solved' : c.title}</h1>
             {ok && <><XpBar /><p className="faint"><a href={`https://lichess.org/training/${cur.id}`} target="_blank" rel="noreferrer">See this puzzle on Lichess</a></p></>}
           </>
         )}

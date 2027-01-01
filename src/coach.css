@@ -1,23 +1,48 @@
-/* The coach above the board and the speech bubble. */
-.coach-row { grid-column: 1 / -1; display: grid; grid-template-columns: var(--talk) minmax(0, 1fr); gap: 18px; grid-template-rows: 100%; align-items: end; height: var(--talk); }
-.coach-face { aspect-ratio: 1; width: 100%; overflow: hidden; border-radius: 22px; background: radial-gradient(75% 75% at 50% 38%, rgb(255 255 255 / 0.1), transparent) var(--tile, #2c363d); transition: background-color 0.35s; }
-.coach-face svg { display: block; width: 100%; height: 100%; animation: coach-in 0.25s; } @keyframes coach-in { from { opacity: 0; } }
+/* The coach above the board and his speech bubble. --talk is the height of the row, --f the letter size. Both follow the screen. */
+:root { --talk: clamp(132px, 16dvh, 230px); --f: clamp(17px, 1.9dvh, 26px); --face: var(--talk); }
+.coach-row { grid-column: 1 / -1; display: grid; grid-template: 100% / var(--face) minmax(0, 1fr); gap: 18px; align-items: end; height: var(--talk); }
+.coach-face { aspect-ratio: 1; width: 100%; overflow: hidden; border-radius: 22px; background: radial-gradient(75% 75% at 50% 38%, rgb(255 255 255 / 0.1), transparent) var(--tile, #2c363d); transition: background-color 0.35s; } .coach-face svg { display: block; width: 100%; height: 100%; }
 .coach-face.tone-good { --tile: #1c4a49; } .coach-face.tone-bad { --tile: #55302f; } .coach-face.tone-result { --tile: #55452a; }
-.bubble { position: relative; align-self: stretch; display: grid; align-content: center; padding: 10px 22px; border-radius: 22px; background: #f6f2e8; color: #1b2030; font-size: 17px; line-height: 1.4; box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.7); }
+.bubble { position: relative; align-self: stretch; display: grid; align-content: center; padding: 10px 1.3em; border-radius: 22px; background: #f6f2e8; color: #1b2030; font-size: var(--f); line-height: 1.4; box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.7); }
 .bubble::before { content: ''; position: absolute; left: -13px; bottom: 30px; width: 24px; height: 22px; background: inherit; clip-path: polygon(100% 0, 100% 100%, 0 78%); }
 :root[data-theme='light'] .bubble { background: #1f2638; color: #f6f4ee; box-shadow: none; }
-.bubble p { margin: 0; text-wrap: pretty; } .bubble p + p { margin-top: 5px; } .bubble .theirs { color: inherit; } .bubble b { font-weight: 700; color: inherit; }
-.bubble .lead { color: inherit; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.32; } .bubble .now { font-size: 19px; font-weight: 520; letter-spacing: -0.01em; line-height: 1.34; } .bubble .now b { color: #c4002f; } :root[data-theme='light'] .bubble .now b { color: #ff8096; }
-.bubble .snap { color: #c4002f; font-size: 15.5px; } :root[data-theme='light'] .bubble .snap { color: #ff8096; } .bubble .pct { display: inline; font-size: 14.5px; font-weight: 520; color: inherit; }
+.bubble p { margin: 0; font-size: 1em; color: inherit; text-wrap: pretty; } .bubble p + p { margin-top: 0.3em; } .bubble b { font-weight: 700; color: inherit; }
+.bubble .lead { font-size: 1.17em; font-weight: 600; letter-spacing: -0.015em; line-height: 1.32; } .bubble .now { font-size: 1.12em; font-weight: 520; letter-spacing: -0.01em; line-height: 1.34; } .bubble .now b { color: #c4002f; } :root[data-theme='light'] .bubble .now b { color: #ff8096; }
+.bubble .snap { color: #c4002f; font-size: 0.92em; } :root[data-theme='light'] .bubble .snap { color: #ff8096; } .bubble .pct { display: inline; font-size: 0.86em; font-weight: 520; color: inherit; }
 .bubble .old { opacity: 0.45; transition: opacity 0.3s 0.25s; }
-.bubble .wrong { grid-template-columns: 1fr auto; gap: 3px 20px; justify-items: stretch; align-items: center; } .bubble .wrong > * { grid-column: 1; } .bubble .wrong h2 { font-size: 21px; gap: 9px; } .bubble .wrong h2 i { width: 24px; height: 24px; } .bubble .wrong h2 svg { width: 14px; height: 14px; }
-.bubble .wrong p { font-size: 17px; line-height: 1.36; } .bubble .wrong .soft { color: inherit; opacity: 0.7; } .bubble .wrong .key { color: inherit; font-size: 13.5px; opacity: 0.85; } .bubble .b2 { min-height: 46px; width: auto; margin: 0; background: #1f2638; color: #f6f4ee; } .bubble .b2:hover:not(:disabled) { background: #323b55; } :root[data-theme='light'] .bubble .b2 { background: #f6f2e8; color: #1b2030; } .bubble .wrong .b2 { grid-column: 2; grid-row: 1 / 5; }
+.bubble .b2 { min-height: 2.7em; width: auto; margin: 0; font-size: 0.94em; background: #1f2638; color: #f6f4ee; } .bubble .b2:hover:not(:disabled) { background: #323b55; } :root[data-theme='light'] .bubble .b2 { background: #f6f2e8; color: #1b2030; }
+.bubble .wrong { grid-template-columns: 1fr auto; gap: 3px 20px; justify-items: stretch; align-items: center; } .bubble .wrong > * { grid-column: 1; } .bubble .wrong .b2 { grid-column: 2; grid-row: 1 / 5; }
+.bubble .wrong h2 { font-size: 1.24em; gap: 9px; white-space: nowrap; } .bubble .wrong h2 i { width: 1.15em; height: 1.15em; } .bubble .wrong h2 svg { width: 0.66em; height: 0.66em; } .bubble .wrong p { font-size: 1em; line-height: 1.36; } .bubble .wrong .soft { color: inherit; opacity: 0.7; } .bubble .wrong .key { color: inherit; font-size: 0.8em; opacity: 0.85; }
 .bubble .split { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+/* Long comments get smaller letters, so the board never moves. Teacher.tsx picks the size. */
+.bubble[data-size='small'] { font-size: calc(var(--f) * 0.91); } .bubble[data-size='tiny'] { font-size: calc(var(--f) * 0.83); } .bubble:is([data-size='small'], [data-size='tiny']) p { font-size: 1em; line-height: 1.25; } .bubble:is([data-size='small'], [data-size='tiny']) p + p { margin-top: 2px; } .bubble[data-size='tiny'] .wrong .key { display: none; }
+.bubble:is([data-size='small'], [data-size='tiny']) .wrong { gap: 4px 12px; } .bubble:is([data-size='small'], [data-size='tiny']) .wrong p { grid-column: 1 / -1; } .bubble:is([data-size='small'], [data-size='tiny']) .wrong .b2 { grid-row: 1; min-height: 2.3em; }
 
-@media (max-width: 860px) { .coach-row { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; } .bubble { padding: 8px 14px; font-size: 15px; line-height: 1.32; border-radius: 18px; } .bubble .lead, .bubble .now { font-size: 16px; line-height: 1.3; } .bubble .wrong p { font-size: 15px; } .bubble .wrong { gap: 2px 10px; } .bubble .wrong h2 { font-size: 18px; } .bubble .wrong .key { display: none; } .bubble .b2 { padding-inline: 14px; font-size: 14.5px; } .bubble .pct { display: none; } }
-@media (max-width: 860px) { .coach-row { width: calc(100vw - 24px); justify-self: center; } }
-@media (max-width: 380px) { .coach-row { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; } .bubble { padding: 6px 12px; } .bubble, .bubble .now, .bubble .lead, .bubble .wrong p { font-size: 14px; line-height: 1.27; } }
-.bubble[data-size='small'], .bubble[data-size='small'] :is(p, .pct) { font-size: 15.5px; line-height: 1.28; } .bubble[data-size='tiny'], .bubble[data-size='tiny'] :is(p, .pct) { font-size: 14px; line-height: 1.22; } .bubble:is([data-size='small'], [data-size='tiny']) p + p { margin-top: 2px; }
-@media (max-width: 860px) { .bubble[data-size='small'], .bubble[data-size='small'] :is(p, .pct) { font-size: 13.5px; line-height: 1.24; } .bubble[data-size='tiny'], .bubble[data-size='tiny'] :is(p, .pct) { font-size: 12.5px; line-height: 1.18; } }
-@media (max-width: 860px) { .bubble .wrong { grid-template-columns: 1fr auto; gap: 5px 8px; } .bubble .wrong p { grid-column: 1 / -1; } .bubble .wrong .b2 { grid-row: 1; min-height: 38px; padding-inline: 12px; } .bubble .wrong h2 { white-space: nowrap; font-size: 17px; gap: 7px; } .bubble .wrong h2 i { width: 20px; height: 20px; } }
-@media (max-width: 860px) { .bubble .wrong .b2 { font-size: 13.5px; } .bubble .wrong .b2 svg { display: none; } }
+@media (max-width: 860px) {
+  :root { --talk: clamp(118px, 15.500vw, 140px); --f: clamp(14px, 3.850vw, 18px); --face: clamp(76px, 22.500vw, 130px); }
+  .coach-row { width: calc(100vw - 24px); justify-self: center; gap: 14px; } .bubble { padding: 7px 0.9em; line-height: 1.32; border-radius: 18px; } .bubble .lead, .bubble .now { font-size: 1.06em; line-height: 1.3; } .bubble .pct { display: none; }
+  .bubble .wrong { gap: 5px 8px; } .bubble .wrong p { grid-column: 1 / -1; } .bubble .wrong .key, .bubble .wrong .b2 svg { display: none; } .bubble .wrong h2 { font-size: 1.14em; gap: 7px; } .bubble .wrong .b2 { grid-row: 1; padding-inline: 12px; font-size: 0.9em; }
+}
+
+/* Puzzles, Sprint and Play: the coach, the board, and the panel beside or below them */
+.play .stage-board { display: grid; grid-template-columns: 100%; gap: 16px; } .play .track { margin-top: 2px; }
+.play .stage { --b: min(100dvh - 68px - 56px - var(--talk), 100vw - 420px - 80px); } .play .stage:has(.track) { --b: min(100dvh - 68px - 80px - var(--talk), 100vw - 420px - 80px); }
+@media (max-width: 860px) {
+  /* 222px: the bar, the gaps, the buttons and the tabs. What is left is for the board. */
+  .play .stage, .play .stage:has(.track), .lesson, .lesson.bare { --b: max(min(100vw - 24px, 236px), min(100vw - 24px, 100dvh - 222px - var(--talk))); } .play .stage-board { gap: 12px; } .play .coach-row { margin-inline: calc((var(--b) + 24px - 100vw) / 2); } .play .stage { padding-top: 10px; }
+  .play .coach { padding-top: 12px; gap: 14px; } .play .coach h1 { font-size: 24px; } .play .track { margin-top: 0; }
+  .sprint .stage.quick { padding-bottom: 80px; } .sprint .hud { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .sprint .big { font-size: 44px; } .sprint .result { gap: 8px; }
+}
+
+/* A phone held sideways: the board on the left, the coach and the buttons beside it */
+@media (orientation: landscape) and (max-height: 560px) {
+  :root { --talk: 108px; --face: 88px; --f: 14.500px; } :root:has(.play, .lesson) .tabbar, :root:has(.lesson) .bar { display: none; }
+  .play .stage, .play .stage:has(.track), .lesson, .lesson.bare { --b: max(200px, 100dvh - 84px); display: grid; grid-template-columns: var(--b) minmax(0, 1fr); align-items: start; gap: 8px 18px; height: auto; min-height: 0; margin-inline: 12px; }
+  .play .stage, .play .stage:has(.dock) { padding: 8px 0; grid-template-rows: auto auto 1fr; } .lesson, .lesson.bare { --b: max(200px, 100dvh - 16px); padding: 8px 0; grid-template-rows: auto auto auto auto 1fr; }
+  .play .stage-board, .table-top, .side { display: contents; } .play .stage-board > .board, .table-board { grid-area: 1 / 1 / span 5; width: 100%; }
+  .play .coach-row, .coach-row { grid-column: 2; width: auto; margin: 0; justify-self: stretch; gap: 14px; } .bubble { padding: 6px 1em; line-height: 1.3; } .bubble .pct { display: none; }
+  .play .track { grid-column: 2; margin: 4px 0; } .play .coach { grid-column: 2; grid-row: auto; display: flex; gap: 8px; padding: 0; border: 0; background: none; overflow: visible; } .play .coach h1 { font-size: 20px; }
+  .play .coach .dock { position: static; order: -1; margin: 0; padding: 0; border: 0; background: none; } .play .pz-filters { margin-top: 0; }
+  .rail, .adv, .sheet, .aim, .side-head .kind { display: none; } .side-head { grid-column: 2; grid-row: 1; order: 0; grid-template-columns: auto minmax(0, 1fr) 210px; align-items: center; gap: 10px; padding: 0; } .side-head h1 { font-size: 18px; } .side-head .switch { grid-column: auto; margin: 0; } .switch button { min-height: 32px; font-size: 13.500px; } .only-phone { display: grid; padding: 6px 0; color: var(--ink); }
+  .lesson .coach-row { grid-row: 2; } .lesson .steps, .lesson.bare .steps { grid-column: 2; grid-row: 3; } .lesson .side-foot { position: static; grid-column: 2; grid-row: 4; margin: 0; padding: 0; border: 0; background: none; } .lesson .talk { grid-column: 2; grid-row: 5; min-height: 0; padding: 4px 0; overflow: visible; }
+}
